@@ -16,6 +16,7 @@ import android.view.ViewGroup;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.vehicle.information.trending.rtoexam.rto.R;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.GlobalTracker;
 
 
 
@@ -72,6 +73,12 @@ public class AllBaseActivity extends AppCompatActivity {
         super.onResume();
         
         try {
+            GlobalTracker.from(this).logScreenView(this, getScreenTrackingName());
+        } catch (Exception e) {
+            Log.e(TAG, "onResume: logScreenView error = " + e.getMessage());
+        }
+
+        try {
             // Check immediately on resume
             if (!getConnectivityStatus(this)) {
                 if (mInternetDialog != null && !mInternetDialog.isShowing() && !isFinishing()) {
@@ -109,6 +116,32 @@ public class AllBaseActivity extends AppCompatActivity {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    @Override
+    public void onBackPressed() {
+        try {
+            GlobalTracker.from(this).logNavigationBack(getScreenTrackingName(), "system_back");
+        } catch (Exception e) {
+            Log.e(TAG, "onBackPressed: logNavigationBack error = " + e.getMessage());
+        }
+        super.onBackPressed();
+    }
+
+    public void trackToolbarBack() {
+        try {
+            GlobalTracker.from(this).logNavigationBack(getScreenTrackingName(), "toolbar_back");
+        } catch (Exception e) {
+            Log.e(TAG, "trackToolbarBack error = " + e.getMessage());
+        }
+    }
+
+    public String getScreenTrackingName() {
+        String simpleName = getClass().getSimpleName();
+        if (simpleName.startsWith("Task_")) {
+            return simpleName.substring(5);
+        }
+        return simpleName;
     }
 
     public void Go_ad_Page(Intent intent) {

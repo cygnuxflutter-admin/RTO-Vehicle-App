@@ -1,8 +1,10 @@
 package com.vehicle.information.trending.rtoexam.rto.Task_utils;
 
+import android.app.Activity;
 import android.app.Fragment;
 import android.content.Context;
 import android.os.Bundle;
+import android.util.Log;
 
 
 public class GlobalTracker {
@@ -60,22 +62,119 @@ public class GlobalTracker {
     public static final String EVENT_VEHICLE_NO = "VEHICLE_NO";
     private static final String TAG = "GlobalTracker";
 
-    
+    private static volatile GlobalTracker sInstance;
+    private final com.google.firebase.analytics.FirebaseAnalytics mFirebaseAnalytics;
+
     public interface Provider {
         GlobalTracker getTracker();
     }
 
+    public GlobalTracker(Context context) {
+        com.google.firebase.analytics.FirebaseAnalytics fa = null;
+        if (context != null) {
+            try {
+                Context appContext = context.getApplicationContext() != null ? context.getApplicationContext() : context;
+                fa = com.google.firebase.analytics.FirebaseAnalytics.getInstance(appContext);
+            } catch (Exception e) {
+                Log.e(TAG, "Error initializing FirebaseAnalytics: " + e.getMessage());
+            }
+        }
+        this.mFirebaseAnalytics = fa;
+    }
+
     public static GlobalTracker from(Context context) {
-        return ((Provider) context.getApplicationContext()).getTracker();
+        if (context != null && context.getApplicationContext() instanceof Provider) {
+            try {
+                return ((Provider) context.getApplicationContext()).getTracker();
+            } catch (Exception ignored) {}
+        }
+        if (sInstance == null) {
+            synchronized (GlobalTracker.class) {
+                if (sInstance == null && context != null) {
+                    sInstance = new GlobalTracker(context);
+                }
+            }
+        }
+        return sInstance;
     }
 
     public static GlobalTracker from(Fragment fragment) {
-        return from(fragment.getActivity());
+        if (fragment != null && fragment.getActivity() != null) {
+            return from(fragment.getActivity());
+        }
+        return sInstance;
     }
 
     public void sendSelectButtonEvent(String str) {
-        Bundle bundle = new Bundle();
-        bundle.putString("item_name", str);
-        bundle.putString("content_type", BUTTON);
+        if (str == null) return;
+        try {
+            Bundle bundle = new Bundle();
+            bundle.putString(com.google.firebase.analytics.FirebaseAnalytics.Param.ITEM_NAME, str);
+            bundle.putString(com.google.firebase.analytics.FirebaseAnalytics.Param.CONTENT_TYPE, BUTTON);
+            if (mFirebaseAnalytics != null) {
+                mFirebaseAnalytics.logEvent(com.google.firebase.analytics.FirebaseAnalytics.Event.SELECT_ITEM, bundle);
+                Log.d(TAG, "Logged SELECT_ITEM: " + str);
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error logging select button event: " + e.getMessage());
+        }
+    }
+
+    public void logScreenView(Activity activity, String screenName) {
+        if (activity == null || screenName == null) return;
+        try {
+            Bundle bundle = new Bundle();
+            bundle.putString(com.google.firebase.analytics.FirebaseAnalytics.Param.SCREEN_NAME, screenName);
+            bundle.putString(com.google.firebase.analytics.FirebaseAnalytics.Param.SCREEN_CLASS, activity.getClass().getSimpleName());
+            if (mFirebaseAnalytics != null) {
+                mFirebaseAnalytics.logEvent(com.google.firebase.analytics.FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
+                Log.d(TAG, "Logged SCREEN_VIEW: " + screenName);
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error logging screen view: " + e.getMessage());
+        }
+    }
+
+    public void logNavigationBack(String fromScreen, String backType) {
+        try {
+            Bundle bundle = new Bundle();
+            bundle.putString("from_screen", fromScreen != null ? fromScreen : "UnknownScreen");
+            bundle.putString("back_type", backType != null ? backType : "system_back");
+            if (mFirebaseAnalytics != null) {
+                mFirebaseAnalytics.logEvent("navigation_back", bundle);
+                Log.d(TAG, "Logged navigation_back: " + fromScreen + " (" + backType + ")");
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error logging navigation back: " + e.getMessage());
+        }
+    }
+
+    public void logFeatureOpened(String featureId, String category) {
+        if (featureId == null) return;
+        try {
+            Bundle bundle = new Bundle();
+            bundle.putString("feature_id", featureId);
+            if (category != null) {
+                bundle.putString("category", category);
+            }
+            if (mFirebaseAnalytics != null) {
+                mFirebaseAnalytics.logEvent("feature_opened", bundle);
+                Log.d(TAG, "Logged feature_opened: " + featureId);
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error logging feature_opened: " + e.getMessage());
+        }
+    }
+
+    public void logCustomEvent(String eventName, Bundle bundle) {
+        if (eventName == null) return;
+        try {
+            if (mFirebaseAnalytics != null) {
+                mFirebaseAnalytics.logEvent(eventName, bundle != null ? bundle : new Bundle());
+                Log.d(TAG, "Logged custom event: " + eventName);
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error logging custom event: " + e.getMessage());
+        }
     }
 }
