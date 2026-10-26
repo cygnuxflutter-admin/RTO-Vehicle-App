@@ -20,6 +20,7 @@ import com.vehicle.information.trending.rtoexam.rto.Task_Model.VehicleDetailsDat
 import com.vehicle.information.trending.rtoexam.rto.Task_Model.VehicleDetailsResponse;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.GlobalReferenceEngine;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.ResponseJuicer;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Utils;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.VehicleDetailsLogger;
 import com.vehicle.information.trending.rtoexam.rto.handlers.ScraperAsyncTask;
@@ -402,14 +403,18 @@ public class SearchVehicleDetailsLoaderActivity extends AllBaseActivity {
         intent.putExtra("VEHICLE_DETAILS_DATA", this.vehicleDetailsResponse);
         if (!z) {
             intent.putExtra("data_fetch_status", "no_internet");
+            Task_AnalyticsManager.getInstance(this).trackVehicleSearchCompleted(this.type != null ? this.type : "rc", "no_internet");
         } else if (z3) {
             intent.putExtra("data_fetch_status", "no_data_available");
             intent.putExtra("data_fetch_status_message", str);
+            Task_AnalyticsManager.getInstance(this).trackVehicleSearchCompleted(this.type != null ? this.type : "rc", "no_data_available");
         } else if (z2) {
             intent.putExtra("data_fetch_status", "error");
             intent.putExtra("data_fetch_status_message", str);
+            Task_AnalyticsManager.getInstance(this).trackVehicleSearchCompleted(this.type != null ? this.type : "rc", "error");
         } else {
             intent.putExtra("data_fetch_status", "data_available");
+            Task_AnalyticsManager.getInstance(this).trackVehicleSearchCompleted(this.type != null ? this.type : "rc", "success");
         }
         startActivity(intent);
         finish();

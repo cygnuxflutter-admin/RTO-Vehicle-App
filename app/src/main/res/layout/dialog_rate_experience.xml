@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingLeft="20dp"
+    android:paddingRight="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_dialog_rate"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+    <!-- Top Bar with Close Button -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <!-- Icon Badge -->
+        <FrameLayout
+            android:id="@+id/badge_icon_container"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_centerHorizontal="true"
+            android:background="@drawable/bg_feedback_input">
+
+            <ImageView
+                android:id="@+id/iv_header_star"
+                android:layout_width="38dp"
+                android:layout_height="38dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_star_filled" />
+        </FrameLayout>
+
+        <ImageView
+            android:id="@+id/iv_close_rate_dialog"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_alignParentEnd="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="6dp"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:tint="#94A3B8" />
+    </RelativeLayout>
+
+    <!-- Title -->
+    <TextView
+        android:id="@+id/tv_rate_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:text="Enjoying RTO Vehicle Info?"
+        android:textColor="#0F172A"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <!-- Description -->
+    <TextView
+        android:id="@+id/tv_rate_desc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
+        android:lineSpacingExtra="2dp"
+        android:text="Your 1 review helps our team bring more features and keeps the app free!"
+        android:textColor="#64748B"
+        android:textSize="13sp" />
+
+    <!-- 5 Star Rating Row -->
+    <LinearLayout
+        android:id="@+id/layout_stars"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="18dp"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/iv_star_1"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:padding="4dp"
+            android:src="@drawable/ic_star_outline" />
+
+        <ImageView
+            android:id="@+id/iv_star_2"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="4dp"
+            android:padding="4dp"
+            android:src="@drawable/ic_star_outline" />
+
+        <ImageView
+            android:id="@+id/iv_star_3"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="4dp"
+            android:padding="4dp"
+            android:src="@drawable/ic_star_outline" />
+
+        <ImageView
+            android:id="@+id/iv_star_4"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="4dp"
+            android:padding="4dp"
+            android:src="@drawable/ic_star_outline" />
+
+        <ImageView
+            android:id="@+id/iv_star_5"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:layout_marginStart="4dp"
+            android:padding="4dp"
+            android:src="@drawable/ic_star_outline" />
+    </LinearLayout>
+
+    <!-- Star Emotion Label -->
+    <TextView
+        android:id="@+id/tv_rating_mood"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center"
+        android:text="Tap to Rate"
+        android:textColor="#3B82F6"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <!-- In-App Feedback Section (for 1-3 stars) -->
+    <LinearLayout
+        android:id="@+id/layout_feedback_input"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <EditText
+            android:id="@+id/et_feedback_text"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:background="@drawable/bg_feedback_input"
+            android:gravity="top|start"
+            android:hint="We're sorry! How can we make the app better for you?"
+            android:padding="12dp"
+            android:textColor="#1E293B"
+            android:textColorHint="#94A3B8"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Action Button -->
+    <TextView
+        android:id="@+id/btn_rate_action"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/bg_btn_rate_primary"
+        android:gravity="center"
+        android:text="Rate on Play Store ⭐"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <!-- Remind Me Later -->
+    <TextView
+        android:id="@+id/tv_rate_later"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center"
+        android:padding="6dp"
+        android:text="Maybe Later"
+        android:textColor="#94A3B8"
+        android:textSize="13sp" />
+
+</LinearLayout>
+
+</FrameLayout>

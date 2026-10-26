@@ -20,6 +20,7 @@ import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceCl
 import java.text.NumberFormat;
 import java.util.Locale;
 
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager;
 public class Task_LoanEmiActivity extends AllBaseActivity {
 
     private EditText et_loan_amount;
@@ -62,7 +63,7 @@ public class Task_LoanEmiActivity extends AllBaseActivity {
         btn_calculate = findViewById(R.id.btn_calculate);
 
         setupChips();
-        btn_calculate.setOnClickListener(v -> calculateEmi());
+        btn_calculate.setOnClickListener(v -> { Task_AnalyticsManager.getInstance(this).trackCalculatorUsed("loan_emi"); calculateEmi(); });
 
         calculateEmi();
     }

@@ -11,19 +11,19 @@
     <RelativeLayout
         android:id="@+id/header"
         android:layout_width="match_parent"
-        android:layout_height="56dp"
+        android:layout_height="50dp"
         android:background="#1E40AF"
-        android:paddingStart="12dp"
-        android:paddingEnd="16dp">
+        android:paddingStart="10dp"
+        android:paddingEnd="14dp">
 
         <ImageView
             android:id="@+id/iv_back"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:padding="8dp"
+            android:padding="6dp"
             android:src="@drawable/ic_back"
             app:tint="@color/white" />
 
@@ -37,352 +37,617 @@
             android:fontFamily="@font/task_roboto_bold"
             android:text="RTO Exam"
             android:textColor="@color/white"
-            android:textSize="18sp" />
+            android:textSize="17sp" />
     </RelativeLayout>
 
-    <ScrollView
+    <!-- Main Content Container: Instructions vs Exam Loader -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:fillViewport="true"
-        android:overScrollMode="never">
+        android:layout_weight="1">
 
-        <LinearLayout
+        <!-- VIEW A: Exam Instructions (Optimized Compact UI) -->
+        <ScrollView
+            android:id="@+id/scroll_exam_instructions"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:overScrollMode="never"
+            android:visibility="visible">
 
-            <!-- Exam Stats Card -->
-            <androidx.cardview.widget.CardView
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="0dp">
+                android:orientation="vertical"
+                android:paddingStart="12dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="8dp">
 
-                <LinearLayout
+                <!-- Exam Stats Card -->
+                <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="0dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <FrameLayout
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:background="@drawable/bg_lang_avatar">
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_exam_que" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tv_header"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:text="Instructions"
+                                    android:textColor="#0F172A"
+                                    android:textSize="15sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_pattern_sub"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="1dp"
+                                    android:fontFamily="@font/task_roboto_regular"
+                                    android:text="Driving License Test Pattern"
+                                    android:textColor="#64748B"
+                                    android:textSize="11sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- 3 Stat Pills Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:gravity="center"
+                            android:orientation="horizontal">
+
+                            <!-- Pill 1: Questions -->
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginEnd="3dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_exam_stat_pill"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingTop="5dp"
+                                android:paddingBottom="5dp">
+
+                                <TextView
+                                    android:id="@+id/tv_stat_q_val"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:text="15"
+                                    android:textColor="#1E40AF"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_stat_q_lbl"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="1dp"
+                                    android:fontFamily="@font/task_roboto_regular"
+                                    android:text="Questions"
+                                    android:textColor="#64748B"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+
+                            <!-- Pill 2: Time -->
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="3dp"
+                                android:layout_marginEnd="3dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_exam_stat_pill"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingTop="5dp"
+                                android:paddingBottom="5dp">
+
+                                <TextView
+                                    android:id="@+id/tv_stat_t_val"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:text="30s"
+                                    android:textColor="#1E40AF"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_stat_t_lbl"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="1dp"
+                                    android:fontFamily="@font/task_roboto_regular"
+                                    android:text="Per Que"
+                                    android:textColor="#64748B"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+
+                            <!-- Pill 3: Pass -->
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="3dp"
+                                android:layout_weight="1"
+                                android:background="@drawable/bg_exam_stat_pill"
+                                android:gravity="center"
+                                android:orientation="vertical"
+                                android:paddingTop="5dp"
+                                android:paddingBottom="5dp">
+
+                                <TextView
+                                    android:id="@+id/tv_stat_p_val"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:text="9 (60%)"
+                                    android:textColor="#16A34A"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_stat_p_lbl"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="1dp"
+                                    android:fontFamily="@font/task_roboto_regular"
+                                    android:text="Pass Marks"
+                                    android:textColor="#64748B"
+                                    android:textSize="10sp" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Instructions Details Card -->
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="14dp"
+                    app:cardElevation="0dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="10dp">
+
+                        <!-- Point 1 -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="top"
+                            android:orientation="horizontal">
+
+                            <FrameLayout
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:background="@drawable/bg_lang_avatar">
+
+                                <ImageView
+                                    android:layout_width="14dp"
+                                    android:layout_height="14dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_exam_traffic" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:id="@+id/tv_point_1"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:lineSpacingExtra="1.5dp"
+                                android:textColor="#334155"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="6dp"
+                            android:layout_marginBottom="6dp"
+                            android:background="#F1F5F9" />
+
+                        <!-- Point 2 -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="top"
+                            android:orientation="horizontal">
+
+                            <FrameLayout
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:background="@drawable/bg_lang_avatar">
+
+                                <ImageView
+                                    android:layout_width="14dp"
+                                    android:layout_height="14dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_exam_pass" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:id="@+id/tv_point_2"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:lineSpacingExtra="1.5dp"
+                                android:textColor="#334155"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="6dp"
+                            android:layout_marginBottom="6dp"
+                            android:background="#F1F5F9" />
+
+                        <!-- Point 3 -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="top"
+                            android:orientation="horizontal">
+
+                            <FrameLayout
+                                android:layout_width="28dp"
+                                android:layout_height="28dp"
+                                android:background="@drawable/bg_lang_avatar">
+
+                                <ImageView
+                                    android:layout_width="14dp"
+                                    android:layout_height="14dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_exam_timer" />
+                            </FrameLayout>
+
+                            <TextView
+                                android:id="@+id/tv_point_3"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:lineSpacingExtra="1.5dp"
+                                android:textColor="#334155"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <!-- Hidden legacy fallback textview -->
+                        <TextView
+                            android:id="@+id/tv_instructions"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- Daily Exam Limit Status Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_daily_exam_status"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    app:cardBackgroundColor="#ECFDF5"
+                    app:cardCornerRadius="12dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#A7F3D0"
+                    app:strokeWidth="1dp">
+
+                    <LinearLayout
+                        android:id="@+id/ll_daily_status_bg"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
                         android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingTop="9dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="9dp">
 
-                        <FrameLayout
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            android:background="@drawable/bg_lang_avatar">
-
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:layout_gravity="center"
-                                android:src="@drawable/ic_exam_que" />
-                        </FrameLayout>
+                        <TextView
+                            android:id="@+id/tv_daily_icon"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="🎁"
+                            android:textSize="18sp" />
 
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
+                            android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:orientation="vertical">
 
                             <TextView
-                                android:id="@+id/tv_header"
+                                android:id="@+id/tv_daily_status_title"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/task_roboto_bold"
-                                android:text="Instructions"
-                                android:textColor="#0F172A"
-                                android:textSize="17sp" />
-
-                            <TextView
-                                android:id="@+id/tv_pattern_sub"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:fontFamily="@font/task_roboto_regular"
-                                android:text="Driving License Test Pattern"
-                                android:textColor="#64748B"
+                                android:text="Daily Free Exam: 1/1 Available"
+                                android:textColor="#059669"
                                 android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tv_daily_status_sub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:text="You can take 1 free exam every 24 hours."
+                                android:textColor="#475569"
+                                android:textSize="10.5sp" />
                         </LinearLayout>
                     </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
 
-                    <!-- 3 Stat Pills Row -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:gravity="center"
-                        android:orientation="horizontal">
+                <!-- Bottom Start Button -->
+                <Button
+                    android:id="@+id/btnStart"
+                    style="@style/Widget.AppCompat.Button.Borderless"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_exam_start_btn"
+                    android:fontFamily="@font/task_roboto_bold"
+                    android:letterSpacing="0.03"
+                    android:text="START EXAM"
+                    android:textColor="@color/white"
+                    android:textSize="15sp" />
 
-                        <!-- Pill 1: Questions -->
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="4dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_exam_stat_pill"
-                            android:gravity="center"
-                            android:orientation="vertical"
-                            android:paddingTop="10dp"
-                            android:paddingBottom="10dp">
+            </LinearLayout>
+        </ScrollView>
 
-                            <TextView
-                                android:id="@+id/tv_stat_q_val"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/task_roboto_bold"
-                                android:text="15"
-                                android:textColor="#1E40AF"
-                                android:textSize="16sp" />
+        <!-- VIEW B: 4-5 Sec Proper Exam Loader & Animation Overlay -->
+        <LinearLayout
+            android:id="@+id/ll_exam_loader"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="10dp"
+            android:visibility="gone">
 
-                            <TextView
-                                android:id="@+id/tv_stat_q_lbl"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:fontFamily="@font/task_roboto_regular"
-                                android:text="Questions"
-                                android:textColor="#64748B"
-                                android:textSize="11sp" />
-                        </LinearLayout>
+            <!-- Top Server / System Badge -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_server_badge"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="5dp">
 
-                        <!-- Pill 2: Time -->
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="4dp"
-                            android:layout_marginEnd="4dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_exam_stat_pill"
-                            android:gravity="center"
-                            android:orientation="vertical"
-                            android:paddingTop="10dp"
-                            android:paddingBottom="10dp">
+                <View
+                    android:id="@+id/view_online_dot"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:background="@drawable/bg_radar_ring"
+                    android:backgroundTint="#F59E0B" />
 
-                            <TextView
-                                android:id="@+id/tv_stat_t_val"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/task_roboto_bold"
-                                android:text="30s"
-                                android:textColor="#1E40AF"
-                                android:textSize="16sp" />
+                <TextView
+                    android:id="@+id/tv_loader_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="7dp"
+                    android:fontFamily="@font/task_roboto_bold"
+                    android:letterSpacing="0.02"
+                    android:text="📋 RTO EXAM SYSTEM INITIALIZING"
+                    android:textColor="#334155"
+                    android:textSize="11sp" />
+            </LinearLayout>
 
-                            <TextView
-                                android:id="@+id/tv_stat_t_lbl"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:fontFamily="@font/task_roboto_regular"
-                                android:text="Per Que"
-                                android:textColor="#64748B"
-                                android:textSize="11sp" />
-                        </LinearLayout>
-
-                        <!-- Pill 3: Pass -->
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="4dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_exam_stat_pill"
-                            android:gravity="center"
-                            android:orientation="vertical"
-                            android:paddingTop="10dp"
-                            android:paddingBottom="10dp">
-
-                            <TextView
-                                android:id="@+id/tv_stat_p_val"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/task_roboto_bold"
-                                android:text="9 (60%)"
-                                android:textColor="#16A34A"
-                                android:textSize="16sp" />
-
-                            <TextView
-                                android:id="@+id/tv_stat_p_lbl"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:fontFamily="@font/task_roboto_regular"
-                                android:text="Pass Marks"
-                                android:textColor="#64748B"
-                                android:textSize="11sp" />
-                        </LinearLayout>
-                    </LinearLayout>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- Instructions Details Card -->
-            <androidx.cardview.widget.CardView
+            <!-- Main Animation Card -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="10dp"
                 app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="0dp">
+                app:cardElevation="2dp"
+                app:strokeColor="#E2E8F0"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:paddingStart="14dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="14dp"
+                    android:paddingBottom="14dp">
 
-                    <!-- Point 1 -->
+                    <!-- Lottie Exam Animation -->
+                    <com.airbnb.lottie.LottieAnimationView
+                        android:id="@+id/lottie_exam_anim"
+                        android:layout_width="140dp"
+                        android:layout_height="115dp"
+                        app:lottie_autoPlay="true"
+                        app:lottie_loop="true"
+                        app:lottie_rawRes="@raw/task_anim_rto_exam" />
+
+                    <!-- Progress Header Row -->
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp">
+
+                        <TextView
+                            android:id="@+id/tv_progress_label"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:layout_centerVertical="true"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="Preparing Exam..."
+                            android:textColor="#475569"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/tv_progress_percent"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentEnd="true"
+                            android:layout_centerVertical="true"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="0%"
+                            android:textColor="#1E40AF"
+                            android:textSize="14sp" />
+                    </RelativeLayout>
+
+                    <!-- Exam Progress Bar -->
+                    <ProgressBar
+                        android:id="@+id/progress_bar_exam"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="8dp"
+                        android:layout_marginTop="6dp"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/bg_anticipation_progress" />
+
+                    <!-- 3 Milestone Pills Row -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:gravity="top"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center"
                         android:orientation="horizontal">
 
-                        <FrameLayout
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:background="@drawable/bg_lang_avatar">
-
-                            <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
-                                android:layout_gravity="center"
-                                android:src="@drawable/ic_exam_traffic" />
-                        </FrameLayout>
-
                         <TextView
-                            android:id="@+id/tv_point_1"
+                            android:id="@+id/pill_step_questions"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
+                            android:layout_marginEnd="3dp"
                             android:layout_weight="1"
-                            android:fontFamily="@font/task_roboto_regular"
-                            android:lineSpacingExtra="3dp"
-                            android:textColor="#334155"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginTop="12dp"
-                        android:layout_marginBottom="12dp"
-                        android:background="#F1F5F9" />
-
-                    <!-- Point 2 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="top"
-                        android:orientation="horizontal">
-
-                        <FrameLayout
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:background="@drawable/bg_lang_avatar">
-
-                            <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
-                                android:layout_gravity="center"
-                                android:src="@drawable/ic_exam_pass" />
-                        </FrameLayout>
+                            android:background="@drawable/bg_milestone_inactive"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:gravity="center"
+                            android:paddingTop="4dp"
+                            android:paddingBottom="4dp"
+                            android:text="● 15 Questions"
+                            android:textColor="#64748B"
+                            android:textSize="10sp" />
 
                         <TextView
-                            android:id="@+id/tv_point_2"
+                            android:id="@+id/pill_step_timer"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
+                            android:layout_marginStart="3dp"
+                            android:layout_marginEnd="3dp"
                             android:layout_weight="1"
-                            android:fontFamily="@font/task_roboto_regular"
-                            android:lineSpacingExtra="3dp"
-                            android:textColor="#334155"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginTop="12dp"
-                        android:layout_marginBottom="12dp"
-                        android:background="#F1F5F9" />
-
-                    <!-- Point 3 -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="top"
-                        android:orientation="horizontal">
-
-                        <FrameLayout
-                            android:layout_width="36dp"
-                            android:layout_height="36dp"
-                            android:background="@drawable/bg_lang_avatar">
-
-                            <ImageView
-                                android:layout_width="18dp"
-                                android:layout_height="18dp"
-                                android:layout_gravity="center"
-                                android:src="@drawable/ic_exam_timer" />
-                        </FrameLayout>
+                            android:background="@drawable/bg_milestone_inactive"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:gravity="center"
+                            android:paddingTop="4dp"
+                            android:paddingBottom="4dp"
+                            android:text="● 30s Timer"
+                            android:textColor="#64748B"
+                            android:textSize="10sp" />
 
                         <TextView
-                            android:id="@+id/tv_point_3"
+                            android:id="@+id/pill_step_ready"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="12dp"
+                            android:layout_marginStart="3dp"
                             android:layout_weight="1"
-                            android:fontFamily="@font/task_roboto_regular"
-                            android:lineSpacingExtra="3dp"
-                            android:textColor="#334155"
-                            android:textSize="13sp" />
+                            android:background="@drawable/bg_milestone_inactive"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:gravity="center"
+                            android:paddingTop="4dp"
+                            android:paddingBottom="4dp"
+                            android:text="● Ready! 🎉"
+                            android:textColor="#64748B"
+                            android:textSize="10sp" />
                     </LinearLayout>
 
-                    <!-- Hidden legacy fallback textview -->
+                    <!-- Dynamic Status & Substatus Text -->
                     <TextView
-                        android:id="@+id/tv_instructions"
-                        android:layout_width="match_parent"
+                        android:id="@+id/tv_exam_status"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:visibility="gone" />
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="@font/task_roboto_bold"
+                        android:gravity="center"
+                        android:text="Generating Question Paper..."
+                        android:textColor="#0F172A"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tv_exam_substatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/task_roboto_regular"
+                        android:gravity="center"
+                        android:text="Selecting 15 random questions from official RTO bank..."
+                        android:textColor="#64748B"
+                        android:textSize="11sp" />
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
-
-            <!-- Bottom Start Button -->
-            <Button
-                android:id="@+id/btnStart"
-                style="@style/Widget.AppCompat.Button.Borderless"
-                android:layout_width="match_parent"
-                android:layout_height="52dp"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/bg_exam_start_btn"
-                android:fontFamily="@font/task_roboto_bold"
-                android:letterSpacing="0.03"
-                android:text="START EXAM"
-                android:textColor="@color/white"
-                android:textSize="16sp" />
-
+            </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
-    </ScrollView>
+    </FrameLayout>
 
-    <!-- Bottom Banner Ad Container (Fixed at screen bottom) -->
+    <!-- Bottom Native Ad Container (Replaced Banner Ad with Native Ad) -->
     <RelativeLayout
-        android:id="@+id/rl_ad"
+        android:id="@+id/native_ad_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="50dp"
         android:background="#F8FAFC"
-        android:gravity="center"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="4dp"
         android:visibility="visible">
 
-        <RelativeLayout
-            android:id="@+id/rlBanner"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center" />
+        <include
+            android:id="@+id/shimmer_native_placeholder"
+            layout="@layout/task_native_ad_layout_loading" />
     </RelativeLayout>
 </LinearLayout>

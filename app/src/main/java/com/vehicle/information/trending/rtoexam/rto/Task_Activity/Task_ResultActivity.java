@@ -16,6 +16,7 @@ import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_DBHandler;
 import com.vehicle.information.trending.rtoexam.rto.Task_Extra.Task_QueConstructor;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_LoadAds;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnimationHelper;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
 
 import java.util.ArrayList;
@@ -133,7 +134,7 @@ public class Task_ResultActivity extends AllBaseActivity {
         }
 
         if (this.tvUserScore != null) {
-            this.tvUserScore.setText(score + " / 15");
+            Task_AnimationHelper.animateScoreCount(this.tvUserScore, score, 15, 800, 200);
         }
 
         if (score >= 9) {
@@ -146,6 +147,10 @@ public class Task_ResultActivity extends AllBaseActivity {
             }
             this.ivSmiley.setImageResource(R.drawable.emojis_happy);
             this.tvResult.setTextColor(Color.parseColor("#16A34A"));
+
+            // Moment of Delight: Exam Passed
+            com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_RatingManager.recordSuccessfulAction(this);
+            com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_RatingManager.maybeShowRatingDialog(this);
         } else {
             if (this.str_language.equalsIgnoreCase("gujarati")) {
                 this.tvResult.setText("દુઃખદ, તમે પરીક્ષા પાસ કરી શક્યા નથી");
@@ -158,12 +163,26 @@ public class Task_ResultActivity extends AllBaseActivity {
             this.tvResult.setTextColor(Color.parseColor("#DC2626"));
         }
 
-        this.btnHome.setOnClickListener(view -> goHome());
+        if (this.ivSmiley != null) {
+            Task_AnimationHelper.animateOvershootEntrance(this.ivSmiley, 500, 150);
+        }
+        if (this.tvResult != null) {
+            Task_AnimationHelper.animateSlideUpEntrance(this.tvResult, 30f, 400, 250);
+        }
+
+        Task_AnimationHelper.applyTouchFeedback(this.btnHome);
+        Task_AnimationHelper.applyTouchFeedback(this.btnViewResult);
+
+        this.btnHome.setOnClickListener(view -> {
+            Task_AnimationHelper.performClickPunch(view);
+            goHome();
+        });
 
         arrayList3 = stringArrayList4;
         arrayList4 = integerArrayList2;
 
         this.btnViewResult.setOnClickListener(view -> {
+            Task_AnimationHelper.performClickPunch(view);
             com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass pref = new com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass(Task_ResultActivity.this);
             if (pref.getAdsStatus("ViewAnswersRewardAd") == 1) {
                 new androidx.appcompat.app.AlertDialog.Builder(Task_ResultActivity.this)

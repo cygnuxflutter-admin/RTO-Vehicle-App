@@ -16,10 +16,11 @@ import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_LoadAds;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_NativeAdUtil;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_NetworkUtils;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_TrafficSignsLimitManager;
 
 public class Task_SymbolActivity extends AllBaseActivity {
 
-    private String str_language = "gujarati";
+    private String str_language = "english";
     private TextView tvHeaderTitle;
     private TextView tabGujarati, tabHindi, tabEnglish;
     private TextView tvMandatoryTitle, tvMandatorySub;
@@ -138,20 +139,20 @@ public class Task_SymbolActivity extends AllBaseActivity {
                 tabGujarati.setTextColor(Color.parseColor("#64748B"));
                 tabEnglish.setBackgroundResource(R.drawable.bg_tab_inactive);
                 tabEnglish.setTextColor(Color.parseColor("#64748B"));
-            } else if ("english".equalsIgnoreCase(str_language)) {
-                tabEnglish.setBackgroundResource(R.drawable.bg_tab_active);
-                tabEnglish.setTextColor(Color.parseColor("#1E40AF"));
-                tabGujarati.setBackgroundResource(R.drawable.bg_tab_inactive);
-                tabGujarati.setTextColor(Color.parseColor("#64748B"));
-                tabHindi.setBackgroundResource(R.drawable.bg_tab_inactive);
-                tabHindi.setTextColor(Color.parseColor("#64748B"));
-            } else {
+            } else if ("gujarati".equalsIgnoreCase(str_language)) {
                 tabGujarati.setBackgroundResource(R.drawable.bg_tab_active);
                 tabGujarati.setTextColor(Color.parseColor("#1E40AF"));
                 tabHindi.setBackgroundResource(R.drawable.bg_tab_inactive);
                 tabHindi.setTextColor(Color.parseColor("#64748B"));
                 tabEnglish.setBackgroundResource(R.drawable.bg_tab_inactive);
                 tabEnglish.setTextColor(Color.parseColor("#64748B"));
+            } else {
+                tabEnglish.setBackgroundResource(R.drawable.bg_tab_active);
+                tabEnglish.setTextColor(Color.parseColor("#1E40AF"));
+                tabGujarati.setBackgroundResource(R.drawable.bg_tab_inactive);
+                tabGujarati.setTextColor(Color.parseColor("#64748B"));
+                tabHindi.setBackgroundResource(R.drawable.bg_tab_inactive);
+                tabHindi.setTextColor(Color.parseColor("#64748B"));
             }
         }
 
@@ -205,6 +206,14 @@ public class Task_SymbolActivity extends AllBaseActivity {
         intent.putExtra("passvalue", passValue);
         intent.putExtra("language", str_language);
         MyApplication.showInterstitialAd(Task_SymbolActivity.this, () -> Task_SymbolActivity.this.startActivity(intent));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (!Task_TrafficSignsLimitManager.isUnlocked(this)) {
+            finish();
+        }
     }
 
     @Override

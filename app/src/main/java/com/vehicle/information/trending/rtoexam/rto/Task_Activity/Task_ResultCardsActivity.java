@@ -18,6 +18,7 @@ import com.vehicle.information.trending.rtoexam.rto.Task_Adapter.Task_ResultLstA
 import com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_DBHandler;
 import com.vehicle.information.trending.rtoexam.rto.Task_Extra.Task_QueConstructor;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RewardVideoManager;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_ExamDailyLimitManager;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -54,6 +55,7 @@ public class Task_ResultCardsActivity extends AllBaseActivity {
         this.lvAnswers = findViewById(R.id.lvAnwers);
         this.btnHome = findViewById(R.id.btnHome);
         this.btnRetry = findViewById(R.id.btnRetry);
+
 
         Bundle extras = getIntent().getExtras();
         ArrayList<String> stringArrayList = new ArrayList<>();
@@ -146,39 +148,12 @@ public class Task_ResultCardsActivity extends AllBaseActivity {
         this.btnHome.setOnClickListener(view -> goHome());
 
         this.btnRetry.setOnClickListener(view -> {
-            Task_PreferenceClass pref = new Task_PreferenceClass(Task_ResultCardsActivity.this);
-            if (pref.getAdsStatus("RetryQuizRewardAd") == 1) {
-                new androidx.appcompat.app.AlertDialog.Builder(Task_ResultCardsActivity.this)
-                    .setTitle("Retry Quiz")
-                    .setMessage("Watch a short video ad to try the quiz again.")
-                    .setCancelable(true)
-                    .setPositiveButton("Watch Ad", (dialog, which) -> {
-                        Task_RewardVideoManager.showRewardVideoAd(Task_ResultCardsActivity.this, new Task_RewardVideoManager.OnRewardAdLoadInterface() {
-                            @Override
-                            public void onAdClose(boolean isWithReward) {
-                                Intent intent = new Intent(Task_ResultCardsActivity.this, Task_QuizActivity.class);
-                                intent.putExtra("language", Task_ResultCardsActivity.this.str_language);
-                                Task_ResultCardsActivity.this.startActivity(intent);
-                                Task_ResultCardsActivity.this.finish();
-                            }
-
-                            @Override
-                            public void onAdFail() {
-                                Intent intent = new Intent(Task_ResultCardsActivity.this, Task_QuizActivity.class);
-                                intent.putExtra("language", Task_ResultCardsActivity.this.str_language);
-                                Task_ResultCardsActivity.this.startActivity(intent);
-                                Task_ResultCardsActivity.this.finish();
-                            }
-                        });
-                    })
-                    .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
-                    .show();
-            } else {
+            Task_ExamDailyLimitManager.showRewardAdDialog(Task_ResultCardsActivity.this, str_language, () -> {
                 Intent intent = new Intent(Task_ResultCardsActivity.this, Task_QuizActivity.class);
                 intent.putExtra("language", Task_ResultCardsActivity.this.str_language);
                 Task_ResultCardsActivity.this.startActivity(intent);
                 Task_ResultCardsActivity.this.finish();
-            }
+            });
         });
     }
 

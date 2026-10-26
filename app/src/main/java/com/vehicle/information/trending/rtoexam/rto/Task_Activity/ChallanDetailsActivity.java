@@ -108,6 +108,8 @@ public class ChallanDetailsActivity extends AllBaseActivity {
             }
             handleResponse(this.response.getDetails());
             showOrHideElements(true, true, "");
+            com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_RatingManager.recordSuccessfulAction(this);
+            com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_RatingManager.maybeShowRatingDialog(this);
         }
     }
 

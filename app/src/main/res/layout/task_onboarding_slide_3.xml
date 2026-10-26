@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="6dp">
+
+        <!-- Stage Card with Rich Lottie Exam Animation & Interactive Mock Quiz Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_slide3_stage"
+            android:layout_width="match_parent"
+            android:layout_height="162dp"
+            app:cardBackgroundColor="#F8FAFC"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#E2E8F0"
+            app:strokeWidth="1.2dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="6dp">
+
+                <!-- Ambient Radial Glow in background -->
+                <View
+                    android:layout_width="140dp"
+                    android:layout_height="140dp"
+                    android:layout_centerInParent="true"
+                    android:alpha="0.25"
+                    android:background="@drawable/bg_scanner_disc" />
+
+                <!-- Left: Animated Lottie Exam (Ticking Clock & Test Writing Sheet) -->
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/lottie_exam"
+                    android:layout_width="120dp"
+                    android:layout_height="120dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="4dp"
+                    app:lottie_autoPlay="true"
+                    app:lottie_loop="true"
+                    app:lottie_rawRes="@raw/task_anim_rto_exam" />
+
+                <!-- Right: Interactive Live Quiz Card Simulator -->
+                <LinearLayout
+                    android:id="@+id/ll_quiz_stage_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="4dp"
+                    android:layout_toEndOf="@+id/lottie_exam"
+                    android:background="@drawable/bg_onboarding_quiz_card"
+                    android:elevation="3dp"
+                    android:orientation="vertical"
+                    android:paddingStart="8dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="6dp">
+
+                    <!-- Quiz Header: Timer & Question Counter -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tv_quiz_timer"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_onboarding_badge"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:paddingStart="5dp"
+                            android:paddingTop="1.5dp"
+                            android:paddingEnd="5dp"
+                            android:paddingBottom="1.5dp"
+                            android:text="⏱️ 00:28"
+                            android:textColor="#2563EB"
+                            android:textSize="9sp" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="Q 09 / 15"
+                            android:textColor="#64748B"
+                            android:textSize="9sp" />
+                    </LinearLayout>
+
+                    <!-- Question Prompt -->
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/task_roboto_bold"
+                        android:lines="1"
+                        android:ellipsize="end"
+                        android:text="Traffic Signal: Green Light?"
+                        android:textColor="#0F172A"
+                        android:textSize="10sp" />
+
+                    <!-- Option A (Standard) -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3.5dp"
+                        android:background="@drawable/bg_onboarding_quiz_opt"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="7dp"
+                        android:paddingTop="3dp"
+                        android:paddingEnd="7dp"
+                        android:paddingBottom="3dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/task_roboto_regular"
+                            android:text="A. Stop Vehicle"
+                            android:textColor="#64748B"
+                            android:textSize="8.5sp" />
+                    </LinearLayout>
+
+                    <!-- Option B (Correct Answer Highlighted) -->
+                    <LinearLayout
+                        android:id="@+id/ll_correct_answer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3.5dp"
+                        android:background="@drawable/bg_onboarding_quiz_correct"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="7dp"
+                        android:paddingTop="3dp"
+                        android:paddingEnd="7dp"
+                        android:paddingBottom="3dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="B. Safe to GO"
+                            android:textColor="#059669"
+                            android:textSize="8.5sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="✓ +10"
+                            android:textColor="#059669"
+                            android:textSize="9sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Floating Pass Guarantee Badge on top right -->
+                <LinearLayout
+                    android:id="@+id/pill_pass_guarantee"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginEnd="3dp"
+                    android:background="@drawable/bg_onboarding_badge"
+                    android:elevation="3dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="7dp"
+                    android:paddingTop="2.5dp"
+                    android:paddingEnd="7dp"
+                    android:paddingBottom="2.5dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/task_roboto_bold"
+                        android:text="🏆 99% PASS GUARANTEE"
+                        android:textColor="#4338CA"
+                        android:textSize="8.5sp" />
+                </LinearLayout>
+
+            </RelativeLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Bold Title -->
+        <TextView
+            android:id="@+id/tv_slide3_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/task_roboto_bold"
+            android:gravity="center"
+            android:text="RTO Exam &amp; Driving Practice"
+            android:textColor="#0F172A"
+            android:textSize="18.5sp" />
+
+        <!-- Clean Punchy Tagline -->
+        <TextView
+            android:id="@+id/tv_slide3_desc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/task_roboto_regular"
+            android:gravity="center"
+            android:text="Official Questions • Real Timer • 100% Pass Ready"
+            android:textColor="#64748B"
+            android:textSize="12sp" />
+
+        <!-- Feature Chips Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_onboarding_badge"
+                android:fontFamily="@font/medium"
+                android:paddingStart="9dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="4dp"
+                android:text="📝 Mock Test"
+                android:textColor="#334155"
+                android:textSize="10.5sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_onboarding_badge"
+                android:fontFamily="@font/medium"
+                android:paddingStart="9dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="4dp"
+                android:text="⏱️ 30s Timer"
+                android:textColor="#334155"
+                android:textSize="10.5sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_onboarding_badge"
+                android:fontFamily="@font/medium"
+                android:paddingStart="9dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="4dp"
+                android:text="🛑 Road Signs"
+                android:textColor="#334155"
+                android:textSize="10.5sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

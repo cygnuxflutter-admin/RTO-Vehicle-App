@@ -12,3 +12,12 @@
 -dontwarn com.facebook.infer.annotation.**
 -dontwarn com.google.firebase.messaging.**
 -dontwarn org.conscrypt.**
+-keep class com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager** { *; }
+-keep class com.vehicle.information.trending.rtoexam.rto.Task_adManager.** { *; }
+
+# Strip verbose/debug logs in release builds
+-assumenosideeffects class android.util.Log {
+    public static boolean isLoggable(java.lang.String, int);
+    public static int v(...);
+    public static int d(...);
+}

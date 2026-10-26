@@ -27,7 +27,11 @@ import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_Extra.Task_Constant;
 
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_LoadAds;
+import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_NetworkUtils;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.GlobalReferenceEngine;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AdLogRecorder;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnimationHelper;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_NativeAdUtil;
 import com.vehicle.information.trending.rtoexam.rto.MyApplication;
@@ -62,10 +66,13 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
         if (Build.VERSION.SDK_INT >= 23) {
             checkAndRequestPermissions();
         }
-       // NativeLoad();
-        //InterstitialLoad();
 
-                taskPreferenceClass = new Task_PreferenceClass(this);
+
+        // Ensure offline scheduled local notifications (1000 static templates) are active
+        com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_LocalNotificationScheduler.ensureScheduled(this);
+        com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_RatingManager.recordAppOpen(this);
+
+        taskPreferenceClass = new Task_PreferenceClass(this);
         rl_collapsible = findViewById(R.id.rl_collapsible);
         rl_banner_ad = findViewById(R.id.rl_banner_ad);
         View adsView = findViewById(R.id.ads);
@@ -73,47 +80,75 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
 
         RelativeLayout rl_ad = findViewById(R.id.rl_ad);
         int adPref = taskPreferenceClass.getInt("StartScreen_AD", 0);
-        if (adPref == 1) {
+        Task_RemoteConfigManager rc = Task_RemoteConfigManager.getInstance(this);
+        boolean isBannerEnabled = rc.isBannerAdEnabled(this) && Task_NetworkUtils.isNetworkAvailable(this);
+        boolean isNativeEnabled = rc.isNativeAdEnabled(this) && Task_NetworkUtils.isNetworkAvailable(this);
+        if (!isBannerEnabled && !isNativeEnabled) {
+            if (rl_collapsible != null) rl_collapsible.setVisibility(View.GONE);
+            if (adsView != null) adsView.setVisibility(View.GONE);
+            if (rl_banner_ad != null) rl_banner_ad.setVisibility(View.GONE);
+        } else if (adPref == 1 && isBannerEnabled) {
             if (rl_collapsible != null) rl_collapsible.setVisibility(View.VISIBLE);
             if (adsView != null) adsView.setVisibility(View.GONE);
             if (rl_banner_ad != null) rl_banner_ad.setVisibility(View.GONE);
             Task_LoadAds.loadCollapsibleBanner(this, "top", findViewById(R.id.CollapsibleContainer), rl_collapsible, findViewById(R.id.shimmer_view_CollapsibleContainer));
-        } else if (adPref == 2) {
+        } else if (adPref == 2 && isBannerEnabled) {
             if (rl_collapsible != null) rl_collapsible.setVisibility(View.GONE);
             if (adsView != null) adsView.setVisibility(View.GONE);
             if (rl_banner_ad != null) rl_banner_ad.setVisibility(View.VISIBLE);
             Task_LoadAds.loadAdmobBannerAd(this, rl_ad != null ? rl_ad : rl_banner_ad);
-        } else if (adPref == 3) {
+        } else if (adPref == 3 && isNativeEnabled) {
             if (rl_collapsible != null) rl_collapsible.setVisibility(View.GONE);
             if (adsView != null) adsView.setVisibility(View.VISIBLE);
             if (rl_banner_ad != null) rl_banner_ad.setVisibility(View.GONE);
             if (native_banner_ad_container != null) {
                 Task_NativeAdUtil.loadNativeAd(native_banner_ad_container, this);
             }
-        } else {
+        } else if (isBannerEnabled) {
             if (rl_collapsible != null) rl_collapsible.setVisibility(View.GONE);
             if (adsView != null) adsView.setVisibility(View.GONE);
             if (rl_banner_ad != null) {
                 rl_banner_ad.setVisibility(View.VISIBLE);
                 Task_LoadAds.loadAdmobBannerAd(this, rl_ad != null ? rl_ad : rl_banner_ad);
             }
+        } else {
+            if (rl_collapsible != null) rl_collapsible.setVisibility(View.GONE);
+            if (adsView != null) adsView.setVisibility(View.GONE);
+            if (rl_banner_ad != null) rl_banner_ad.setVisibility(View.GONE);
         }
 
-                View startBtn = findViewById(R.id.start);
+        View startBtn = findViewById(R.id.start);
         if (startBtn != null) {
+            Task_AnimationHelper.applyTouchFeedback(startBtn);
             startBtn.setOnClickListener(this::onClick);
         }
         View rateBtn = findViewById(R.id.rate);
         if (rateBtn != null) {
+            Task_AnimationHelper.applyTouchFeedback(rateBtn);
             rateBtn.setOnClickListener(this::onClick);
         }
         View shareBtn = findViewById(R.id.share);
         if (shareBtn != null) {
+            Task_AnimationHelper.applyTouchFeedback(shareBtn);
             shareBtn.setOnClickListener(this::onClick);
         }
         View privacyBtn = findViewById(R.id.privacy);
         if (privacyBtn != null) {
+            Task_AnimationHelper.applyTouchFeedback(privacyBtn);
             privacyBtn.setOnClickListener(this::onClick);
+        }
+
+        View fuelCard = findViewById(R.id.fuelInclude);
+        if (fuelCard != null) {
+            Task_AnimationHelper.animateSlideUpEntrance(fuelCard, 40f, 380, 50);
+        }
+        if (startBtn != null) {
+            Task_AnimationHelper.animateSlideUpEntrance(startBtn, 50f, 400, 120);
+        }
+        View bottomButtonsRow = findViewById(R.id.rate) != null && findViewById(R.id.rate).getParent() instanceof View
+                ? (View) findViewById(R.id.rate).getParent() : null;
+        if (bottomButtonsRow != null) {
+            Task_AnimationHelper.animateSlideUpEntrance(bottomButtonsRow, 40f, 380, 180);
         }
 
         this.FuelList = new ArrayList<>();
@@ -241,6 +276,9 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
     }
 
     public void onClick(View view) {
+        if (view != null) {
+            Task_AnimationHelper.performClickPunch(view);
+        }
         switch (view.getId()) {
 
             case R.id.privacy:
@@ -250,13 +288,13 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
                 startActivity(privacyIntent);
                 return;
             case R.id.rate :
-                StoreLink();
+                com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_RatingManager.showRatingDialog(this, null);
                 return;
             case R.id.share:
                 ShareApp();
                 return;
             case R.id.start:
-                MyApplication.showInterstitialAd(Task_StartActivity.this, () -> startActivity(new Intent(Task_StartActivity.this, Task_MainActivity.class)));
+                MyApplication.showInterstitialAdWithLoader(Task_StartActivity.this, () -> startActivity(new Intent(Task_StartActivity.this, Task_MainActivity.class)));
                 return;
             default:
                 return;
@@ -264,19 +302,25 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
     }
 
     private boolean checkAndRequestPermissions() {
-        int checkSelfPermission = ContextCompat.checkSelfPermission(this, "android.permission.READ_EXTERNAL_STORAGE");
-        int checkSelfPermission2 = ContextCompat.checkSelfPermission(this, "android.permission.WRITE_EXTERNAL_STORAGE");
-        ArrayList arrayList = new ArrayList();
-        if (checkSelfPermission2 != 0) {
-            arrayList.add("android.permission.WRITE_EXTERNAL_STORAGE");
-        }
-        if (checkSelfPermission != 0) {
-            arrayList.add("android.permission.READ_EXTERNAL_STORAGE");
+        ArrayList<String> arrayList = new ArrayList<>();
+        if (Build.VERSION.SDK_INT < 33) {
+            int checkSelfPermission = ContextCompat.checkSelfPermission(this, "android.permission.READ_EXTERNAL_STORAGE");
+            int checkSelfPermission2 = ContextCompat.checkSelfPermission(this, "android.permission.WRITE_EXTERNAL_STORAGE");
+            if (checkSelfPermission2 != 0) {
+                arrayList.add("android.permission.WRITE_EXTERNAL_STORAGE");
+            }
+            if (checkSelfPermission != 0) {
+                arrayList.add("android.permission.READ_EXTERNAL_STORAGE");
+            }
+        } else {
+            if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS) != 0) {
+                arrayList.add(android.Manifest.permission.POST_NOTIFICATIONS);
+            }
         }
         if (arrayList.isEmpty()) {
             return true;
         }
-        ActivityCompat.requestPermissions(this, (String[]) arrayList.toArray(new String[arrayList.size()]), 1);
+        ActivityCompat.requestPermissions(this, arrayList.toArray(new String[0]), 1);
         return false;
     }
 
@@ -324,4 +368,3 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
         super.onDestroy();
     }
 }
-

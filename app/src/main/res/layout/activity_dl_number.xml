@@ -249,8 +249,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="@color/graybluemediam_light_bg"
-        android:minHeight="@dimen/_170sdp">
+        android:background="@color/graybluemediam_light_bg">
 
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
@@ -260,15 +259,14 @@
 
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/_170sdp"
+                android:layout_height="wrap_content"
                 android:background="@drawable/knack_ad_bg">
 
                 <RelativeLayout
                     android:id="@+id/native_banner_ad_container"
                     android:layout_width="match_parent"
-                    android:layout_height="@dimen/_170sdp"
-                    android:layout_alignParentBottom="true"
-                    android:layout_centerVertical="true"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true" android:minHeight="85dp"
                     android:layout_marginStart="@dimen/_4sdp"
                     android:layout_marginTop="@dimen/_4sdp"
                     android:layout_marginEnd="@dimen/_4sdp"

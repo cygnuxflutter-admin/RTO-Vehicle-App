@@ -5,13 +5,14 @@ import android.util.Log;
 
 import androidx.annotation.NonNull;
 
-import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_AppOpenManager;
-import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_InterstitialAdManager;
 import com.facebook.ads.AudienceNetworkAds;
 import com.google.android.gms.ads.MobileAds;
-import com.vehicle.information.trending.rtoexam.rto.Task_utils.GlobalContext;
+import com.google.firebase.database.FirebaseDatabase;
 import com.onesignal.OneSignal;
-
+import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_AppOpenManager;
+import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_InterstitialAdManager;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.GlobalContext;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AdLogRecorder;
 
 public class MyApplication extends android.app.Application {
 
@@ -21,27 +22,63 @@ public class MyApplication extends android.app.Application {
     public static MyApplication mInstance;
 
     public static void showInterstitialAd(Activity activity, Task_InterstitialAdManager.OnAdLoadInterface onAdLoadInterface) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            if (onAdLoadInterface != null) onAdLoadInterface.onAdClose();
+            return;
+        }
         ((MyApplication) activity.getApplication()).getInterstitialAdManager().showAdIfAvailable(activity, onAdLoadInterface);
     }
+
+    public static void showSearchInterstitialAd(Activity activity, Task_InterstitialAdManager.OnAdLoadInterface onAdLoadInterface) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            if (onAdLoadInterface != null) onAdLoadInterface.onAdClose();
+            return;
+        }
+        ((MyApplication) activity.getApplication()).getInterstitialAdManager().showSearchAdIfAvailable(activity, onAdLoadInterface);
+    }
+
     public static void showInterstitialAdWithOutCount(Activity activity, Task_InterstitialAdManager.OnAdLoadInterface onAdLoadInterface) {
-        if (BuildConfig.DEBUG) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            if (onAdLoadInterface != null) onAdLoadInterface.onAdClose();
+            return;
+        }
+        ((MyApplication) activity.getApplication()).getInterstitialAdManager().showInterstitialAdWithOutCount(activity, onAdLoadInterface);
+    }
+
+    public static void forceShowInterstitialAd(Activity activity, Task_InterstitialAdManager.OnAdLoadInterface onAdLoadInterface) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
             if (onAdLoadInterface != null) onAdLoadInterface.onAdClose();
             return;
         }
         ((MyApplication) activity.getApplication()).getInterstitialAdManager().forceShowInterstitialAd(activity, onAdLoadInterface);
     }
-    public static void forceShowInterstitialAd(Activity activity, Task_InterstitialAdManager.OnAdLoadInterface onAdLoadInterface) {
-        ((MyApplication) activity.getApplication()).getInterstitialAdManager().forceShowInterstitialAd(activity, onAdLoadInterface);
+
+    public static void showInterstitialAdWithLoader(Activity activity, Task_InterstitialAdManager.OnAdLoadInterface onAdLoadInterface) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            if (onAdLoadInterface != null) onAdLoadInterface.onAdClose();
+            return;
+        }
+        ((MyApplication) activity.getApplication()).getInterstitialAdManager().showInterstitialAdWithLoader(activity, onAdLoadInterface);
     }
+
+    public static void showOnboardingInterstitialAd(Activity activity, Task_InterstitialAdManager.OnAdLoadInterface onAdLoadInterface) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            if (onAdLoadInterface != null) onAdLoadInterface.onAdClose();
+            return;
+        }
+        ((MyApplication) activity.getApplication()).getInterstitialAdManager().showOnboardingInterstitialAd(activity, onAdLoadInterface);
+    }
+
     public static void showFaceBookInterstitial(Activity activity, Task_InterstitialAdManager.OnAdLoadInterface onAdLoadInterface) {
-        if (BuildConfig.DEBUG) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
             if (onAdLoadInterface != null) onAdLoadInterface.onAdClose();
             return;
         }
         ((MyApplication) activity.getApplication()).getInterstitialAdManager().showFaceBookInterstitial(activity, onAdLoadInterface);
     }
+
     public static void showEditInterstitialAd(Activity activity, Task_InterstitialAdManager.OnAdLoadInterface onAdLoadInterface) {
-        if (BuildConfig.DEBUG) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
             if (onAdLoadInterface != null) onAdLoadInterface.onAdClose();
             return;
         }
@@ -56,8 +93,10 @@ public class MyApplication extends android.app.Application {
     }
 
     public void loadInterstitialAd() {
-        if (taskInterstitialAdManager == null)
+        if (taskInterstitialAdManager == null) {
             taskInterstitialAdManager = new Task_InterstitialAdManager(MyApplication.this);
+        }
+        taskInterstitialAdManager.fetchAdMobAd();
     }
 
     @Override
@@ -65,8 +104,17 @@ public class MyApplication extends android.app.Application {
         super.onCreate();
         mInstance = this;
 
+        // Enable Firebase Realtime Database disk persistence immediately for 0ms cold-start access
+        try {
+            FirebaseDatabase.getInstance().setPersistenceEnabled(true);
+        } catch (Exception e) {
+            Log.w("MyApplication", "FirebaseDatabase persistence already configured or error: " + e.getMessage());
+        }
+
+        // Task_AdLogRecorder disabled for release
+
         // Enable verbose OneSignal logging to debug issues if needed.
-        OneSignal.setLogLevel(OneSignal.LOG_LEVEL.VERBOSE, OneSignal.LOG_LEVEL.NONE);
+        OneSignal.setLogLevel(OneSignal.LOG_LEVEL.NONE, OneSignal.LOG_LEVEL.NONE);
 
         // OneSignal Initialization
         OneSignal.initWithContext(this);
@@ -84,8 +132,17 @@ public class MyApplication extends android.app.Application {
         }
 
         MobileAds.initialize(this, initializationStatus -> Log.d(" AD", " RTO open ad"));
+        com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager.getInstance(this).init();
         taskAppOpenManager = new Task_AppOpenManager(this);
+        taskAppOpenManager.fetchAd();
+        loadInterstitialAd();
         GlobalContext.initialize(this);
+
+        // Preload anticipation crash & tow animation in cache for instant display
+        com.airbnb.lottie.LottieCompositionFactory.fromRawRes(this, R.raw.task_anim_funny_crash);
+
+        // Ensure offline scheduled local notifications (1000 templates cycle) are active
+        com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_LocalNotificationScheduler.ensureScheduled(this);
     }
 
     public static synchronized MyApplication getInstance() {
@@ -115,9 +172,4 @@ public class MyApplication extends android.app.Application {
     public boolean isAdAvailable() {
         return taskAppOpenManager.isAdAvailable();
     }
-
-
-
 }
-
-

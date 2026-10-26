@@ -27,6 +27,7 @@ import com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_RTODataPr
 import com.vehicle.information.trending.rtoexam.rto.Task_Model.Task_CitiesModel;
 import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_LoadAds;
+import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_NativeAdUtil;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_NetworkUtils;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
 
@@ -53,14 +54,20 @@ public class Task_CityActivity extends AllBaseActivity {
         setContentView(R.layout.task_activity_offices_city);
 
         RelativeLayout rl_ad = this.findViewById(R.id.rl_ad);
-        if (Task_NetworkUtils.isNetworkAvailable(this)) {
-            Task_PreferenceClass taskPreferenceClass = new Task_PreferenceClass(this);
-            if (taskPreferenceClass.getInt("BannerAdShow") == 1) {
-                Task_LoadAds.loadAdmobBannerAd(this, rl_ad);
-            } else {
-                rl_ad.setVisibility(View.GONE);
-                findViewById(R.id.rlBanner).setVisibility(View.GONE);
-            }
+        View rlBanner = findViewById(R.id.rlBanner);
+        Task_PreferenceClass taskPreferenceClass = new Task_PreferenceClass(this);
+        boolean isNativeAdEnabled = taskPreferenceClass.getInt("NativeAdShow", 1) == 1 && Task_NetworkUtils.isNetworkAvailable(this);
+
+        if (isNativeAdEnabled) {
+            // AdMob Policy compliance: Hide sticky bottom banner when native ads are embedded in list view
+            // to prevent high ad density (>30%) and dual-ad visibility violations.
+            if (rl_ad != null) rl_ad.setVisibility(View.GONE);
+            if (rlBanner != null) rlBanner.setVisibility(View.GONE);
+        } else if (Task_NetworkUtils.isNetworkAvailable(this) && taskPreferenceClass.getInt("BannerAdShow") == 1) {
+            Task_LoadAds.loadAdmobBannerAd(this, rl_ad);
+        } else {
+            if (rl_ad != null) rl_ad.setVisibility(View.GONE);
+            if (rlBanner != null) rlBanner.setVisibility(View.GONE);
         }
 
         findViewById(R.id.iv_back).setOnClickListener(new View.OnClickListener() {
@@ -135,9 +142,14 @@ public class Task_CityActivity extends AllBaseActivity {
         this.lv_cities.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> adapterView, View view, int i, long j) {
+                if (cityAdapter.getItemViewType(i) == Task_ListAdapter.VIEW_TYPE_AD) {
+                    return; // Policy compliance: Ad clicks must not trigger app list item navigation
+                }
                 Task_CitiesModel selectedModel = cityAdapter.getItem(i);
-                int originalPos = arrlist.indexOf(selectedModel);
-                if (originalPos < 0) originalPos = i;
+                if (selectedModel == null) return;
+                int realPos = cityAdapter.getRealPosition(i);
+                int originalPos = arrlist != null ? arrlist.indexOf(selectedModel) : realPos;
+                if (originalPos < 0) originalPos = realPos;
 
                 Intent intent = new Intent(Task_CityActivity.this, Task_OfficeDetailsActivity.class);
                 intent.putExtra("states_name", Task_CityActivity.this.str_states_name);

@@ -35,7 +35,7 @@
             android:layout_marginStart="8dp"
             android:layout_weight="1"
             android:fontFamily="@font/task_roboto_bold"
-            android:text="પરીક્ષાની તૈયારી"
+            android:text="Exam Preparation"
             android:textColor="@color/white"
             android:textSize="19sp" />
     </LinearLayout>
@@ -67,7 +67,7 @@
                 android:focusable="true"
                 android:fontFamily="@font/task_roboto_bold"
                 android:gravity="center"
-                android:text="પ્રશ્નો"
+                android:text="Questions"
                 android:textColor="@color/white"
                 android:textSize="14sp" />
 
@@ -81,7 +81,7 @@
                 android:focusable="true"
                 android:fontFamily="@font/task_roboto_bold"
                 android:gravity="center"
-                android:text="ચિહ્નો"
+                android:text="Signs"
                 android:textColor="#64748B"
                 android:textSize="14sp" />
         </LinearLayout>

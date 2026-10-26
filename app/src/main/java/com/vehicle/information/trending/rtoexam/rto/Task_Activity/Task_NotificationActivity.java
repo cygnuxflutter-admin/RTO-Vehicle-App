@@ -80,13 +80,34 @@ public class Task_NotificationActivity extends AllBaseActivity {
                 item.setRead(true);
                 adapter.notifyDataSetChanged();
 
-                // Smart Action Navigation
-                if ("PUC".equalsIgnoreCase(item.getType()) || "INSURANCE".equalsIgnoreCase(item.getType())) {
+                // Smart Action Navigation for all notification categories
+                String type = item.getType() != null ? item.getType().toUpperCase() : "GENERAL";
+                String actionData = item.getActionData() != null ? item.getActionData().toUpperCase() : type;
+
+                if ("PUC".equals(type) || "INSURANCE".equals(type) || "DOCUMENT".equals(type) || "DOCUMENT".equals(actionData)) {
                     startActivity(new Intent(Task_NotificationActivity.this, Task_ExpiryReminderActivity.class));
-                } else if ("EXAM".equalsIgnoreCase(item.getType())) {
+                } else if ("EXAM".equals(type) || "EXAM".equals(actionData)) {
                     Intent intent = new Intent(Task_NotificationActivity.this, Task_LanguageSelectActivity.class);
                     intent.putExtra("from", "from_preparation");
                     startActivity(intent);
+                } else if ("SYMBOL".equals(type) || "SYMBOL".equals(actionData)) {
+                    Intent intent = new Intent(Task_NotificationActivity.this, Task_LanguageSelectActivity.class);
+                    intent.putExtra("from", "from_symbol");
+                    startActivity(intent);
+                } else if ("RULES".equals(type) || "SAFETY".equals(type) || "RULES".equals(actionData)) {
+                    Intent intent = new Intent(Task_NotificationActivity.this, Task_RulesActivity.class);
+                    intent.putExtra("from", "from_exam");
+                    startActivity(intent);
+                } else if ("FUEL".equals(type) || "FUEL".equals(actionData)) {
+                    startActivity(new Intent(Task_NotificationActivity.this, Task_FuelCityActivity.class));
+                } else if ("MILEAGE".equals(type) || "MILEAGE".equals(actionData)) {
+                    startActivity(new Intent(Task_NotificationActivity.this, Task_MileageCalculatorActivity.class));
+                } else if ("LOAN".equals(type) || "CALCULATOR".equals(type) || "LOAN".equals(actionData)) {
+                    startActivity(new Intent(Task_NotificationActivity.this, Task_LoanEmiActivity.class));
+                } else if ("CHALLAN".equals(type) || "CHALLAN".equals(actionData)) {
+                    startActivity(new Intent(Task_NotificationActivity.this, Task_ChallanSearchActivity.class));
+                } else if ("OFFICE".equals(type) || "OFFICE".equals(actionData)) {
+                    startActivity(new Intent(Task_NotificationActivity.this, Task_OficeActivity.class));
                 }
             });
             rvNotifications.setAdapter(adapter);

@@ -23,7 +23,7 @@
             android:paddingTop="3dp"
             android:paddingEnd="8dp"
             android:paddingBottom="3dp"
-            android:text="પ્રશ્ન"
+            android:text="Que"
             android:textColor="#1E40AF"
             android:textSize="12sp" />
 
@@ -64,7 +64,7 @@
             android:paddingTop="3dp"
             android:paddingEnd="8dp"
             android:paddingBottom="3dp"
-            android:text="જવાબ"
+            android:text="Ans"
             android:textColor="#16A34A"
             android:textSize="12sp" />
 

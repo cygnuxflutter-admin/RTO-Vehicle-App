@@ -9,6 +9,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.util.Log;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -17,13 +18,18 @@ import android.widget.ImageView;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.vehicle.information.trending.rtoexam.rto.MyApplication;
 import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_DBHandler;
 import com.vehicle.information.trending.rtoexam.rto.Task_Extra.Task_MemsUtil;
 import com.vehicle.information.trending.rtoexam.rto.Task_Extra.Task_QueConstructor;
+import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RewardVideoManager;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnimationHelper;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -70,6 +76,7 @@ public class Task_QuizActivity extends AllBaseActivity {
     int positive = 0;
     int questionId = 0;
     final CounterClass timer = new CounterClass(31000, 1000);
+    private Dialog wrongLimitDialog;
 
     @Override
     public void onCreate(Bundle bundle) {
@@ -90,6 +97,13 @@ public class Task_QuizActivity extends AllBaseActivity {
             com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_LoadAds.loadAdmobBannerAd(this, rl_ad);
         }
 
+        // Ensure free daily attempt is marked as used if this exam was the free one
+        if (com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_ExamDailyLimitManager.canTakeFreeExam(this)) {
+            com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_ExamDailyLimitManager.recordFreeExamUsed(this);
+        }
+
+        // Preload rewarded video ad for results screen / next attempt
+
         if (this.str_language.equalsIgnoreCase("gujarati")) {
             this.images = this.images_gujarati;
         } else if (this.str_language.equalsIgnoreCase("hindi")) {
@@ -106,7 +120,12 @@ public class Task_QuizActivity extends AllBaseActivity {
         this.radioButton3 = findViewById(R.id.radioButton3);
         this.radioButton = findViewById(R.id.radioButton);
         this.radioButton2 = findViewById(R.id.radioButton2);
+        this.rgChoice = findViewById(R.id.rgChoice);
         this.btnNext = findViewById(R.id.btnNext);
+        Task_AnimationHelper.applyTouchFeedback(this.btnNext);
+        Task_AnimationHelper.applyTouchFeedback(this.radioButton);
+        Task_AnimationHelper.applyTouchFeedback(this.radioButton2);
+        Task_AnimationHelper.applyTouchFeedback(this.radioButton3);
 
         if (this.str_language.equalsIgnoreCase("gujarati")) {
             this.btnNext.setText("આગળ");
@@ -127,6 +146,7 @@ public class Task_QuizActivity extends AllBaseActivity {
         ButtonEnable();
 
         this.btnNext.setOnClickListener(view -> {
+            Task_AnimationHelper.performClickPunch(view);
             Task_QuizActivity.this.timer.cancel();
             Task_QuizActivity.this.tvTimer.setText("");
             Task_QuizActivity m_rtoQuizes = Task_QuizActivity.this;
@@ -135,13 +155,17 @@ public class Task_QuizActivity extends AllBaseActivity {
 
             if (selectedRb != null) {
                 Task_QuizActivity.this.myAnsList.add("" + selectedRb.getText());
+                boolean isCorrectOption = Task_QuizActivity.this.currentquestion.getAnswer().equals(selectedRb.getText());
+                Task_AnalyticsManager.getInstance(Task_QuizActivity.this).trackQuizOptionSelected(Task_QuizActivity.this.f16k, isCorrectOption);
                 if (Task_QuizActivity.this.currentquestion.getAnswer().equals(selectedRb.getText())) {
                     Task_QuizActivity.this.Score++;
                     Task_QuizActivity.this.positive++;
                     Task_QuizActivity.this.tvPositive.setText("" + Task_QuizActivity.this.positive);
+                    Task_AnimationHelper.animatePop(Task_QuizActivity.this.tvPositive);
                 } else {
                     Task_QuizActivity.this.negative++;
                     Task_QuizActivity.this.tvNegative.setText("" + Task_QuizActivity.this.negative);
+                    Task_AnimationHelper.animatePop(Task_QuizActivity.this.tvNegative);
                 }
             } else {
                 if (Task_QuizActivity.this.str_language.equalsIgnoreCase("gujarati")) {
@@ -155,15 +179,15 @@ public class Task_QuizActivity extends AllBaseActivity {
                 Task_QuizActivity.this.tvNegative.setText("" + Task_QuizActivity.this.negative);
             }
 
-            // Check if exam is finished (Score >= 9 OR reached 15 questions OR questions exhausted)
-            if (Task_QuizActivity.this.Score >= PASSING_SCORE || Task_QuizActivity.this.f16k >= TOTAL_EXAM_QUESTIONS || Task_QuizActivity.this.questionId >= Task_QuizActivity.this.quesList.size()) {
-                finishQuiz();
+            // Check if exam is finished or 2 wrong answers reached
+            if (Task_QuizActivity.this.Score >= PASSING_SCORE) {
+                Task_QuizActivity.this.finishQuiz();
+            } else if (Task_QuizActivity.this.negative >= 2) {
+                Task_QuizActivity.this.showWrongLimitRewardDialog();
+            } else if (Task_QuizActivity.this.f16k >= TOTAL_EXAM_QUESTIONS || Task_QuizActivity.this.questionId >= Task_QuizActivity.this.quesList.size()) {
+                Task_QuizActivity.this.finishQuiz();
             } else {
-                Task_QuizActivity.this.currentquestion = Task_QuizActivity.this.quesList.get(Task_QuizActivity.this.questionId);
-                Task_QuizActivity.this.rgChoice.clearCheck();
-                Task_QuizActivity.this.setQuestionsView();
-                Task_QuizActivity.this.curr();
-                Task_QuizActivity.this.timer.start();
+                Task_QuizActivity.this.loadNextQuestion();
             }
         });
     }
@@ -174,6 +198,9 @@ public class Task_QuizActivity extends AllBaseActivity {
     }
 
     private void proceedToResult() {
+        double percentage = (this.Score / (double) TOTAL_EXAM_QUESTIONS) * 100.0;
+        boolean isPassed = this.Score >= PASSING_SCORE;
+        Task_AnalyticsManager.getInstance(this).trackQuizCompleted(this.Score, TOTAL_EXAM_QUESTIONS, percentage, isPassed);
         Intent intent = new Intent(Task_QuizActivity.this, Task_ResultActivity.class);
         Bundle bundle = new Bundle();
         bundle.putInt("score", this.Score);
@@ -325,16 +352,16 @@ public class Task_QuizActivity extends AllBaseActivity {
                     Task_QuizActivity.this.negative++;
                     Task_QuizActivity.this.tvNegative.setText("" + Task_QuizActivity.this.negative);
 
-                    if (Task_QuizActivity.this.Score >= PASSING_SCORE || Task_QuizActivity.this.f16k >= TOTAL_EXAM_QUESTIONS || Task_QuizActivity.this.questionId >= Task_QuizActivity.this.quesList.size()) {
-                        dialog.cancel();
-                        finishQuiz();
+                    dialog.cancel();
+
+                    if (Task_QuizActivity.this.Score >= PASSING_SCORE) {
+                        Task_QuizActivity.this.finishQuiz();
+                    } else if (Task_QuizActivity.this.negative >= 2) {
+                        Task_QuizActivity.this.showWrongLimitRewardDialog();
+                    } else if (Task_QuizActivity.this.f16k >= TOTAL_EXAM_QUESTIONS || Task_QuizActivity.this.questionId >= Task_QuizActivity.this.quesList.size()) {
+                        Task_QuizActivity.this.finishQuiz();
                     } else {
-                        CounterClass.this.start();
-                        Task_QuizActivity.this.currentquestion = Task_QuizActivity.this.quesList.get(Task_QuizActivity.this.questionId);
-                        Task_QuizActivity.this.curr();
-                        Task_QuizActivity.this.rgChoice.clearCheck();
-                        Task_QuizActivity.this.setQuestionsView();
-                        dialog.cancel();
+                        Task_QuizActivity.this.loadNextQuestion();
                     }
                 });
             }
@@ -398,6 +425,11 @@ public class Task_QuizActivity extends AllBaseActivity {
         this.radioButton2.setText(this.currentquestion.getOption2());
         this.radioButton3.setText(this.currentquestion.getOption3());
 
+        Task_AnimationHelper.animateSlideInFromRight(this.tvQuestion, 100f, 250, 0);
+        if (this.rgChoice != null) {
+            Task_AnimationHelper.animateSlideInFromRight(this.rgChoice, 140f, 280, 40);
+        }
+
         this.QuestionNumbers.add("" + this.currentquestion.getQuestion());
         this.Correctans.add("" + this.currentquestion.getAnswer());
         this.Photo.add("" + this.currentquestion.getPhoto());
@@ -427,7 +459,10 @@ public class Task_QuizActivity extends AllBaseActivity {
             if (resId > 1000) {
                 this.ivImage.setImageResource(resId);
                 this.ivImage.setVisibility(View.VISIBLE);
-                if (cvImageWrapper != null) cvImageWrapper.setVisibility(View.VISIBLE);
+                if (cvImageWrapper != null) {
+                    cvImageWrapper.setVisibility(View.VISIBLE);
+                    Task_AnimationHelper.animateSlideInFromRight(cvImageWrapper, 80f, 240, 20);
+                }
             } else {
                 this.ivImage.setVisibility(View.GONE);
                 if (cvImageWrapper != null) cvImageWrapper.setVisibility(View.GONE);
@@ -485,6 +520,184 @@ public class Task_QuizActivity extends AllBaseActivity {
         btnContinue.setOnClickListener(v -> dialog.dismiss());
 
         dialog.show();
+    }
+
+    public void loadNextQuestion() {
+        if (this.Score >= PASSING_SCORE || this.f16k >= TOTAL_EXAM_QUESTIONS || this.questionId >= this.quesList.size()) {
+            finishQuiz();
+            return;
+        }
+        this.currentquestion = this.quesList.get(this.questionId);
+        this.rgChoice.clearCheck();
+        setQuestionsView();
+        curr();
+        this.timer.start();
+    }
+
+    public void showWrongLimitRewardDialog() {
+        if (isFinishing() || isDestroyed()) return;
+
+        this.timer.cancel();
+
+        if (this.wrongLimitDialog != null && this.wrongLimitDialog.isShowing()) {
+            try {
+                this.wrongLimitDialog.dismiss();
+            } catch (Exception ignored) {}
+        }
+
+        final Dialog dialog = new Dialog(this);
+        this.wrongLimitDialog = dialog;
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.task_dialog_wrong_limit_reward);
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+        dialog.setCanceledOnTouchOutside(false);
+        dialog.setCancelable(false);
+
+        TextView tvTitle = dialog.findViewById(R.id.tv_wrong_title);
+        TextView tvBadge = dialog.findViewById(R.id.tv_wrong_badge);
+        TextView tvMessage = dialog.findViewById(R.id.tv_wrong_message);
+        Button btnRewardAd = dialog.findViewById(R.id.btn_watch_reward_ad);
+        Button btnQuitExam = dialog.findViewById(R.id.btn_quit_exam);
+
+        Task_AnimationHelper.applyTouchFeedback(btnRewardAd);
+        Task_AnimationHelper.applyTouchFeedback(btnQuitExam);
+
+        if (this.str_language != null && this.str_language.equalsIgnoreCase("gujarati")) {
+            tvTitle.setText("2 ખોટા જવાબો આપ્યા!");
+            tvBadge.setText("⚠️ મહત્તમ ખોટા જવાબોની મર્યાદા પૂરી થઈ (2/2)");
+            tvMessage.setText("તમે 2 પ્રશ્નોના ખોટા જવાબ આપ્યા છે.\nપરીક્ષા આગળ ચાલુ રાખવા માટે 1 વધારાનો ચાન્સ મેળવવા વિડીયો જાહેરાત જુઓ, અથવા પરીક્ષા છોડી દો.");
+            btnRewardAd.setText("▶ જાહેરાત જુઓ (+1 ચાન્સ મેળવો)");
+            btnQuitExam.setText("પરીક્ષા છોડો (Exit Exam)");
+        } else if (this.str_language != null && this.str_language.equalsIgnoreCase("hindi")) {
+            tvTitle.setText("2 गलत उत्तर दिए गए!");
+            tvBadge.setText("⚠️ अधिकतम गलत उत्तरों की सीमा समाप्त (2/2)");
+            tvMessage.setText("आपने 2 प्रश्नों के गलत उत्तर दिए हैं।\nपरीक्षा जारी रखने के लिए 1 अतिरिक्त मौका पाने हेतु वीडियो विज्ञापन देखें, या परीक्षा छोड़ें।");
+            btnRewardAd.setText("▶ विज्ञापन देखें (+1 मौका पाएं)");
+            btnQuitExam.setText("परीक्षा छोड़ें (Exit Exam)");
+        } else {
+            tvTitle.setText("2 Wrong Answers Given!");
+            tvBadge.setText("⚠️ Max wrong answers limit reached (2/2)");
+            tvMessage.setText("You have given 2 wrong answers.\nWatch a short video ad to get 1 extra chance and continue the exam, or quit now.");
+            btnRewardAd.setText("▶ Watch Ad (Get +1 Chance)");
+            btnQuitExam.setText("Quit Exam");
+        }
+
+        btnQuitExam.setOnClickListener(v -> {
+            Task_AnimationHelper.performClickPunch(v);
+            dialog.dismiss();
+            this.timer.cancel();
+            MyApplication.showInterstitialAd(Task_QuizActivity.this, this::finishQuiz);
+        });
+
+        dialog.setOnKeyListener((dialogInterface, keyCode, event) -> {
+            if (keyCode == KeyEvent.KEYCODE_BACK && event.getAction() == KeyEvent.ACTION_UP) {
+                dialog.dismiss();
+                this.timer.cancel();
+                MyApplication.showInterstitialAd(Task_QuizActivity.this, this::finishQuiz);
+                return true;
+            }
+            return false;
+        });
+
+        btnRewardAd.setOnClickListener(v -> {
+            Task_AnimationHelper.performClickPunch(v);
+            btnRewardAd.setEnabled(false);
+
+            Task_RewardVideoManager.showRewardVideoAd(Task_QuizActivity.this, new Task_RewardVideoManager.OnRewardAdLoadInterface() {
+                @Override
+                public void onAdClose(boolean isWithReward) {
+                    runOnUiThread(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        btnRewardAd.setEnabled(true);
+                        if (isWithReward) {
+                            dialog.dismiss();
+                            // Restore 1 chance: decrease negative counter back to 1
+                            Task_QuizActivity.this.negative = 1;
+                            Task_QuizActivity.this.tvNegative.setText("" + Task_QuizActivity.this.negative);
+                            Task_AnimationHelper.animatePop(Task_QuizActivity.this.tvNegative);
+
+                            String toastMsg;
+                            if ("gujarati".equalsIgnoreCase(Task_QuizActivity.this.str_language)) {
+                                toastMsg = "🎉 તમને 1 વધારાનો ચાન્સ મળ્યો છે! પરીક્ષા ચાલુ રાખો.";
+                            } else if ("hindi".equalsIgnoreCase(Task_QuizActivity.this.str_language)) {
+                                toastMsg = "🎉 आपको 1 अतिरिक्त मौका मिला है! परीक्षा जारी रखें।";
+                            } else {
+                                toastMsg = "🎉 You earned 1 extra chance! Continuing exam.";
+                            }
+                            Toast.makeText(Task_QuizActivity.this, toastMsg, Toast.LENGTH_SHORT).show();
+
+                            // Preload next reward ad
+
+                            if (Task_QuizActivity.this.Score >= PASSING_SCORE || Task_QuizActivity.this.f16k >= TOTAL_EXAM_QUESTIONS || Task_QuizActivity.this.questionId >= Task_QuizActivity.this.quesList.size()) {
+                                finishQuiz();
+                            } else {
+                                loadNextQuestion();
+                            }
+                        } else {
+                            String skipMsg;
+                            if ("gujarati".equalsIgnoreCase(Task_QuizActivity.this.str_language)) {
+                                skipMsg = "તમે સંપૂર્ણ જાહેરાત જોઈ નથી. ચાન્સ મેળવવા માટે કૃપા કરીને આખી જાહેરાત જુઓ.";
+                            } else if ("hindi".equalsIgnoreCase(Task_QuizActivity.this.str_language)) {
+                                skipMsg = "आपने पूरा विज्ञापन नहीं देखा। मौका पाने के लिए कृपया पूरा विज्ञापन देखें।";
+                            } else {
+                                skipMsg = "You did not watch the complete ad. Please watch fully to get an extra chance.";
+                            }
+                            Toast.makeText(Task_QuizActivity.this, skipMsg, Toast.LENGTH_LONG).show();
+                        }
+                    });
+                }
+
+                @Override
+                public void onAdFail() {
+                    runOnUiThread(() -> {
+                        if (isFinishing() || isDestroyed()) return;
+                        btnRewardAd.setEnabled(true);
+                        dialog.dismiss();
+                        // Fallback: If ad failed to load, give reward so user isn't stuck
+                        Task_QuizActivity.this.negative = 1;
+                        Task_QuizActivity.this.tvNegative.setText("" + Task_QuizActivity.this.negative);
+                        Task_AnimationHelper.animatePop(Task_QuizActivity.this.tvNegative);
+
+                        String toastMsg;
+                        if ("gujarati".equalsIgnoreCase(Task_QuizActivity.this.str_language)) {
+                            toastMsg = "🎉 તમને 1 વધારાનો ચાન્સ મળ્યો છે! પરીક્ષા ચાલુ રાખો.";
+                        } else if ("hindi".equalsIgnoreCase(Task_QuizActivity.this.str_language)) {
+                            toastMsg = "🎉 आपको 1 अतिरिक्त मौका मिला है! परीक्षा जारी रखें।";
+                        } else {
+                            toastMsg = "🎉 You earned 1 extra chance! Continuing exam.";
+                        }
+                        Toast.makeText(Task_QuizActivity.this, toastMsg, Toast.LENGTH_SHORT).show();
+
+                        if (Task_QuizActivity.this.Score >= PASSING_SCORE || Task_QuizActivity.this.f16k >= TOTAL_EXAM_QUESTIONS || Task_QuizActivity.this.questionId >= Task_QuizActivity.this.quesList.size()) {
+                            finishQuiz();
+                        } else {
+                            loadNextQuestion();
+                        }
+                    });
+                }
+            });
+        });
+
+        try {
+            dialog.show();
+        } catch (Exception ignored) {}
+    }
+
+    @Override
+    public void onDestroy() {
+        super.onDestroy();
+        if (this.timer != null) {
+            this.timer.cancel();
+        }
+        if (this.wrongLimitDialog != null && this.wrongLimitDialog.isShowing()) {
+            try {
+                this.wrongLimitDialog.dismiss();
+            } catch (Exception ignored) {}
+            this.wrongLimitDialog = null;
+        }
     }
 }
 

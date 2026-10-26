@@ -226,6 +226,26 @@
                 </RelativeLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Native Ad Container (Google AdMob Policy Compliant) -->
+            <RelativeLayout
+                android:id="@+id/ads"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:layout_marginTop="2dp"
+                android:layout_marginBottom="14dp"
+                android:visibility="gone">
+
+                <RelativeLayout
+                    android:id="@+id/native_banner_ad_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <include layout="@layout/task_native_ad_layout_loading" />
+                </RelativeLayout>
+            </RelativeLayout>
+
             <!-- HERO CARD 2: EXAM PREPARATION / QUESTION BANK -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_rto_exam_prep"
@@ -373,43 +393,121 @@
                     app:strokeColor="#E2E8F0"
                     app:strokeWidth="1dp">
 
-                    <LinearLayout
+                    <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_horizontal"
-                        android:orientation="vertical"
-                        android:paddingStart="12dp"
-                        android:paddingTop="16dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="16dp">
+                        android:layout_height="match_parent">
 
-                        <ImageView
-                            android:id="@+id/iv_rto_symbols"
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:adjustViewBounds="true"
-                            android:src="@drawable/img_3d_traffic_signs" />
+                        <LinearLayout
+                            android:id="@+id/layout_symbols_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:paddingStart="12dp"
+                            android:paddingTop="16dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="16dp">
 
+                            <ImageView
+                                android:id="@+id/iv_rto_symbols"
+                                android:layout_width="60dp"
+                                android:layout_height="60dp"
+                                android:adjustViewBounds="true"
+                                android:src="@drawable/img_3d_traffic_signs" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:gravity="center"
+                                android:text="Traffic Signs"
+                                android:textColor="@color/theme_text_primary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:gravity="center"
+                                android:text="Mandatory &amp; caution signs"
+                                android:textColor="@color/theme_text_secondary"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <!-- Frosted Blur Lock Overlay -->
+                        <FrameLayout
+                            android:id="@+id/overlay_symbols_locked"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_frosted_blur_overlay"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <FrameLayout
+                                    android:layout_width="44dp"
+                                    android:layout_height="44dp"
+                                    android:background="@drawable/bg_lock_glow_circle">
+
+                                    <ImageView
+                                        android:layout_width="22dp"
+                                        android:layout_height="22dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_lock_gold" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:text="🔒 Traffic Signs"
+                                    android:textColor="#0F172A"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:background="@drawable/bg_btn_lock_unlock"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:paddingStart="9dp"
+                                    android:paddingTop="3dp"
+                                    android:paddingEnd="9dp"
+                                    android:paddingBottom="3dp"
+                                    android:text="🎬 Unlock"
+                                    android:textColor="#B45309"
+                                    android:textSize="10.5sp" />
+                            </LinearLayout>
+                        </FrameLayout>
+
+                        <!-- Lock / 24h Badge -->
                         <TextView
+                            android:id="@+id/tv_traffic_signs_badge"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_gravity="top|end"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_badge_signs_locked"
                             android:fontFamily="@font/task_roboto_bold"
-                            android:gravity="center"
-                            android:text="Traffic Signs"
-                            android:textColor="@color/theme_text_primary"
-                            android:textSize="14sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:fontFamily="@font/task_roboto_regular"
-                            android:gravity="center"
-                            android:text="Mandatory &amp; caution signs"
-                            android:textColor="@color/theme_text_secondary"
-                            android:textSize="11sp" />
-                    </LinearLayout>
+                            android:paddingStart="7dp"
+                            android:paddingTop="3dp"
+                            android:paddingEnd="7dp"
+                            android:paddingBottom="3dp"
+                            android:text="🔒 24 Hours"
+                            android:textColor="#B45309"
+                            android:textSize="9sp" />
+                    </FrameLayout>
                 </com.google.android.material.card.MaterialCardView>
 
                 <!-- RTO Offices Card -->
@@ -539,17 +637,132 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- SECTION 3: VEHICLE TOOLS & CALCULATORS (2x2 GRID) -->
-            <TextView
-                android:layout_width="wrap_content"
+            <!-- Native Ad Container 2 (Google AdMob Policy Compliant) -->
+            <RelativeLayout
+                android:id="@+id/ads2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="12dp"
+                android:visibility="gone">
+
+                <RelativeLayout
+                    android:id="@+id/native_banner_ad_container2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <include layout="@layout/task_native_ad_layout_loading" />
+                </RelativeLayout>
+            </RelativeLayout>
+
+            <!-- SECTION 3: SPECIAL VEHICLE TOOLS & CALCULATORS (REWARD AD UNLOCK) -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="2dp"
                 android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/task_roboto_bold"
+                    android:text="Vehicle Calculators &amp; Tools"
+                    android:textColor="@color/theme_text_primary"
+                    android:textSize="16sp" />
+
+                <TextView
+                    android:id="@+id/tv_special_section_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_badge_special_star"
+                    android:fontFamily="@font/task_roboto_bold"
+                    android:paddingStart="8dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="3dp"
+                    android:text="⭐ SPECIAL MODULES"
+                    android:textColor="#B45309"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <!-- Special Modules 24h Unlock Banner Bar -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_special_banner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
                 android:layout_marginBottom="10dp"
-                android:fontFamily="@font/task_roboto_bold"
-                android:text="Vehicle Calculators &amp; Tools"
-                android:textColor="@color/theme_text_primary"
-                android:textSize="16sp" />
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="0dp"
+                app:strokeColor="#FDE68A"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_special_banner"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="10dp">
+
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:src="@drawable/ic_video_reward"
+                        app:tint="#D97706" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="Special Module Access 🎬"
+                            android:textColor="#0F172A"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:fontFamily="@font/task_roboto_regular"
+                            android:text="Watch a video ad to use any tool for 24h"
+                            android:textColor="#64748B"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_special_banner_action"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_badge_signs_locked"
+                        android:fontFamily="@font/task_roboto_bold"
+                        android:paddingStart="8dp"
+                        android:paddingTop="4dp"
+                        android:paddingEnd="8dp"
+                        android:paddingBottom="4dp"
+                        android:text="🎬 Unlock"
+                        android:textColor="#B45309"
+                        android:textSize="10sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <!-- Row 1: Loan EMI & Mileage Calculator -->
             <LinearLayout
@@ -579,42 +792,120 @@
                     app:strokeColor="#E2E8F0"
                     app:strokeWidth="1dp">
 
-                    <LinearLayout
+                    <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_horizontal"
-                        android:orientation="vertical"
-                        android:paddingStart="12dp"
-                        android:paddingTop="16dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="16dp">
+                        android:layout_height="match_parent">
 
-                        <ImageView
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:adjustViewBounds="true"
-                            android:src="@drawable/icon_3d_hp_endorse" />
+                        <LinearLayout
+                            android:id="@+id/layout_loan_emi_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:paddingStart="12dp"
+                            android:paddingTop="16dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="16dp">
 
+                            <ImageView
+                                android:layout_width="60dp"
+                                android:layout_height="60dp"
+                                android:adjustViewBounds="true"
+                                android:src="@drawable/icon_3d_hp_endorse" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:gravity="center"
+                                android:text="Loan &amp; EMI Calc"
+                                android:textColor="@color/theme_text_primary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:gravity="center"
+                                android:text="Monthly EMI &amp; interest"
+                                android:textColor="@color/theme_text_secondary"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <!-- Frosted Blur Lock Overlay -->
+                        <FrameLayout
+                            android:id="@+id/overlay_loan_emi_locked"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_frosted_blur_overlay"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <FrameLayout
+                                    android:layout_width="44dp"
+                                    android:layout_height="44dp"
+                                    android:background="@drawable/bg_lock_glow_circle">
+
+                                    <ImageView
+                                        android:layout_width="22dp"
+                                        android:layout_height="22dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_lock_gold" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:text="🔒 Special Tool"
+                                    android:textColor="#0F172A"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:background="@drawable/bg_btn_lock_unlock"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:paddingStart="9dp"
+                                    android:paddingTop="3dp"
+                                    android:paddingEnd="9dp"
+                                    android:paddingBottom="3dp"
+                                    android:text="🎬 Unlock"
+                                    android:textColor="#B45309"
+                                    android:textSize="10.5sp" />
+                            </LinearLayout>
+                        </FrameLayout>
+
+                        <!-- Lock / 24h Badge -->
                         <TextView
+                            android:id="@+id/tv_loan_emi_badge"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_gravity="top|end"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_badge_signs_locked"
                             android:fontFamily="@font/task_roboto_bold"
-                            android:gravity="center"
-                            android:text="Loan &amp; EMI Calc"
-                            android:textColor="@color/theme_text_primary"
-                            android:textSize="14sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:fontFamily="@font/task_roboto_regular"
-                            android:gravity="center"
-                            android:text="Monthly EMI &amp; interest"
-                            android:textColor="@color/theme_text_secondary"
-                            android:textSize="11sp" />
-                    </LinearLayout>
+                            android:paddingStart="7dp"
+                            android:paddingTop="3dp"
+                            android:paddingEnd="7dp"
+                            android:paddingBottom="3dp"
+                            android:text="🔒 24 Hours"
+                            android:textColor="#B45309"
+                            android:textSize="9sp" />
+                    </FrameLayout>
                 </com.google.android.material.card.MaterialCardView>
 
                 <!-- Mileage & Trip Cost Card -->
@@ -634,42 +925,120 @@
                     app:strokeColor="#E2E8F0"
                     app:strokeWidth="1dp">
 
-                    <LinearLayout
+                    <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_horizontal"
-                        android:orientation="vertical"
-                        android:paddingStart="12dp"
-                        android:paddingTop="16dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="16dp">
+                        android:layout_height="match_parent">
 
-                        <ImageView
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:adjustViewBounds="true"
-                            android:src="@drawable/img_3d_fuel_pump" />
+                        <LinearLayout
+                            android:id="@+id/layout_mileage_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:paddingStart="12dp"
+                            android:paddingTop="16dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="16dp">
 
+                            <ImageView
+                                android:layout_width="60dp"
+                                android:layout_height="60dp"
+                                android:adjustViewBounds="true"
+                                android:src="@drawable/img_3d_fuel_pump" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:gravity="center"
+                                android:text="Mileage &amp; Fuel"
+                                android:textColor="@color/theme_text_primary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:gravity="center"
+                                android:text="Trip budget &amp; km/L"
+                                android:textColor="@color/theme_text_secondary"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <!-- Frosted Blur Lock Overlay -->
+                        <FrameLayout
+                            android:id="@+id/overlay_mileage_locked"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_frosted_blur_overlay"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <FrameLayout
+                                    android:layout_width="44dp"
+                                    android:layout_height="44dp"
+                                    android:background="@drawable/bg_lock_glow_circle">
+
+                                    <ImageView
+                                        android:layout_width="22dp"
+                                        android:layout_height="22dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_lock_gold" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:text="🔒 Special Tool"
+                                    android:textColor="#0F172A"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:background="@drawable/bg_btn_lock_unlock"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:paddingStart="9dp"
+                                    android:paddingTop="3dp"
+                                    android:paddingEnd="9dp"
+                                    android:paddingBottom="3dp"
+                                    android:text="🎬 Unlock"
+                                    android:textColor="#B45309"
+                                    android:textSize="10.5sp" />
+                            </LinearLayout>
+                        </FrameLayout>
+
+                        <!-- Lock / 24h Badge -->
                         <TextView
+                            android:id="@+id/tv_mileage_badge"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_gravity="top|end"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_badge_signs_locked"
                             android:fontFamily="@font/task_roboto_bold"
-                            android:gravity="center"
-                            android:text="Mileage &amp; Fuel"
-                            android:textColor="@color/theme_text_primary"
-                            android:textSize="14sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:fontFamily="@font/task_roboto_regular"
-                            android:gravity="center"
-                            android:text="Trip budget &amp; km/L"
-                            android:textColor="@color/theme_text_secondary"
-                            android:textSize="11sp" />
-                    </LinearLayout>
+                            android:paddingStart="7dp"
+                            android:paddingTop="3dp"
+                            android:paddingEnd="7dp"
+                            android:paddingBottom="3dp"
+                            android:text="🔒 24 Hours"
+                            android:textColor="#B45309"
+                            android:textSize="9sp" />
+                    </FrameLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
 
@@ -702,42 +1071,120 @@
                     app:strokeColor="#E2E8F0"
                     app:strokeWidth="1dp">
 
-                    <LinearLayout
+                    <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_horizontal"
-                        android:orientation="vertical"
-                        android:paddingStart="12dp"
-                        android:paddingTop="16dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="16dp">
+                        android:layout_height="match_parent">
 
-                        <ImageView
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:adjustViewBounds="true"
-                            android:src="@drawable/icon_3d_owner_trans" />
+                        <LinearLayout
+                            android:id="@+id/layout_resale_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:paddingStart="12dp"
+                            android:paddingTop="16dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="16dp">
 
+                            <ImageView
+                                android:layout_width="60dp"
+                                android:layout_height="60dp"
+                                android:adjustViewBounds="true"
+                                android:src="@drawable/icon_3d_owner_trans" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:gravity="center"
+                                android:text="Resale Value"
+                                android:textColor="@color/theme_text_primary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:gravity="center"
+                                android:text="Car &amp; bike valuation"
+                                android:textColor="@color/theme_text_secondary"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <!-- Frosted Blur Lock Overlay -->
+                        <FrameLayout
+                            android:id="@+id/overlay_resale_locked"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_frosted_blur_overlay"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <FrameLayout
+                                    android:layout_width="44dp"
+                                    android:layout_height="44dp"
+                                    android:background="@drawable/bg_lock_glow_circle">
+
+                                    <ImageView
+                                        android:layout_width="22dp"
+                                        android:layout_height="22dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_lock_gold" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:text="🔒 Special Tool"
+                                    android:textColor="#0F172A"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:background="@drawable/bg_btn_lock_unlock"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:paddingStart="9dp"
+                                    android:paddingTop="3dp"
+                                    android:paddingEnd="9dp"
+                                    android:paddingBottom="3dp"
+                                    android:text="🎬 Unlock"
+                                    android:textColor="#B45309"
+                                    android:textSize="10.5sp" />
+                            </LinearLayout>
+                        </FrameLayout>
+
+                        <!-- Lock / 24h Badge -->
                         <TextView
+                            android:id="@+id/tv_resale_badge"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_gravity="top|end"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_badge_signs_locked"
                             android:fontFamily="@font/task_roboto_bold"
-                            android:gravity="center"
-                            android:text="Resale Value"
-                            android:textColor="@color/theme_text_primary"
-                            android:textSize="14sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:fontFamily="@font/task_roboto_regular"
-                            android:gravity="center"
-                            android:text="Car &amp; bike valuation"
-                            android:textColor="@color/theme_text_secondary"
-                            android:textSize="11sp" />
-                    </LinearLayout>
+                            android:paddingStart="7dp"
+                            android:paddingTop="3dp"
+                            android:paddingEnd="7dp"
+                            android:paddingBottom="3dp"
+                            android:text="🔒 24 Hours"
+                            android:textColor="#B45309"
+                            android:textSize="9sp" />
+                    </FrameLayout>
                 </com.google.android.material.card.MaterialCardView>
 
                 <!-- RTO Forms Hub Card -->
@@ -757,42 +1204,120 @@
                     app:strokeColor="#E2E8F0"
                     app:strokeWidth="1dp">
 
-                    <LinearLayout
+                    <FrameLayout
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_horizontal"
-                        android:orientation="vertical"
-                        android:paddingStart="12dp"
-                        android:paddingTop="16dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="16dp">
+                        android:layout_height="match_parent">
 
-                        <ImageView
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:adjustViewBounds="true"
-                            android:src="@drawable/icon_3d_temp_reg" />
+                        <LinearLayout
+                            android:id="@+id/layout_forms_hub_content"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:paddingStart="12dp"
+                            android:paddingTop="16dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="16dp">
 
+                            <ImageView
+                                android:layout_width="60dp"
+                                android:layout_height="60dp"
+                                android:adjustViewBounds="true"
+                                android:src="@drawable/icon_3d_temp_reg" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:gravity="center"
+                                android:text="RTO Forms Hub"
+                                android:textColor="@color/theme_text_primary"
+                                android:textSize="14sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:gravity="center"
+                                android:text="Forms 20, 26, 28, 35"
+                                android:textColor="@color/theme_text_secondary"
+                                android:textSize="11sp" />
+                        </LinearLayout>
+
+                        <!-- Frosted Blur Lock Overlay -->
+                        <FrameLayout
+                            android:id="@+id/overlay_forms_hub_locked"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@drawable/bg_frosted_blur_overlay"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <FrameLayout
+                                    android:layout_width="44dp"
+                                    android:layout_height="44dp"
+                                    android:background="@drawable/bg_lock_glow_circle">
+
+                                    <ImageView
+                                        android:layout_width="22dp"
+                                        android:layout_height="22dp"
+                                        android:layout_gravity="center"
+                                        android:src="@drawable/ic_lock_gold" />
+                                </FrameLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="6dp"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:text="🔒 Special Tool"
+                                    android:textColor="#0F172A"
+                                    android:textSize="12sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="4dp"
+                                    android:background="@drawable/bg_btn_lock_unlock"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:paddingStart="9dp"
+                                    android:paddingTop="3dp"
+                                    android:paddingEnd="9dp"
+                                    android:paddingBottom="3dp"
+                                    android:text="🎬 Unlock"
+                                    android:textColor="#B45309"
+                                    android:textSize="10.5sp" />
+                            </LinearLayout>
+                        </FrameLayout>
+
+                        <!-- Lock / 24h Badge -->
                         <TextView
+                            android:id="@+id/tv_forms_hub_badge"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_gravity="top|end"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_badge_signs_locked"
                             android:fontFamily="@font/task_roboto_bold"
-                            android:gravity="center"
-                            android:text="RTO Forms Hub"
-                            android:textColor="@color/theme_text_primary"
-                            android:textSize="14sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:fontFamily="@font/task_roboto_regular"
-                            android:gravity="center"
-                            android:text="Forms 20, 26, 28, 35"
-                            android:textColor="@color/theme_text_secondary"
-                            android:textSize="11sp" />
-                    </LinearLayout>
+                            android:paddingStart="7dp"
+                            android:paddingTop="3dp"
+                            android:paddingEnd="7dp"
+                            android:paddingBottom="3dp"
+                            android:text="🔒 24 Hours"
+                            android:textColor="#B45309"
+                            android:textSize="9sp" />
+                    </FrameLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
 
@@ -822,65 +1347,159 @@
                 app:strokeColor="#E2E8F0"
                 app:strokeWidth="1dp">
 
-                <LinearLayout
+                <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingHorizontal="16dp"
-                    android:paddingVertical="14dp">
-
-                    <FrameLayout
-                        android:layout_width="52dp"
-                        android:layout_height="52dp"
-                        android:background="@drawable/bg_icon_3d_container"
-                        android:padding="2dp">
-
-                        <ImageView
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:src="@drawable/icon_3d_noc" />
-                    </FrameLayout>
+                    android:layout_height="wrap_content">
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:id="@+id/layout_expiry_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="14dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/task_roboto_bold"
-                            android:text="PUC &amp; Insurance Reminder"
-                            android:textColor="@color/theme_text_primary"
-                            android:textSize="14.5sp" />
+                        <FrameLayout
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:background="@drawable/bg_icon_3d_container"
+                            android:padding="2dp">
 
-                        <TextView
-                            android:layout_width="wrap_content"
+                            <ImageView
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:src="@drawable/icon_3d_noc" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:fontFamily="@font/task_roboto_regular"
-                            android:text="Track expiry dates &amp; renewal alerts"
-                            android:textColor="@color/theme_text_secondary"
-                            android:textSize="12sp" />
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:text="PUC &amp; Insurance Reminder"
+                                android:textColor="@color/theme_text_primary"
+                                android:textSize="14.5sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:text="Track expiry dates &amp; renewal alerts"
+                                android:textColor="@color/theme_text_secondary"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <FrameLayout
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_marginStart="8dp"
+                            android:background="@drawable/bg_3d_arrow_circle">
+
+                            <ImageView
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:layout_gravity="center"
+                                android:src="@drawable/ic_chevron_right_modern"
+                                app:tint="#64748B" />
+                        </FrameLayout>
                     </LinearLayout>
 
+                    <!-- Frosted Blur Lock Overlay -->
                     <FrameLayout
-                        android:layout_width="32dp"
-                        android:layout_height="32dp"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/bg_3d_arrow_circle">
+                        android:id="@+id/overlay_expiry_locked"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/bg_frosted_blur_overlay"
+                        android:clickable="false"
+                        android:focusable="false"
+                        android:visibility="gone">
 
-                        <ImageView
-                            android:layout_width="16dp"
-                            android:layout_height="16dp"
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             android:layout_gravity="center"
-                            android:src="@drawable/ic_chevron_right_modern"
-                            app:tint="#64748B" />
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="14dp">
+
+                            <FrameLayout
+                                android:layout_width="38dp"
+                                android:layout_height="38dp"
+                                android:background="@drawable/bg_lock_glow_circle">
+
+                                <ImageView
+                                    android:layout_width="18dp"
+                                    android:layout_height="18dp"
+                                    android:layout_gravity="center"
+                                    android:src="@drawable/ic_lock_gold" />
+                            </FrameLayout>
+
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:text="🔒 Special Vault Locked"
+                                    android:textColor="#0F172A"
+                                    android:textSize="13sp" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="1dp"
+                                    android:fontFamily="@font/task_roboto_regular"
+                                    android:text="Watch video ad to access vault"
+                                    android:textColor="#64748B"
+                                    android:textSize="10.5sp" />
+                            </LinearLayout>
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:background="@drawable/bg_btn_lock_unlock"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:paddingStart="9dp"
+                                android:paddingTop="4dp"
+                                android:paddingEnd="9dp"
+                                android:paddingBottom="4dp"
+                                android:text="🎬 Unlock"
+                                android:textColor="#B45309"
+                                android:textSize="10.5sp" />
+                        </LinearLayout>
                     </FrameLayout>
-                </LinearLayout>
+
+                    <!-- Lock / 24h Badge -->
+                    <TextView
+                        android:id="@+id/tv_expiry_badge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginEnd="12dp"
+                        android:background="@drawable/bg_badge_signs_locked"
+                        android:fontFamily="@font/task_roboto_bold"
+                        android:paddingStart="7dp"
+                        android:paddingTop="3dp"
+                        android:paddingEnd="7dp"
+                        android:paddingBottom="3dp"
+                        android:text="🔒 24 Hours"
+                        android:textColor="#B45309"
+                        android:textSize="9sp" />
+                </FrameLayout>
             </com.google.android.material.card.MaterialCardView>
 
             <!-- SECTION 3: DAILY ROAD SAFETY TIP CARD -->
@@ -932,21 +1551,6 @@
                     </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
-
-            <!-- Native Ad Container -->
-            <RelativeLayout
-                android:id="@+id/ads"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="8dp"
-                android:visibility="gone">
-
-                <RelativeLayout
-                    android:id="@+id/native_banner_ad_container"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content" />
-            </RelativeLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 

@@ -23,7 +23,7 @@ public class Task_SymbolDetailActivity extends AllBaseActivity {
     Task_SymbolAdpter rtoSymbolDet_rcyAdp;
     RecyclerView rto_list_recycler;
     String str_pass_value = "Mandatory";
-    String str_language = "gujarati";
+    String str_language = "english";
 
     TextView tvHeaderTitle;
     TextView tabGujarati, tabHindi, tabEnglish;
@@ -324,20 +324,20 @@ public class Task_SymbolDetailActivity extends AllBaseActivity {
                 tabGujarati.setTextColor(Color.parseColor("#64748B"));
                 tabEnglish.setBackgroundResource(R.drawable.bg_tab_inactive);
                 tabEnglish.setTextColor(Color.parseColor("#64748B"));
-            } else if ("english".equalsIgnoreCase(str_language)) {
-                tabEnglish.setBackgroundResource(R.drawable.bg_tab_active);
-                tabEnglish.setTextColor(Color.parseColor("#1E40AF"));
-                tabGujarati.setBackgroundResource(R.drawable.bg_tab_inactive);
-                tabGujarati.setTextColor(Color.parseColor("#64748B"));
-                tabHindi.setBackgroundResource(R.drawable.bg_tab_inactive);
-                tabHindi.setTextColor(Color.parseColor("#64748B"));
-            } else {
+            } else if ("gujarati".equalsIgnoreCase(str_language)) {
                 tabGujarati.setBackgroundResource(R.drawable.bg_tab_active);
                 tabGujarati.setTextColor(Color.parseColor("#1E40AF"));
                 tabHindi.setBackgroundResource(R.drawable.bg_tab_inactive);
                 tabHindi.setTextColor(Color.parseColor("#64748B"));
                 tabEnglish.setBackgroundResource(R.drawable.bg_tab_inactive);
                 tabEnglish.setTextColor(Color.parseColor("#64748B"));
+            } else {
+                tabEnglish.setBackgroundResource(R.drawable.bg_tab_active);
+                tabEnglish.setTextColor(Color.parseColor("#1E40AF"));
+                tabGujarati.setBackgroundResource(R.drawable.bg_tab_inactive);
+                tabGujarati.setTextColor(Color.parseColor("#64748B"));
+                tabHindi.setBackgroundResource(R.drawable.bg_tab_inactive);
+                tabHindi.setTextColor(Color.parseColor("#64748B"));
             }
         }
 

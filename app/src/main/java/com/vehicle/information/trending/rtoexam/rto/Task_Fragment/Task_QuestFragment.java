@@ -9,6 +9,7 @@ import android.widget.ListView;
 import androidx.fragment.app.Fragment;
 import com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_DBHandler;
 import com.vehicle.information.trending.rtoexam.rto.Task_Adapter.Task_QuestionListAdapter;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager;
 import com.vehicle.information.trending.rtoexam.rto.R;
 import java.util.ArrayList;
 
@@ -39,5 +40,13 @@ public class Task_QuestFragment extends Fragment {
         this.questionList = new Task_DBHandler(getContext()).getAllQuestions();
         this.ivQuestions.setAdapter((ListAdapter) new Task_QuestionListAdapter(getActivity(), this.questionList, this.str_language));
         return inflate;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (getContext() != null) {
+            Task_AnalyticsManager.getInstance(getContext()).trackScreenViewManual("ExamQuestionsFragment", "Task_QuestFragment");
+        }
     }
 }

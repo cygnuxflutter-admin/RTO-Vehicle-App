@@ -129,7 +129,7 @@ public class Task_ResultLstAdpter extends BaseAdapter {
             }
             RelativeLayout nativeAdContainer = view.findViewById(R.id.native_ad_container);
             if (nativeAdContainer != null && context instanceof Activity) {
-                Task_NativeAdUtil.loadNativeAd(nativeAdContainer, (Activity) context);
+                Task_NativeAdUtil.loadNativeAdForPosition(nativeAdContainer, (Activity) context, i, Task_NativeAdUtil.LayoutType.MEDIUM);
             }
             return view;
         }

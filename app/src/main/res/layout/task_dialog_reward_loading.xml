@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cardRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_dialog_container"
+        android:elevation="12dp"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="26dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="22dp">
+
+        <!-- Top Header Mini Badge -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_badge_reward_pill"
+            android:fontFamily="@font/task_roboto_bold"
+            android:paddingStart="12dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="4dp"
+            android:text="🎬 રિવોર્ડ વિડિયો લોડિંગ..."
+            android:textColor="#2563EB"
+            android:textSize="11sp" />
+
+        <!-- Funny Traffic Police Animated Mascot Container -->
+        <FrameLayout
+            android:layout_width="150dp"
+            android:layout_height="150dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_reward_anim_container"
+            android:padding="6dp">
+
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/lottieRewardLoading"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_gravity="center"
+                android:scaleType="fitCenter"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/task_anim_traffic_police" />
+        </FrameLayout>
+
+        <!-- Dynamic Funny Title -->
+        <TextView
+            android:id="@+id/tvRewardLoadingTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/task_roboto_bold"
+            android:gravity="center"
+            android:text="ટ્રાફિક સિગ્નલ ક્લિયર થઈ રહ્યું છે! 👮‍♂️🚦"
+            android:textColor="#0F172A"
+            android:textSize="16sp" />
+
+        <!-- Dynamic Entertaining Subtitle -->
+        <TextView
+            android:id="@+id/tvRewardLoadingSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/task_roboto_regular"
+            android:gravity="center"
+            android:lineSpacingExtra="3dp"
+            android:text="સીટી વાગી રહી છે... બસ થોડી સેકન્ડમાં વિડિયો શરૂ થશે!\nAd is loading, please wait 2-3 sec..."
+            android:textColor="#64748B"
+            android:textSize="12sp" />
+
+        <!-- Subtle Sleek Progress Indicator -->
+        <ProgressBar
+            android:id="@+id/pbRewardLoading"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="140dp"
+            android:layout_height="4dp"
+            android:layout_marginTop="14dp"
+            android:indeterminate="true"
+            android:indeterminateTint="#2563EB" />
+
+        <!-- User Cancel Button -->
+        <TextView
+            android:id="@+id/btnCancelRewardLoading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:fontFamily="@font/task_roboto_regular"
+            android:paddingStart="16dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="6dp"
+            android:text="રદ કરો (Cancel)"
+            android:textColor="#94A3B8"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+</FrameLayout>

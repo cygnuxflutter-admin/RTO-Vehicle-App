@@ -74,7 +74,7 @@ public class Task_SymbolAdpter extends RecyclerView.Adapter<RecyclerView.ViewHol
         if (holder.getItemViewType() == VIEW_TYPE_AD) {
             AdViewHolder adHolder = (AdViewHolder) holder;
             if (activity != null && !activity.isFinishing()) {
-                Task_NativeAdUtil.loadNativeAd(adHolder.nativeAdContainer, activity);
+                Task_NativeAdUtil.loadNativeAdForPosition(adHolder.nativeAdContainer, activity, position, Task_NativeAdUtil.LayoutType.MEDIUM);
             }
         } else {
             ItemViewHolder itemHolder = (ItemViewHolder) holder;

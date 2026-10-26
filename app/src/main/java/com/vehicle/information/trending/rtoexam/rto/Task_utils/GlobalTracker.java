@@ -123,13 +123,7 @@ public class GlobalTracker {
     public void logScreenView(Activity activity, String screenName) {
         if (activity == null || screenName == null) return;
         try {
-            Bundle bundle = new Bundle();
-            bundle.putString(com.google.firebase.analytics.FirebaseAnalytics.Param.SCREEN_NAME, screenName);
-            bundle.putString(com.google.firebase.analytics.FirebaseAnalytics.Param.SCREEN_CLASS, activity.getClass().getSimpleName());
-            if (mFirebaseAnalytics != null) {
-                mFirebaseAnalytics.logEvent(com.google.firebase.analytics.FirebaseAnalytics.Event.SCREEN_VIEW, bundle);
-                Log.d(TAG, "Logged SCREEN_VIEW: " + screenName);
-            }
+            Task_AnalyticsManager.getInstance(activity).trackScreenView(activity, screenName);
         } catch (Exception e) {
             Log.e(TAG, "Error logging screen view: " + e.getMessage());
         }

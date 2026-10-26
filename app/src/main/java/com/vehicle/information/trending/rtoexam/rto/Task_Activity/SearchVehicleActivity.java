@@ -42,6 +42,7 @@ import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_NativeAd
 import com.vehicle.information.trending.rtoexam.rto.Task_interfaces.IRecyclerViewClickListener;
 import com.vehicle.information.trending.rtoexam.rto.Task_interfaces.IRecyclerViewLongClickListener;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.GlobalTracker;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Utils;
 //import com.vehicle.information.trending.rtoexam.rto.rtovehicleinformation.adapters.IRecyclerViewClickListener;
@@ -260,6 +261,7 @@ public class SearchVehicleActivity extends AllBaseActivity implements IRecyclerV
             return;
         }
         Log.d("VehicleDetailsAPI", "SearchVehicleActivity: Search triggered for Vehicle Reg No: " + formatString + " | Type: " + this.type);
+        Task_AnalyticsManager.getInstance(this).trackVehicleSearchInitiated(this.type != null ? this.type : "rc");
         try {
             Intent intent = new Intent(this, SearchVehicleDetailsLoaderActivity.class);
             Bundle bundle = new Bundle();

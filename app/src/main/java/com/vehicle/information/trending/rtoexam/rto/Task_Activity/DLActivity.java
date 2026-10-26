@@ -24,6 +24,7 @@ import com.vehicle.information.trending.rtoexam.rto.Task_utils.SpinnerDatePicker
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.VehicleUtils;
 
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager;
 import org.joda.time.DateTimeConstants;
 import org.jsoup.Connection;
 import org.jsoup.Jsoup;
@@ -115,6 +116,7 @@ public class DLActivity extends AllBaseActivity implements IDatePicker {
                     dLActivity.l = dLActivity.m.getText().toString();
                     DLActivity dLActivity2 = DLActivity.this;
                     dLActivity2.k = dLActivity2.n.getText().toString();
+                    Task_AnalyticsManager.getInstance(DLActivity.this).trackDLSearchInitiated();
                     new LongOperation().execute("");
                 } else {
                     Toast.makeText(DLActivity.this.getApplicationContext(), "Invalid date of Birth", Toast.LENGTH_SHORT).show();

@@ -42,6 +42,8 @@ import com.vehicle.information.trending.rtoexam.rto.BuildConfig;
 import com.vehicle.information.trending.rtoexam.rto.MyApplication;
 import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_AppOpenManager;
+import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_InterstitialAdManager;
+import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_MaterialDialogUtils;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_NetworkUtils;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
@@ -73,6 +75,9 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
         requestWindowFeature(1);
         getWindow().setFlags(1024, 1024);
         setContentView(R.layout.task_activity_splash_screen);
+
+        // Preload anticipation crash & tow animation in cache for instant display
+        com.airbnb.lottie.LottieCompositionFactory.fromRawRes(this, R.raw.task_anim_funny_crash);
 
         View ivSplashLogo = findViewById(R.id.iv_splash_logo);
         if (ivSplashLogo != null) {
@@ -116,6 +121,12 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
 
         taskPreferenceClass = new Task_PreferenceClass(this);
         MyApplication.isAdsSplash = true;
+        try {
+            if (((MyApplication) getApplication()).taskAppOpenManager != null) {
+                ((MyApplication) getApplication()).taskAppOpenManager.fetchAd();
+            }
+            ((MyApplication) getApplication()).loadInterstitialAd();
+        } catch (Exception ignored) {}
         
         // Safety Watchdog: Ensure Splash screen NEVER gets stuck if Firebase is slow/disconnected
         watchdogHandler = new Handler(Looper.getMainLooper());
@@ -128,7 +139,7 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
                 }
             }
         };
-        watchdogHandler.postDelayed(watchdogRunnable, 5000);
+        watchdogHandler.postDelayed(watchdogRunnable, 3000);
 
         if (Task_NetworkUtils.isNetworkAvailable(this)) {
             getData();
@@ -144,6 +155,9 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
 
     public synchronized void startToMainActivity() {
         if (hasStarted) return;
+        if (isAdBlockDialogShowing()) {
+            return;
+        }
         hasStarted = true;
         if (watchdogHandler != null && watchdogRunnable != null) {
             watchdogHandler.removeCallbacks(watchdogRunnable);
@@ -151,9 +165,17 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
         startIntent();
     }
 
+    @Override
+    public void dismissAdBlockDialog() {
+        super.dismissAdBlockDialog();
+        if (!hasStarted && !isFinishing() && !isDestroyed()) {
+            startToMainActivity();
+        }
+    }
+
     public void next() {
         long elapsed = System.currentTimeMillis() - startTime;
-        long remaining = Math.max(500, 3000 - elapsed);
+        long remaining = Math.max(300, 1200 - elapsed);
         new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
             @Override
             public void run() {
@@ -165,13 +187,71 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
 
     private void getData() {
         if (Task_NetworkUtils.isNetworkAvailable(this)) {
+            Log.d("FIREBASE_ADS", "Fetching config via Firebase Realtime Database ('Ads_data')...");
+            Task_RemoteConfigManager.getInstance(this).fetchRealtimeDbConfig(new Task_RemoteConfigManager.OnConfigFetchListener() {
+                @Override
+                public void onComplete(boolean success) {
+                    if (isFinishing() || isDestroyed()) return;
+                    Log.d("FIREBASE_ADS", "Realtime Database config received (success=" + success + ")");
+                    try {
+                        ((MyApplication) getApplication()).loadInterstitialAd();
+                    } catch (Exception ignored) {}
+                    try {
+                        if (((MyApplication) getApplication()).taskAppOpenManager != null) {
+                            ((MyApplication) getApplication()).taskAppOpenManager.fetchAd();
+                        }
+                    } catch (Exception ignored) {}
+                    checkAppUpdateAndProceed();
+                }
+            });
+        } else {
+            next();
+        }
+    }
+    private void checkAppUpdateAndProceed() {
+        try {
+            Task_RemoteConfigManager rc = Task_RemoteConfigManager.getInstance(this);
+            int updateAvailable = rc.getUpdateAvailable();
+            int targetVersionCode = rc.getUpdateVersionCode();
+            String targetVersionName = rc.getUpdateVersionName();
+            int isForceUpdate = rc.getForceUpdate();
+            String updateMessage = rc.getUpdateMessage();
+
+            if (targetVersionCode <= BuildConfig.VERSION_CODE && taskPreferenceClass != null) {
+                int dbVersionCode = taskPreferenceClass.getInt("UpdateVersionCode", 0);
+                if (dbVersionCode > BuildConfig.VERSION_CODE) {
+                    targetVersionCode = dbVersionCode;
+                    targetVersionName = taskPreferenceClass.getDataType("UpdateVersionName", BuildConfig.VERSION_NAME);
+                    updateAvailable = taskPreferenceClass.getInt("UpdateAvailable", 0);
+                    isForceUpdate = taskPreferenceClass.getInt("ForceUpdate", 0);
+                    updateMessage = taskPreferenceClass.getDataType("UpdateMessage", "");
+                }
+            }
+
+            boolean isNewerVersion = (targetVersionCode > BuildConfig.VERSION_CODE);
+            boolean shouldShowUpdate = (updateAvailable == 1 || isForceUpdate == 1) && isNewerVersion;
+
+            if (shouldShowUpdate) {
+                Log.e("FIREBASE_ADS", "🔔 TRIGGERING UPDATE DIALOG -> Version: " + targetVersionName + " (Force: " + isForceUpdate + ")");
+                showUpdateDialog(targetVersionName, isForceUpdate == 1, updateMessage);
+            } else {
+                Log.e("FIREBASE_ADS", "✅ No update required. Proceeding to splash flow.");
+                next();
+            }
+        } catch (Exception e) {
+            next();
+        }
+    }
+
+    private void fetchRealtimeDatabaseFallback() {
+        if (Task_NetworkUtils.isNetworkAvailable(this)) {
             try {
                 database = FirebaseDatabase.getInstance();
                 project_data2 = database.getReference("Ads_data");
                 project_data2.addListenerForSingleValueEvent(new ValueEventListener() {
                 @Override
                 public void onDataChange(@NonNull DataSnapshot snapshot) {
-                    Log.e("Firebase_Ads_data", "Snapshot received: " + snapshot);
+                    Log.e("Firebase_Ads_data", "Realtime Snapshot received: " + snapshot);
                     try {
                         taskPreferenceClass.setInt("splashscreen", getFirebaseInt(snapshot, "SplashScreenAdsManage", 0));
                         taskPreferenceClass.setInt("AppOpenFallbackInterstitial", getFirebaseInt(snapshot, "AppOpenFallbackInterstitial", 0));
@@ -186,7 +266,7 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
                         taskPreferenceClass.setInt("RetryQuizRewardAd", getFirebaseInt(snapshot, "RetryQuizRewardAd", 0));
                         taskPreferenceClass.setInt("ViewAnswersRewardAd", getFirebaseInt(snapshot, "ViewAnswersRewardAd", 0));
 
-                        // ----------------- Google AdMob IDs (Strictly from Firebase ONLY) -----------------
+                        // Ad Units
                         taskPreferenceClass.setDataType("GoogleBannerAd", getFirebaseString(snapshot, "GoogleBannerAd", ""));
                         taskPreferenceClass.setDataType("GoogleAppopenAd", getFirebaseString(snapshot, "GoogleAppopenAd", ""));
                         taskPreferenceClass.setDataType("GoogleInterstitialAd", getFirebaseString(snapshot, "GoogleInterstitialAd", ""));
@@ -195,12 +275,10 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
                         taskPreferenceClass.setDataType("GoogleNativeAd", getFirebaseString(snapshot, "GoogleNativeAd", ""));
                         taskPreferenceClass.setDataType("CollapsibleBannerID", getFirebaseString(snapshot, "CollapsibleBannerID", ""));
 
-                        // ----------------- Facebook Audience Network IDs (Strictly from Firebase ONLY) -----------------
                         taskPreferenceClass.setDataType("FbNativeAd", getFirebaseString(snapshot, "FbNativeAd", ""));
                         taskPreferenceClass.setDataType("FbInterstitialAd", getFirebaseString(snapshot, "FbInterstitialAd", ""));
                         taskPreferenceClass.setDataType("FbBannerAd", getFirebaseString(snapshot, "FbBannerAd", ""));
 
-                        // ----------------- ADX Fallback IDs (Strictly from Firebase ONLY) -----------------
                         String adxBanner = getFirebaseString(snapshot, "AdxBannerAdunitID", getFirebaseString(snapshot, "AdxBannerUnitID", ""));
                         taskPreferenceClass.setDataType("AdxBannerAdunitID", adxBanner);
                         taskPreferenceClass.setDataType("AdxBannerUnitID", adxBanner);
@@ -220,66 +298,34 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
                         String adxAppOpen = getFirebaseString(snapshot, "AdxAppOpenID", "");
                         taskPreferenceClass.setDataType("AdxAppOpenID", adxAppOpen);
 
-                        // ----------------- Ad Visibility & Click Controls (Strictly from Firebase ONLY) -----------------
-                        taskPreferenceClass.setInt("NativeAdShow", getFirebaseInt(snapshot, "NativeAdShow", 0));
-                        taskPreferenceClass.setInt("BannerAdShow", getFirebaseInt(snapshot, "BannerAdShow", 0));
-                        taskPreferenceClass.setInt("MainScreenAd", getFirebaseInt(snapshot, "MainScreenAd", 0));
-                        taskPreferenceClass.setInt("StartScreen_AD", getFirebaseInt(snapshot, "StartScreen_AD", 0));
-                        Task_AppOpenManager.AppOpenAdShow = getFirebaseInt(snapshot, "AppOpenAdShow", 0);
-                        taskPreferenceClass.setInt("InerstialClickCount", getFirebaseInt(snapshot, "InerstialClickCount", 0));
+                        com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager rc = com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager.getInstance(Task_SplashScreenActivity.this);
+                        if (!rc.isAdsGloballyEnabled()) {
+                            taskPreferenceClass.setInt("NativeAdShow", 0);
+                            taskPreferenceClass.setInt("BannerAdShow", 0);
+                            taskPreferenceClass.setInt("MainScreenAd", 0);
+                            taskPreferenceClass.setInt("StartScreen_AD", 0);
+                            Task_AppOpenManager.AppOpenAdShow = 0;
+                            taskPreferenceClass.setInt("InerstialClickCount", 0);
+                        } else {
+                            taskPreferenceClass.setInt("NativeAdShow", getFirebaseInt(snapshot, "NativeAdShow", 1));
+                            taskPreferenceClass.setInt("BannerAdShow", getFirebaseInt(snapshot, "BannerAdShow", 1));
+                            taskPreferenceClass.setInt("MainScreenAd", getFirebaseInt(snapshot, "MainScreenAd", 1));
+                            taskPreferenceClass.setInt("StartScreen_AD", getFirebaseInt(snapshot, "StartScreen_AD", 1));
+                            Task_AppOpenManager.AppOpenAdShow = getFirebaseInt(snapshot, "AppOpenAdShow", 1);
+                            taskPreferenceClass.setInt("InerstialClickCount", getFirebaseInt(snapshot, "InerstialClickCount", 3));
+                        }
                         taskPreferenceClass.setInt("NativeAdIntervalCount", getFirebaseInt(snapshot, "NativeAdIntervalCount", 0));
-                        taskPreferenceClass.setInt("RewardUnlockEnabled", getFirebaseInt(snapshot, "RewardUnlockEnabled", 0));
+                        taskPreferenceClass.setInt("RewardUnlockEnabled", getFirebaseInt(snapshot, "RewardUnlockEnabled", 1));
                         taskPreferenceClass.setInt("FreeQuestionsCount", getFirebaseInt(snapshot, "FreeQuestionsCount", 20));
-
-                        Log.e("FIREBASE_ADS", "=================================================================");
-                        Log.e("FIREBASE_ADS", "🎉 [FIREBASE CONFIG RECEIVED SUCCESSFULLY] 🎉");
-                        Log.e("FIREBASE_ADS", "----------------------- AD UNITS --------------------------------");
-                        Log.e("FIREBASE_ADS", "🔹 GoogleBannerAd        : " + taskPreferenceClass.getAdsId("GoogleBannerAd"));
-                        Log.e("FIREBASE_ADS", "🔹 GoogleInterstitialAd  : " + taskPreferenceClass.getAdsId("GoogleInterstitialAd"));
-                        Log.e("FIREBASE_ADS", "🔹 GoogleNativeAd        : " + taskPreferenceClass.getAdsId("GoogleNativeAd"));
-                        Log.e("FIREBASE_ADS", "🔹 GoogleAppopenAd       : " + taskPreferenceClass.getAdsId("GoogleAppopenAd"));
-                        Log.e("FIREBASE_ADS", "🔹 GoogleRewardedAd      : " + taskPreferenceClass.getAdsId("GoogleRewardedAd"));
-                        Log.e("FIREBASE_ADS", "🔹 GoogleInterstialReward: " + taskPreferenceClass.getAdsId("GoogleInterstialRewardAd"));
-                        Log.e("FIREBASE_ADS", "----------------------- AD CONTROLS -----------------------------");
-                        Log.e("FIREBASE_ADS", "⚙️ BannerAdShow          : " + (taskPreferenceClass.getInt("BannerAdShow") == 1 ? "ENABLED (1)" : "DISABLED (0)"));
-                        Log.e("FIREBASE_ADS", "⚙️ NativeAdShow          : " + (taskPreferenceClass.getInt("NativeAdShow") == 1 ? "ENABLED (1)" : "DISABLED (0)"));
-                        Log.e("FIREBASE_ADS", "⚙️ AppOpenAdShow         : " + (Task_AppOpenManager.AppOpenAdShow == 1 ? "ENABLED (1)" : "DISABLED (0)"));
-                        Log.e("FIREBASE_ADS", "⚙️ SplashScreenAdsManage : " + taskPreferenceClass.getInt("splashscreen"));
-                        Log.e("FIREBASE_ADS", "⚙️ InerstialClickCount   : Every " + taskPreferenceClass.getInt("InerstialClickCount") + " clicks");
-                        Log.e("FIREBASE_ADS", "⚙️ NativeAdIntervalCount : Every " + taskPreferenceClass.getInt("NativeAdIntervalCount") + " items");
-                        Log.e("FIREBASE_ADS", "⚙️ RewardUnlockEnabled   : " + (taskPreferenceClass.getInt("RewardUnlockEnabled") == 1 ? "ENABLED (1)" : "DISABLED (0)"));
-                        Log.e("FIREBASE_ADS", "⚙️ FreeQuestionsCount    : First " + taskPreferenceClass.getInt("FreeQuestionsCount") + " questions free");
-                        Log.e("FIREBASE_ADS", "----------------------- APP UPDATE ------------------------------");
-                        Log.e("FIREBASE_ADS", "🚀 UpdateAvailable       : " + taskPreferenceClass.getInt("UpdateAvailable"));
-                        Log.e("FIREBASE_ADS", "🚀 UpdateVersionCode     : " + taskPreferenceClass.getInt("UpdateVersionCode") + " (Current: " + BuildConfig.VERSION_CODE + ")");
-                        Log.e("FIREBASE_ADS", "🚀 UpdateVersionName     : " + taskPreferenceClass.getDataType("UpdateVersionName", "") + " (Current: " + BuildConfig.VERSION_NAME + ")");
-                        Log.e("FIREBASE_ADS", "🚀 ForceUpdate           : " + (taskPreferenceClass.getInt("ForceUpdate") == 1 ? "MANDATORY (1)" : "OPTIONAL (0)"));
-                        Log.e("FIREBASE_ADS", "=================================================================");
-
+                        taskPreferenceClass.setInt("FreeSignsCount", getFirebaseInt(snapshot, "FreeSignsCount", 8));
                     } catch (Exception e) {
-                        Log.e("FIREBASE_ADS", "❌ Error parsing Firebase ads data: " + e.getMessage());
+                        Log.e("FIREBASE_ADS", "❌ Error parsing Realtime Firebase data: " + e.getMessage());
                     }
 
                     try {
-                        int updateAvailable = taskPreferenceClass.getInt("UpdateAvailable", 0);
-                        int targetVersionCode = taskPreferenceClass.getInt("UpdateVersionCode", BuildConfig.VERSION_CODE);
-                        String targetVersionName = taskPreferenceClass.getDataType("UpdateVersionName", BuildConfig.VERSION_NAME);
-                        int isForceUpdate = taskPreferenceClass.getInt("ForceUpdate", 0);
-                        String updateMessage = taskPreferenceClass.getDataType("UpdateMessage", "");
-
-                        boolean isNewerVersion = (targetVersionCode > BuildConfig.VERSION_CODE);
-                        boolean shouldShowUpdate = (updateAvailable == 1 || isForceUpdate == 1) && isNewerVersion;
-
-                        if (shouldShowUpdate) {
-                            Log.e("FIREBASE_ADS", "🔔 TRIGGERING UPDATE DIALOG -> Version: " + targetVersionName + " (Force: " + isForceUpdate + ")");
-                            showUpdateDialog(targetVersionName, isForceUpdate == 1, updateMessage);
-                        } else {
-                            Log.e("FIREBASE_ADS", "✅ No update required (App is up to date). Proceeding to splash flow.");
-                            next();
-                        }
-                    } catch (Exception e) {
-                        next();
-                    }
+                        ((MyApplication) getApplication()).loadInterstitialAd();
+                    } catch (Exception ignored) {}
+                    checkAppUpdateAndProceed();
                 }
 
                 @Override
@@ -432,25 +478,71 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
     }
 
     private void startIntent() {
-        
-        int splashPref = taskPreferenceClass.getInt("splashscreen", 0);
+        int splashPref = taskPreferenceClass.getInt("splashscreen", 1);
         
         if (splashPref == 1) {
-            // Option 1: Show App Open Ad on Splash (if they ever enable it again)
+            // Option 1: Show App Open Ad on Splash (with automatic Interstitial fallback)
             callStartActivity();
+        } else if (splashPref == 3) {
+            // Option 3: Show Google Interstitial Ad on Splash
+            showSplashInterstitialAd();
+        } else if (splashPref == 2) {
+            // Option 2: Show Facebook Interstitial Ad on Splash
+            showSplashFbInterstitialAd();
         } else {
-            // Option 0 (and default): Direct to main app without any ads on Splash!
-            // App Open Ads will ONLY trigger when returning from background to foreground.
+            // Option 0: Direct to main app without any ads on Splash
             callMainActivity();
         }
     }
 
+    private void showSplashInterstitialAd() {
+        MyApplication.forceShowInterstitialAd(this, new Task_InterstitialAdManager.OnAdLoadInterface() {
+            @Override
+            public void onAdClose() {
+                callMainActivity();
+            }
+        });
+    }
+
+    private void showSplashFbInterstitialAd() {
+        String fbId = taskPreferenceClass.getAdsId("FbInterstitialAd");
+        if (fbId == null || fbId.trim().isEmpty()) {
+            callMainActivity();
+            return;
+        }
+        try {
+            interstitialFB = new com.facebook.ads.InterstitialAd(this, fbId.trim());
+            com.facebook.ads.InterstitialAdListener listener = new com.facebook.ads.InterstitialAdListener() {
+                @Override
+                public void onInterstitialDisplayed(com.facebook.ads.Ad ad) {}
+                @Override
+                public void onInterstitialDismissed(com.facebook.ads.Ad ad) {
+                    callMainActivity();
+                }
+                @Override
+                public void onError(com.facebook.ads.Ad ad, com.facebook.ads.AdError adError) {
+                    callMainActivity();
+                }
+                @Override
+                public void onAdLoaded(com.facebook.ads.Ad ad) {
+                    if (interstitialFB != null) interstitialFB.show();
+                }
+                @Override
+                public void onAdClicked(com.facebook.ads.Ad ad) {}
+                @Override
+                public void onLoggingImpression(com.facebook.ads.Ad ad) {}
+            };
+            interstitialFB.loadAd(interstitialFB.buildLoadAdConfig().withAdListener(listener).build());
+        } catch (Exception e) {
+            callMainActivity();
+        }
+    }
     public void callStartActivity() {
         Application application = getApplication();
         ((MyApplication) application).showAdIfAvailable(Task_SplashScreenActivity.this, () -> {
             MyApplication.isAdsSplash = false;
-            ((MyApplication) getApplicationContext()).loadInterstitialAd();
-            Intent intent = new Intent(getApplicationContext(), Task_StartActivity.class);
+
+            Intent intent = new Intent(getApplicationContext(), Task_AnticipationActivity.class);
             startActivity(intent);
             overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
             finish();
@@ -459,18 +551,21 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
 
     public void callMainActivity() {
         MyApplication.isAdsSplash = false;
-        // SMART LOAD FIX: Removed sendRequest() here to prevent fetching App Open ad on startup!
-        // It will only fetch when the user goes to the background.
-        ((MyApplication) getApplicationContext()).loadInterstitialAd();
+        // Continuous Preload Loop: Preload App Open ad as user enters main app
+        try {
+            if (((MyApplication) getApplication()).taskAppOpenManager != null) {
+                ((MyApplication) getApplication()).taskAppOpenManager.fetchAd();
+            }
+        } catch (Exception ignored) {}
 
-        Intent intent = new Intent(getApplicationContext(), Task_StartActivity.class);
+
+
+        Intent intent = new Intent(getApplicationContext(), Task_AnticipationActivity.class);
         startActivity(intent);
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
         finish();
     }
-
 }
-
 
 
 

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp">
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="8dp"
+        app:strokeColor="#FEE2E2"
+        app:strokeWidth="1.5dp"
+        app:cardUseCompatPadding="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="24dp"
+            android:paddingTop="26dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="24dp">
+
+            <!-- Alert Icon Circle -->
+            <FrameLayout
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/bg_alert_badge_red">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_alert_triangle"
+                    app:tint="#DC2626" />
+            </FrameLayout>
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/tv_wrong_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:fontFamily="@font/task_roboto_bold"
+                android:text="2 Wrong Answers Given!"
+                android:textColor="#0F172A"
+                android:textSize="20sp" />
+
+            <!-- Subtitle Badge -->
+            <TextView
+                android:id="@+id/tv_wrong_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_wrong_limit_pill"
+                android:paddingStart="12dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="4dp"
+                android:text="⚠️ Max wrong answers limit reached (2/2)"
+                android:textColor="#DC2626"
+                android:fontFamily="@font/task_roboto_regular"
+                android:textSize="12sp" />
+
+            <!-- Message Description -->
+            <TextView
+                android:id="@+id/tv_wrong_message"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="@font/task_roboto_regular"
+                android:gravity="center"
+                android:lineSpacingExtra="4dp"
+                android:text="Watch a short video ad to get 1 extra chance and continue the exam, or quit now."
+                android:textColor="#64748B"
+                android:textSize="14sp" />
+
+            <!-- Watch Reward Ad Button -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_watch_reward_ad"
+                android:stateListAnimator="@null"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_btn_reward_ad"
+                app:backgroundTint="@null"
+                android:fontFamily="@font/task_roboto_bold"
+                android:text="▶ Watch Ad (Get +1 Chance)"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="15sp" />
+
+            <!-- Quit Exam Button -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btn_quit_exam"
+                android:stateListAnimator="@null"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_btn_dialog_secondary"
+                app:backgroundTint="@null"
+                android:fontFamily="@font/task_roboto_bold"
+                android:text="Quit Exam"
+                android:textAllCaps="false"
+                android:textColor="#DC2626"
+                android:textSize="14sp" />
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</FrameLayout>

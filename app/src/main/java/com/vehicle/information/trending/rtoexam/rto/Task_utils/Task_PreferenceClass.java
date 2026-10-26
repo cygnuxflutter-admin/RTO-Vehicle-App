@@ -1,24 +1,40 @@
 package com.vehicle.information.trending.rtoexam.rto.Task_utils;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.preference.PreferenceManager;
+
+import com.vehicle.information.trending.rtoexam.rto.BuildConfig;
+import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager;
 
 public class Task_PreferenceClass {
 
     private final String IS_FIRST_TIME_LAUNCH = "IsFirstTimeLaunch";
     private final SharedPreferences prefs;
+    private final Context context;
 
     public Task_PreferenceClass(Context context) {
-        prefs = PreferenceManager.getDefaultSharedPreferences(context);
+        this.context = context;
+        Context appContext = (context != null && context.getApplicationContext() != null)
+                ? context.getApplicationContext()
+                : context;
+        prefs = PreferenceManager.getDefaultSharedPreferences(appContext);
+    }
+
+    public static boolean isValidAdmobId(String id) {
+        return id != null && !id.trim().isEmpty() && id.trim().startsWith("ca-app-pub-");
     }
 
     public boolean isFirstTimeLaunch() {
+        if (prefs == null) return false;
         return prefs.getBoolean(IS_FIRST_TIME_LAUNCH, true);
     }
 
     public void setFirstTimeLaunch(boolean isFirstTime) {
-        prefs.edit().putBoolean(IS_FIRST_TIME_LAUNCH, isFirstTime).apply();
+        if (prefs != null) {
+            prefs.edit().putBoolean(IS_FIRST_TIME_LAUNCH, isFirstTime).commit();
+        }
     }
 
     public void setDataType(String type, String value) {
@@ -38,7 +54,8 @@ public class Task_PreferenceClass {
     }
 
     public String getAdsId(String type) {
-        if (com.vehicle.information.trending.rtoexam.rto.BuildConfig.DEBUG) {
+        // Priority 1: In DEBUG mode, always return Google official test ad units to prevent invalid traffic
+        if (BuildConfig.DEBUG) {
             if (type != null) {
                 switch (type) {
                     case "GoogleBannerAd":
@@ -69,11 +86,26 @@ public class Task_PreferenceClass {
                 }
             }
         }
-        
+
+        // Priority 2: In RELEASE mode, check Remote Config with safety validation
+        if (context != null) {
+            Task_RemoteConfigManager rc = Task_RemoteConfigManager.getInstance(context);
+            if (!rc.isAdsGloballyEnabled()) {
+                return ""; // Master kill switch: NEVER return an ad ID when ads are disabled
+            }
+            if (type != null) {
+                String rcId = rc.getAdUnitId(type);
+                if (isValidAdmobId(rcId)) {
+                    return rcId.trim();
+                }
+            }
+        }
+
+        // Priority 3: Persistent SharedPreferences fallback
         if (prefs != null) {
             String val = prefs.getString(type, "");
-            if (val != null && !val.trim().isEmpty()) {
-                return val;
+            if (isValidAdmobId(val)) {
+                return val.trim();
             }
         }
         return "";
@@ -95,14 +127,35 @@ public class Task_PreferenceClass {
     }
 
     public int getAdsStatus(String type) {
-        if ("InerstialClickCount".equals(type) || "EditScreenAdCount".equals(type)) {
+        if (context != null) {
+            Task_RemoteConfigManager rc = Task_RemoteConfigManager.getInstance(context);
+            if (!rc.isAdsGloballyEnabled()) {
+                return 0; // Master kill switch: 0 clicks disables all interstitial ads
+            }
+            if ("InerstialClickCount".equals(type) || "interstitial_count".equals(type) || "EditScreenAdCount".equals(type)) {
+                if (context instanceof Activity) {
+                    return rc.isInterstitialAdEnabled((Activity) context) ? rc.getInterstitialClickCount((Activity) context) : 0;
+                }
+                return rc.getGlobalInterstitialClickCount();
+            }
+        }
+        if ("InerstialClickCount".equals(type) || "interstitial_count".equals(type) || "EditScreenAdCount".equals(type)) {
+            return prefs.getInt("interstitial_count", prefs.getInt("InerstialClickCount", 4));
+        }
+        if ("search_interstitial_count".equals(type)) {
             return prefs.getInt(type, 3);
+        }
+        if ("native_show_shimmer_on_fail".equals(type)) {
+            return prefs.getInt(type, 0);
         }
         if ("NativeAdIntervalCount".equals(type)) {
             return prefs.getInt(type, 10);
         }
         if ("FreeQuestionsCount".equals(type)) {
             return prefs.getInt(type, 20);
+        }
+        if ("FreeSignsCount".equals(type)) {
+            return prefs.getInt(type, 8);
         }
         if ("RewardUnlockEnabled".equals(type)) {
             return prefs.getInt(type, 1);
@@ -115,11 +168,35 @@ public class Task_PreferenceClass {
     }
 
     public int getInt(String type) {
-        return prefs.getInt(type, 0);
+        return getInt(type, 0);
     }
 
     public int getInt(String type, int def) {
-        return prefs.getInt(type, def);
+        if (context != null) {
+            Task_RemoteConfigManager rc = Task_RemoteConfigManager.getInstance(context);
+            if (!rc.isAdsGloballyEnabled()) {
+                if ("BannerAdShow".equals(type) || "NativeAdShow".equals(type) ||
+                    "MainScreenAd".equals(type) || "StartScreen_AD".equals(type)) {
+                    return 0; // Master kill switch: return 0 for all ad display flags
+                }
+            }
+            if ("BannerAdShow".equals(type)) {
+                if (context instanceof Activity) {
+                    return rc.isBannerAdEnabled((Activity) context) ? 1 : 0;
+                }
+                return rc.isBannerAdGloballyEnabled() ? 1 : 0;
+            }
+            if ("NativeAdShow".equals(type)) {
+                if (context instanceof Activity) {
+                    return rc.isNativeAdEnabled((Activity) context) ? 1 : 0;
+                }
+                return rc.isNativeAdGloballyEnabled() ? 1 : 0;
+            }
+        }
+        if ("interstitial_count".equals(type)) {
+            return prefs != null ? prefs.getInt("interstitial_count", prefs.getInt("InerstialClickCount", def)) : def;
+        }
+        return prefs != null ? prefs.getInt(type, def) : def;
     }
 
     public void setFirstDate(String firstDate) {

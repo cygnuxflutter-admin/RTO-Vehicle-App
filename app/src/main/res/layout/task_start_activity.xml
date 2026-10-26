@@ -200,20 +200,21 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="3dp"
                             android:fontFamily="@font/task_roboto_regular"
-                            android:text="Master RTO mock tests, traffic rules, signs &amp; nearby office info."
+                            android:text="Official question banks, mock tests &amp; timer practice."
                             android:textColor="@color/theme_text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
 
-                    <ImageView
+                    <com.airbnb.lottie.LottieAnimationView
                         android:id="@+id/iv_start_hero"
                         android:layout_width="95dp"
                         android:layout_height="95dp"
                         android:layout_alignParentEnd="true"
                         android:layout_centerVertical="true"
                         android:layout_marginStart="8dp"
-                        android:adjustViewBounds="true"
-                        android:src="@drawable/img_3d_license_start" />
+                        app:lottie_autoPlay="true"
+                        app:lottie_loop="true"
+                        app:lottie_rawRes="@raw/task_anim_rto_exam" />
                 </RelativeLayout>
             </com.google.android.material.card.MaterialCardView>
 

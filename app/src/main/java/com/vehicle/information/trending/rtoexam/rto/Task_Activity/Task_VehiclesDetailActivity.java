@@ -155,6 +155,10 @@ public class Task_VehiclesDetailActivity extends AllBaseActivity {
         this.txt_bodytype.setText(this.vehicleDetailsResponse.getDetails().getBodyTypeDesc());
         this.txt_manufa.setText(this.vehicleDetailsResponse.getDetails().getManufactureMonthYear());
         this.txt_rcstatus.setText(this.vehicleDetailsResponse.getDetails().getRcStatus());
+
+        // Moment of Delight: Successful vehicle info lookup
+        com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_RatingManager.recordSuccessfulAction(this);
+        com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_RatingManager.maybeShowRatingDialog(this);
     }
 
 

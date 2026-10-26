@@ -15,6 +15,7 @@ import com.vehicle.information.trending.rtoexam.rto.Task_Adapter.Task_PagerAdapt
 import com.vehicle.information.trending.rtoexam.rto.Task_Fragment.Task_QuestFragment;
 import com.vehicle.information.trending.rtoexam.rto.Task_Fragment.Task_SignFragment;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_LoadAds;
+import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RewardVideoManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_NetworkUtils;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
 
@@ -45,6 +46,7 @@ public class Task_SelectExamsPrepareActivity extends AllBaseActivity implements 
         getWindow().setStatusBarColor(Color.parseColor("#1E40AF"));
         setContentView(R.layout.task_activity_select_exam_prepare);
 
+
         RelativeLayout rl_ad = findViewById(R.id.rl_ad);
         if (Task_NetworkUtils.isNetworkAvailable(this)) {
             Task_PreferenceClass taskPreferenceClass = new Task_PreferenceClass(this);
@@ -64,7 +66,7 @@ public class Task_SelectExamsPrepareActivity extends AllBaseActivity implements 
 
         this.str_language = getIntent().getStringExtra("language");
         if (this.str_language == null || this.str_language.isEmpty()) {
-            this.str_language = "gujarati";
+            this.str_language = "english";
         }
 
         this.tvHeaderTitle = findViewById(R.id.tv_header_title);

@@ -19,6 +19,7 @@ import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceCl
 import java.text.NumberFormat;
 import java.util.Locale;
 
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager;
 public class Task_ResaleEstimatorActivity extends AllBaseActivity {
 
     private TextView tab_type_car;
@@ -71,7 +72,7 @@ public class Task_ResaleEstimatorActivity extends AllBaseActivity {
         setupToggles();
         setupChips();
 
-        btn_calc_resale.setOnClickListener(v -> calculateResaleValue());
+        btn_calc_resale.setOnClickListener(v -> { Task_AnalyticsManager.getInstance(this).trackCalculatorUsed("resale_estimator"); calculateResaleValue(); });
         calculateResaleValue();
     }
 

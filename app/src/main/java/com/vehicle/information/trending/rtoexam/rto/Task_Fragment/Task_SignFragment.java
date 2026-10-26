@@ -37,14 +37,23 @@ public class Task_SignFragment extends Fragment {
         View inflate = layoutInflater.inflate(R.layout.task_sign_fragment, viewGroup, false);
         this.secondListView = inflate.findViewById(R.id.secondListView);
         if ("gujarati".equalsIgnoreCase(this.str_language)) {
-            this.ctm_adp = new Task_CustomAdpter(getActivity(), getSigns_gujarati());
+            this.ctm_adp = new Task_CustomAdpter(getActivity(), getSigns_gujarati(), this.str_language);
         } else if ("hindi".equalsIgnoreCase(this.str_language)) {
-            this.ctm_adp = new Task_CustomAdpter(getActivity(), getSigns_hindi());
+            this.ctm_adp = new Task_CustomAdpter(getActivity(), getSigns_hindi(), this.str_language);
         } else {
-            this.ctm_adp = new Task_CustomAdpter(getActivity(), getSigns_english());
+            this.ctm_adp = new Task_CustomAdpter(getActivity(), getSigns_english(), this.str_language);
         }
         this.secondListView.setAdapter((ListAdapter) this.ctm_adp);
         return inflate;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (getContext() != null) {
+            com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager.getInstance(getContext())
+                    .trackScreenViewManual("ExamSignsFragment", "Task_SignFragment");
+        }
     }
 
     private ArrayList<Task_SignModel> getSigns_gujarati() {

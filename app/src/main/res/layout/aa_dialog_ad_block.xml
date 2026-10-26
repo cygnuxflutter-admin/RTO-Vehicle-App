@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:id="@+id/dialog_card_root"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_dialog_container"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:paddingLeft="24dp"
+        android:paddingTop="24dp"
+        android:paddingRight="24dp"
+        android:paddingBottom="24dp"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp">
+
+        <!-- Layered Alert Shield Icon Circle -->
+        <FrameLayout
+            android:layout_width="66dp"
+            android:layout_height="66dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/bg_dialog_icon_circle_red">
+
+            <ImageView
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_dialog_adblock" />
+        </FrameLayout>
+
+        <!-- Top Action Required Pill Badge -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_badge_adblock_pill"
+            android:fontFamily="@font/task_roboto_bold"
+            android:letterSpacing="0.04"
+            android:paddingStart="10dp"
+            android:paddingTop="3dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="3dp"
+            android:text="ACTION REQUIRED"
+            android:textColor="#B91C1C"
+            android:textSize="10.5sp" />
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/tv_adblock_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/task_roboto_bold"
+            android:gravity="center"
+            android:text="Ad Blocker Detected!"
+            android:textColor="#0F172A"
+            android:textSize="19sp" />
+
+        <!-- Explanatory Subtitle -->
+        <TextView
+            android:id="@+id/tv_adblock_desc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/task_roboto_regular"
+            android:gravity="center"
+            android:lineSpacingExtra="2.5dp"
+            android:text="We detected an active Ad Blocker, Private DNS, or VPN on your device. Please disable it to continue using the app."
+            android:textColor="#64748B"
+            android:textSize="13sp" />
+
+        <!-- Modern Step-by-Step Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_adblock_tip_card"
+            android:orientation="vertical"
+            android:paddingStart="12dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="10dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/task_roboto_bold"
+                android:text="💡 How to disable Private DNS:"
+                android:textColor="#1E293B"
+                android:textSize="12sp" />
+
+            <!-- Step 1 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:background="@drawable/bg_step_circle"
+                    android:fontFamily="@font/task_roboto_bold"
+                    android:gravity="center"
+                    android:text="1"
+                    android:textColor="#1D4ED8"
+                    android:textSize="10.5sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/task_roboto_regular"
+                    android:text="Tap 'Open Settings' below"
+                    android:textColor="#475569"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Step 2 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:background="@drawable/bg_step_circle"
+                    android:fontFamily="@font/task_roboto_bold"
+                    android:gravity="center"
+                    android:text="2"
+                    android:textColor="#1D4ED8"
+                    android:textSize="10.5sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/task_roboto_regular"
+                    android:text="Go to 'Private DNS' (or Network settings)"
+                    android:textColor="#475569"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Step 3 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:background="@drawable/bg_step_circle"
+                    android:fontFamily="@font/task_roboto_bold"
+                    android:gravity="center"
+                    android:text="3"
+                    android:textColor="#1D4ED8"
+                    android:textSize="10.5sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/task_roboto_regular"
+                    android:text="Select 'Off' or 'Automatic'"
+                    android:textColor="#475569"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Primary Action: Open Settings -->
+        <TextView
+            android:id="@+id/btn_open_settings"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_btn_adblock_primary"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/task_roboto_bold"
+            android:gravity="center"
+            android:text="Open Settings"
+            android:textColor="@color/white"
+            android:textSize="15sp" />
+
+        <!-- Secondary Action: Check Again with Progress Feedback -->
+        <RelativeLayout
+            android:id="@+id/btn_check_again_layout"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_btn_adblock_secondary"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ProgressBar
+                android:id="@+id/pb_checking"
+                style="?android:attr/progressBarStyleSmall"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="8dp"
+                android:layout_toStartOf="@+id/btn_check_again_text"
+                android:indeterminateTint="#2563EB"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/btn_check_again_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:fontFamily="@font/task_roboto_bold"
+                android:text="Check Again"
+                android:textColor="#334155"
+                android:textSize="14sp" />
+        </RelativeLayout>
+
+        <!-- Exit App Option -->
+        <TextView
+            android:id="@+id/btn_exit_app"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/task_roboto_bold"
+            android:paddingStart="14dp"
+            android:paddingTop="6dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="6dp"
+            android:text="Exit App"
+            android:textColor="#64748B"
+            android:textSize="13sp" />
+
+    </LinearLayout>
+</FrameLayout>

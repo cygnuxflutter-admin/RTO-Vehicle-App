@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="6dp">
+
+        <!-- Stage Card with Animated Fuel Pump, Live Rates & Smart Vehicle Calculators -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_slide2_stage"
+            android:layout_width="match_parent"
+            android:layout_height="162dp"
+            app:cardBackgroundColor="#F8FAFC"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#E2E8F0"
+            app:strokeWidth="1.2dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="6dp">
+
+                <!-- Ambient Radial Glow -->
+                <View
+                    android:layout_width="140dp"
+                    android:layout_height="140dp"
+                    android:layout_centerInParent="true"
+                    android:alpha="0.25"
+                    android:background="@drawable/bg_scanner_disc" />
+
+                <!-- Left: Lottie Animated Fuel Station & Car -->
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/lottie_fuel"
+                    android:layout_width="120dp"
+                    android:layout_height="120dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="4dp"
+                    app:lottie_autoPlay="true"
+                    app:lottie_loop="true"
+                    app:lottie_rawRes="@raw/task_anim_fuel_pump" />
+
+                <!-- Right: Interactive Smart Vehicle Utilities & Fuel Card -->
+                <LinearLayout
+                    android:id="@+id/ll_tools_stage_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="4dp"
+                    android:layout_toEndOf="@+id/lottie_fuel"
+                    android:background="@drawable/bg_onboarding_quiz_card"
+                    android:elevation="3dp"
+                    android:orientation="vertical"
+                    android:paddingStart="8dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="6dp">
+
+                    <!-- Header with Live Indicator -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:id="@+id/dot_fuel_live"
+                            android:layout_width="6dp"
+                            android:layout_height="6dp"
+                            android:layout_marginEnd="4dp"
+                            android:background="@drawable/bg_badge_ad_pill"
+                            android:backgroundTint="#059669" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="LIVE FUEL RATES"
+                            android:textColor="#059669"
+                            android:textSize="8.5sp" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_onboarding_badge"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:paddingStart="4dp"
+                            android:paddingTop="1.5dp"
+                            android:paddingEnd="4dp"
+                            android:paddingBottom="1.5dp"
+                            android:text="TODAY"
+                            android:textColor="#2563EB"
+                            android:textSize="7.5sp" />
+                    </LinearLayout>
+
+                    <!-- Fuel Rate Row: Petrol & Diesel side by side -->
+                    <LinearLayout
+                        android:id="@+id/ll_fuel_ticker"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_onboarding_tool_item"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="6dp"
+                        android:paddingTop="3dp"
+                        android:paddingEnd="6dp"
+                        android:paddingBottom="3dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="⛽ Petrol ₹104.21"
+                            android:textColor="#0F172A"
+                            android:textSize="9sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="🛢️ ₹89.70"
+                            android:textColor="#475569"
+                            android:textSize="8.5sp" />
+                    </LinearLayout>
+
+                    <!-- Tool 1: Loan & EMI Calculator -->
+                    <LinearLayout
+                        android:id="@+id/ll_tool_emi"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3.5dp"
+                        android:background="@drawable/bg_onboarding_tool_item"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="6dp"
+                        android:paddingTop="3dp"
+                        android:paddingEnd="6dp"
+                        android:paddingBottom="3dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="💰 Loan &amp; EMI Tool"
+                            android:textColor="#0F172A"
+                            android:textSize="9sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="₹ 5,400/m"
+                            android:textColor="#2563EB"
+                            android:textSize="8.5sp" />
+                    </LinearLayout>
+
+                    <!-- Tool 2: Mileage & Trip Cost -->
+                    <LinearLayout
+                        android:id="@+id/ll_tool_mileage"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3.5dp"
+                        android:background="@drawable/bg_onboarding_tool_item"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="6dp"
+                        android:paddingTop="3dp"
+                        android:paddingEnd="6dp"
+                        android:paddingBottom="3dp">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="📊 Mileage &amp; Trip Cost"
+                            android:textColor="#0F172A"
+                            android:textSize="9sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="22.4 km/L"
+                            android:textColor="#059669"
+                            android:textSize="8.5sp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- Floating Top-Right Badge -->
+                <LinearLayout
+                    android:id="@+id/pill_tools_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:background="@drawable/bg_onboarding_badge"
+                    android:elevation="3dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="7dp"
+                    android:paddingTop="2.5dp"
+                    android:paddingEnd="7dp"
+                    android:paddingBottom="2.5dp">
+
+                    <View
+                        android:layout_width="6dp"
+                        android:layout_height="6dp"
+                        android:layout_marginEnd="4dp"
+                        android:background="@drawable/bg_badge_ad_pill"
+                        android:backgroundTint="#2563EB" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/task_roboto_bold"
+                        android:text="SMART TOOLS"
+                        android:textColor="#2563EB"
+                        android:textSize="8.5sp" />
+                </LinearLayout>
+
+            </RelativeLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Bold Title -->
+        <TextView
+            android:id="@+id/tv_slide2_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/task_roboto_bold"
+            android:gravity="center"
+            android:text="Smart Calculators &amp; Live Fuel"
+            android:textColor="#0F172A"
+            android:textSize="18.5sp" />
+
+        <!-- Clean Punchy Tagline -->
+        <TextView
+            android:id="@+id/tv_slide2_desc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/task_roboto_regular"
+            android:gravity="center"
+            android:text="Daily Fuel Rates, Loan EMI &amp; Mileage Calculator"
+            android:textColor="#64748B"
+            android:textSize="12sp" />
+
+        <!-- Feature Chips Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_onboarding_badge"
+                android:fontFamily="@font/medium"
+                android:paddingStart="9dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="4dp"
+                android:text="⛽ Daily Fuel Rates"
+                android:textColor="#334155"
+                android:textSize="10.5sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_onboarding_badge"
+                android:fontFamily="@font/medium"
+                android:paddingStart="9dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="4dp"
+                android:text="💰 Loan EMI Calc"
+                android:textColor="#334155"
+                android:textSize="10.5sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_onboarding_badge"
+                android:fontFamily="@font/medium"
+                android:paddingStart="9dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="4dp"
+                android:text="📊 Mileage &amp; Cost"
+                android:textColor="#334155"
+                android:textSize="10.5sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

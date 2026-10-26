@@ -6,7 +6,7 @@
     android:layout_margin="4dp"
     app:cardBackgroundColor="#F8FAFC"
     app:cardCornerRadius="14dp"
-    app:cardElevation="0dp"
+    app:cardElevation="1dp"
     app:strokeColor="#BFDBFE"
     app:strokeWidth="1dp">
 
@@ -75,11 +75,20 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- Media skeleton -->
+            <View
+                android:id="@+id/shimmer_media"
+                android:layout_width="match_parent"
+                android:layout_height="130dp"
+                android:layout_below="@+id/ll_info_loading"
+                android:layout_marginTop="8dp"
+                android:background="#DBEAFE" />
+
             <!-- Button Skeleton -->
             <View
                 android:layout_width="match_parent"
-                android:layout_height="36dp"
-                android:layout_below="@+id/ll_info_loading"
+                android:layout_height="42dp"
+                android:layout_below="@+id/shimmer_media"
                 android:layout_marginTop="8dp"
                 android:background="#60A5FA" />
 

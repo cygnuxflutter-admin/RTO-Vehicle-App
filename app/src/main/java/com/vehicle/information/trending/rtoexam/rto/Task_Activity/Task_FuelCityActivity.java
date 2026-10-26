@@ -14,11 +14,18 @@ import androidx.appcompat.widget.SearchView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.widget.RelativeLayout;
+
+import com.vehicle.information.trending.rtoexam.rto.MyApplication;
 import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_Adapter.Task_FuelCityAdapter;
 import com.vehicle.information.trending.rtoexam.rto.Task_Extra.Task_Constant;
 import com.vehicle.information.trending.rtoexam.rto.Task_Model.Task_StateListModel;
+import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_NativeAdUtil;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_NetworkUtils;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
 
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -89,6 +96,8 @@ public class Task_FuelCityActivity extends AllBaseActivity {
 
         adapter = new Task_FuelCityAdapter(this, currentDisplayList, this::onItemClicked);
         recyclerView.setAdapter(adapter);
+
+
 
         showStateList();
 
@@ -164,12 +173,15 @@ public class Task_FuelCityActivity extends AllBaseActivity {
         if (item.isState()) {
             showCityList(item.getStateName());
         } else {
-            // City selected
+            // City selected - update saved city
             SharedPreferences.Editor edit = getSharedPreferences(Task_Constant.MY_PREFS_NAME, 0).edit();
             edit.putString("cityName", item.getStateName());
             edit.putString("cityId", item.getId());
             edit.apply();
-            finish();
+            Task_AnalyticsManager.getInstance(this).trackFuelCitySelected(item.getStateName(), selectedState);
+
+            // Show Interstitial ad on location change
+            MyApplication.forceShowInterstitialAd(Task_FuelCityActivity.this, () -> finish());
         }
     }
 

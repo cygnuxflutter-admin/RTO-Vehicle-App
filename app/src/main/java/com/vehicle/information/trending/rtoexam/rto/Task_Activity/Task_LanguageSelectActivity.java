@@ -19,6 +19,7 @@ import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_DBHandler;
 import com.vehicle.information.trending.rtoexam.rto.Task_Extra.Task_QueConstructor;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_NativeAdUtil;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
 
 public class Task_LanguageSelectActivity extends AllBaseActivity {
@@ -193,6 +194,7 @@ public class Task_LanguageSelectActivity extends AllBaseActivity {
                 if (sharedPreferences.getBoolean(Task_LanguageSelectActivity.this.str, true)) {
                     Task_LanguageSelectActivity.this.deleteDatabase("RTODATABASE");
                     Task_LanguageSelectActivity.this.editor.putBoolean(Task_LanguageSelectActivity.this.str, true);
+                    Task_AnalyticsManager.getInstance(Task_LanguageSelectActivity.this).trackLanguageSelected("gujarati");
                     Task_LanguageSelectActivity.this.showModernLoader("gujarati");
                     Task_LanguageSelectActivity m_rtoTaskLanguageSelectActivity = Task_LanguageSelectActivity.this;
                     new Questionss_Gujarati(m_rtoTaskLanguageSelectActivity.str_from).execute(new Void[0]);
@@ -205,6 +207,7 @@ public class Task_LanguageSelectActivity extends AllBaseActivity {
                 if (sharedPreferences.getBoolean(Task_LanguageSelectActivity.this.str, true)) {
                     Task_LanguageSelectActivity.this.deleteDatabase("RTODATABASE");
                     Task_LanguageSelectActivity.this.editor.putBoolean(Task_LanguageSelectActivity.this.str, true);
+                    Task_AnalyticsManager.getInstance(Task_LanguageSelectActivity.this).trackLanguageSelected("hindi");
                     Task_LanguageSelectActivity.this.showModernLoader("hindi");
                     Task_LanguageSelectActivity m_rtoTaskLanguageSelectActivity = Task_LanguageSelectActivity.this;
                     new Questionss_Hindi(m_rtoTaskLanguageSelectActivity.str_from).execute(new Void[0]);
@@ -217,6 +220,7 @@ public class Task_LanguageSelectActivity extends AllBaseActivity {
                 if (sharedPreferences.getBoolean(Task_LanguageSelectActivity.this.str, true)) {
                     Task_LanguageSelectActivity.this.deleteDatabase("RTODATABASE");
                     Task_LanguageSelectActivity.this.editor.putBoolean(Task_LanguageSelectActivity.this.str, true);
+                    Task_AnalyticsManager.getInstance(Task_LanguageSelectActivity.this).trackLanguageSelected("english");
                     Task_LanguageSelectActivity.this.showModernLoader("english");
                     Task_LanguageSelectActivity m_rtoTaskLanguageSelectActivity = Task_LanguageSelectActivity.this;
                     new Questionss_English(m_rtoTaskLanguageSelectActivity.str_from).execute(new Void[0]);

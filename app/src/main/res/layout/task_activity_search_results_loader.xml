@@ -1,55 +1,337 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:layout_gravity="center"
-    android:background="@color/graybluemediam_light_bg"
-    android:gravity="center"
-    android:orientation="vertical">
+    android:background="@color/theme_bg">
 
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_weight="1"
-        android:gravity="center"
-        android:orientation="vertical">
+        android:layout_above="@+id/native_banner_ad_container"
+        android:layout_alignParentTop="true"
+        android:fillViewport="true"
+        android:overScrollMode="never">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="20dp"
-            android:background="@drawable/bg_border"
-            android:backgroundTint="@color/white"
-            android:gravity="center"
+            android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="@dimen/_10sdp">
+            android:paddingStart="16dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="12dp">
 
-            <com.airbnb.lottie.LottieAnimationView
-                android:id="@+id/lav_actionBar"
-                android:layout_width="150dp"
-                android:layout_height="150dp"
-                android:layout_gravity="center"
-                android:scaleType="centerCrop"
-                android:tint="@color/teal_200"
-                app:lottie_autoPlay="true"
-                app:lottie_loop="true"
-                app:lottie_rawRes="@raw/ivv_car_detail_loading"
-                app:lottie_repeatMode="restart" />
+            <!-- Top Server Badge -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_server_badge"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="14dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="6dp">
 
+                <View
+                    android:id="@+id/view_online_dot"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:background="@drawable/bg_radar_ring"
+                    android:backgroundTint="#10B981" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:fontFamily="@font/task_roboto_bold"
+                    android:letterSpacing="0.03"
+                    android:text="VEHICLE DATABASE SCANNER"
+                    android:textColor="#334155"
+                    android:textSize="11.5sp" />
+            </LinearLayout>
+
+            <!-- Vehicle Number Pill -->
             <TextView
-                android:id="@+id/txvLoaderTxt"
+                android:id="@+id/tv_vehicle_reg_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_milestone_active"
+                android:fontFamily="@font/task_roboto_bold"
+                android:paddingStart="14dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="4dp"
+                android:text="Searching Vehicle Records..."
+                android:textColor="#1E40AF"
+                android:textSize="13sp" />
+
+            <!-- Main Anticipation Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_anticipation"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:layout_marginBottom="@dimen/_10sdp"
-                android:gravity="center"
-                android:text="Connecting To Server… \10 Please Wait…"
-                android:textColor="@color/black"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:layout_marginTop="14dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="2dp"
+                app:strokeColor="#E2E8F0"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingStart="16dp"
+                    android:paddingTop="18dp"
+                    android:paddingEnd="16dp"
+                    android:paddingBottom="20dp">
+
+                    <!-- STAGE 1: High-Tech Digital Vehicle Radar Scanner -->
+                    <RelativeLayout
+                        android:id="@+id/scanner_stage"
+                        android:layout_width="160dp"
+                        android:layout_height="140dp"
+                        android:gravity="center">
+
+                        <!-- Outer Scanner Platform Disc -->
+                        <View
+                            android:id="@+id/view_scanner_disc"
+                            android:layout_width="140dp"
+                            android:layout_height="140dp"
+                            android:layout_centerInParent="true"
+                            android:background="@drawable/bg_scanner_disc" />
+
+                        <!-- Concentric Radar Pulse Ring 2 -->
+                        <View
+                            android:id="@+id/view_pulse_ring_2"
+                            android:layout_width="155dp"
+                            android:layout_height="155dp"
+                            android:layout_centerInParent="true"
+                            android:background="@drawable/bg_radar_ring" />
+
+                        <!-- Concentric Radar Pulse Ring 1 -->
+                        <View
+                            android:id="@+id/view_pulse_ring_1"
+                            android:layout_width="120dp"
+                            android:layout_height="120dp"
+                            android:layout_centerInParent="true"
+                            android:background="@drawable/bg_radar_ring" />
+
+                        <!-- 360-Degree Rotating Radar Scanner Beam -->
+                        <View
+                            android:id="@+id/view_radar_sweep"
+                            android:layout_width="135dp"
+                            android:layout_height="135dp"
+                            android:layout_centerInParent="true"
+                            android:background="@drawable/bg_scanner_beam" />
+
+                        <!-- Crisp Central Vehicle Graphic -->
+                        <ImageView
+                            android:id="@+id/iv_scanner_car"
+                            android:layout_width="95dp"
+                            android:layout_height="55dp"
+                            android:layout_centerInParent="true"
+                            android:adjustViewBounds="true"
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/ic_default_car" />
+
+                        <!-- Glowing Laser Scan Beam Sweeping across Car -->
+                        <View
+                            android:id="@+id/view_laser_scan"
+                            android:layout_width="95dp"
+                            android:layout_height="12dp"
+                            android:layout_centerInParent="true"
+                            android:background="@drawable/bg_laser_line" />
+                    </RelativeLayout>
+
+                    <!-- Large Percentage Counter -->
+                    <TextView
+                        android:id="@+id/tv_progress_percent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="@font/task_roboto_bold"
+                        android:letterSpacing="-0.02"
+                        android:text="0%"
+                        android:textColor="#1E40AF"
+                        android:textSize="32sp" />
+
+                    <!-- STAGE 2: Real Highway Driving Progress Track -->
+                    <RelativeLayout
+                        android:id="@+id/road_progress_container"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginEnd="4dp"
+                        android:clipChildren="false"
+                        android:clipToPadding="false">
+
+                        <!-- Asphalt Highway Track -->
+                        <RelativeLayout
+                            android:id="@+id/road_track_bar"
+                            android:layout_width="match_parent"
+                            android:layout_height="22dp"
+                            android:layout_alignParentBottom="true"
+                            android:layout_marginBottom="4dp"
+                            android:background="@drawable/bg_road_track"
+                            android:clipChildren="true"
+                            android:clipToPadding="true">
+
+                            <!-- Highway Dashed Center Line -->
+                            <View
+                                android:id="@+id/view_road_center_line"
+                                android:layout_width="match_parent"
+                                android:layout_height="2dp"
+                                android:layout_centerVertical="true"
+                                android:background="@drawable/bg_road_dashed_line" />
+
+                            <!-- Dynamic Highway Filled Progress -->
+                            <View
+                                android:id="@+id/view_road_progress_fill"
+                                android:layout_width="0dp"
+                                android:layout_height="match_parent"
+                                android:layout_alignParentStart="true"
+                                android:background="@drawable/bg_anticipation_progress" />
+                        </RelativeLayout>
+
+                        <!-- Moving Car Unit -->
+                        <LinearLayout
+                            android:id="@+id/unit_driving_car"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:layout_alignParentTop="true"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical">
+
+                            <!-- Floating Progress Pill Bubble above Car -->
+                            <TextView
+                                android:id="@+id/tv_car_bubble"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="@drawable/bg_progress_bubble"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:paddingStart="8dp"
+                                android:paddingTop="2dp"
+                                android:paddingEnd="8dp"
+                                android:paddingBottom="2dp"
+                                android:text="0%"
+                                android:textColor="#1E40AF"
+                                android:textSize="10.5sp" />
+
+                            <!-- The Driving Hero Car -->
+                            <ImageView
+                                android:id="@+id/iv_highway_car"
+                                android:layout_width="100dp"
+                                android:layout_height="32dp"
+                                android:layout_marginTop="2dp"
+                                android:adjustViewBounds="true"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/ic_hero_sports_car" />
+                        </LinearLayout>
+                    </RelativeLayout>
+
+                    <!-- Dynamic Status Headline -->
+                    <TextView
+                        android:id="@+id/txvLoaderTxt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:fontFamily="@font/task_roboto_bold"
+                        android:gravity="center"
+                        android:text="Locating Vehicle Records..."
+                        android:textColor="#0F172A"
+                        android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tv_sync_substatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:fontFamily="@font/task_roboto_regular"
+                        android:gravity="center"
+                        android:text="Searching parivahan database records..."
+                        android:textColor="#64748B"
+                        android:textSize="11.5sp" />
+
+                    <!-- 0% -> 50% -> 100% Milestone Pills -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/pill_step_0"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_milestone_active"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:gravity="center"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
+                            android:text="● 0% Start"
+                            android:textColor="#1E40AF"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/pill_step_50"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_marginEnd="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_milestone_inactive"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:gravity="center"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
+                            android:text="○ 50% Fetching"
+                            android:textColor="#64748B"
+                            android:textSize="11sp" />
+
+                        <TextView
+                            android:id="@+id/pill_step_100"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="4dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_milestone_inactive"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:gravity="center"
+                            android:paddingTop="6dp"
+                            android:paddingBottom="6dp"
+                            android:text="○ 100% Ready"
+                            android:textColor="#64748B"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
         </LinearLayout>
-    </LinearLayout>
-</LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Bottom Native Ad Container -->
+    <RelativeLayout
+        android:id="@+id/native_banner_ad_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="10dp"
+        android:minHeight="85dp"
+        android:visibility="gone" />
+
+</RelativeLayout>

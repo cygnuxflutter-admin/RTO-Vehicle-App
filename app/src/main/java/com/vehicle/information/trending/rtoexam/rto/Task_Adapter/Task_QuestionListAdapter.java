@@ -123,20 +123,26 @@ public class Task_QuestionListAdapter extends BaseAdapter {
             if (view == null) {
                 view = this.inflater.inflate(R.layout.task_item_unlock_card, viewGroup, false);
             }
+            TextView tvBadge = view.findViewById(R.id.tv_badge);
             TextView tvTitle = view.findViewById(R.id.tv_unlock_title);
             TextView tvDesc = view.findViewById(R.id.tv_unlock_desc);
             View btnUnlock = view.findViewById(R.id.btn_watch_unlock);
 
+            int remaining = Math.max(0, this.arrayList.size() - freeLimit);
+
             if ("gujarati".equalsIgnoreCase(this.str_language)) {
-                if (tvTitle != null) tvTitle.setText("૧૫૦+ વધુ પ્રશ્નો અને જવાબો અનલોક કરો");
+                if (tvBadge != null) tvBadge.setText("🔒 પ્રીમિયમ પ્રશ્ન બેંક");
+                if (tvTitle != null) tvTitle.setText(remaining + "+ વધુ પ્રશ્નો અને જવાબો અનલોક કરો");
                 if (tvDesc != null) tvDesc.setText("RTO પરીક્ષાની સંપૂર્ણ તૈયારી માટે ૧ નાનો વીડિયો જોઈને બાકીના તમામ પ્રશ્નો ફ્રીમાં અનલોક કરો.");
                 if (btnUnlock instanceof TextView) ((TextView) btnUnlock).setText("🎬 વીડિયો જુઓ અને અનલોક કરો");
             } else if ("hindi".equalsIgnoreCase(this.str_language)) {
-                if (tvTitle != null) tvTitle.setText("१५०+ और प्रश्न और उत्तर अनलॉक करें");
+                if (tvBadge != null) tvBadge.setText("🔒 प्रीमियम प्रश्न बैंक");
+                if (tvTitle != null) tvTitle.setText(remaining + "+ और प्रश्न और उत्तर अनलॉक करें");
                 if (tvDesc != null) tvDesc.setText("RTO परीक्षा की पूरी तैयारी के लिए १ छोटा वीडियो देखकर सभी प्रश्न मुफ्त में अनलॉक करें।");
                 if (btnUnlock instanceof TextView) ((TextView) btnUnlock).setText("🎬 वीडियो देखें और अनलॉक करें");
             } else {
-                if (tvTitle != null) tvTitle.setText("Unlock 150+ More Questions");
+                if (tvBadge != null) tvBadge.setText("🔒 PREMIUM QUESTION BANK");
+                if (tvTitle != null) tvTitle.setText("Unlock " + remaining + "+ More Questions");
                 if (tvDesc != null) tvDesc.setText("Watch a short video ad to unlock all remaining questions for free.");
                 if (btnUnlock instanceof TextView) ((TextView) btnUnlock).setText("🎬 Watch Video to Unlock");
             }
@@ -155,6 +161,10 @@ public class Task_QuestionListAdapter extends BaseAdapter {
                                     String msg = "gujarati".equalsIgnoreCase(str_language) ? "🎉 તમામ પ્રશ્નો સફળતાપૂર્વક અનલોક થયા!" :
                                             ("hindi".equalsIgnoreCase(str_language) ? "🎉 सभी प्रश्न सफलतापूर्वक अनलॉक हो गए!" : "🎉 All questions unlocked successfully!");
                                     Toast.makeText(context, msg, Toast.LENGTH_LONG).show();
+                                } else {
+                                    String cancelMsg = "gujarati".equalsIgnoreCase(str_language) ? "અનલોક કરવા માટે કૃપા કરીને આખો વીડિયો જુઓ." :
+                                            ("hindi".equalsIgnoreCase(str_language) ? "अनलॉक करने के लिए कृपया पूरा वीडियो देखें।" : "Please watch the full video to unlock.");
+                                    Toast.makeText(context, cancelMsg, Toast.LENGTH_SHORT).show();
                                 }
                             }
 
@@ -179,7 +189,7 @@ public class Task_QuestionListAdapter extends BaseAdapter {
             if (nativeAdContainer != null && context instanceof Activity) {
                 Activity activity = (Activity) context;
                 if (!activity.isFinishing()) {
-                    Task_NativeAdUtil.loadNativeAd(nativeAdContainer, activity);
+                    Task_NativeAdUtil.loadNativeAdForPosition(nativeAdContainer, activity, i, Task_NativeAdUtil.LayoutType.MEDIUM);
                 }
             }
             return view;

@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:overScrollMode="never"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="4dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="6dp">
+
+        <!-- Stage Card with Traffic Police, Traffic Lights & Official Road Signs -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_slide1_stage"
+            android:layout_width="match_parent"
+            android:layout_height="162dp"
+            app:cardBackgroundColor="#F8FAFC"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#E2E8F0"
+            app:strokeWidth="1.2dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="6dp">
+
+                <!-- Ambient Radial Glow -->
+                <View
+                    android:layout_width="140dp"
+                    android:layout_height="140dp"
+                    android:layout_centerInParent="true"
+                    android:alpha="0.25"
+                    android:background="@drawable/bg_scanner_disc" />
+
+                <!-- Left: Animated Traffic Police Officer with Changing Signals -->
+                <com.airbnb.lottie.LottieAnimationView
+                    android:id="@+id/lottie_traffic"
+                    android:layout_width="120dp"
+                    android:layout_height="125dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="4dp"
+                    app:lottie_autoPlay="true"
+                    app:lottie_loop="true"
+                    app:lottie_rawRes="@raw/task_anim_traffic_police" />
+
+                <!-- Right: Official Road Signs & Traffic Light Simulator Card -->
+                <LinearLayout
+                    android:id="@+id/ll_signs_stage_card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="4dp"
+                    android:layout_toEndOf="@+id/lottie_traffic"
+                    android:background="@drawable/bg_onboarding_quiz_card"
+                    android:elevation="3dp"
+                    android:orientation="vertical"
+                    android:paddingStart="8dp"
+                    android:paddingTop="6dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="6dp">
+
+                    <!-- Traffic Signal Mini Header -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <!-- Glowing Traffic Signal Indicators -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_onboarding_badge"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="5dp"
+                            android:paddingTop="2dp"
+                            android:paddingEnd="5dp"
+                            android:paddingBottom="2dp">
+
+                            <View
+                                android:id="@+id/dot_signal_red"
+                                android:layout_width="6dp"
+                                android:layout_height="6dp"
+                                android:layout_marginEnd="3dp"
+                                android:background="@drawable/bg_badge_ad_pill"
+                                android:backgroundTint="#EF4444" />
+
+                            <View
+                                android:id="@+id/dot_signal_yellow"
+                                android:layout_width="6dp"
+                                android:layout_height="6dp"
+                                android:layout_marginEnd="3dp"
+                                android:background="@drawable/bg_badge_ad_pill"
+                                android:backgroundTint="#F59E0B" />
+
+                            <View
+                                android:id="@+id/dot_signal_green"
+                                android:layout_width="6dp"
+                                android:layout_height="6dp"
+                                android:background="@drawable/bg_badge_ad_pill"
+                                android:backgroundTint="#10B981" />
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="100+ SIGNS"
+                            android:textColor="#2563EB"
+                            android:textSize="8.5sp" />
+                    </LinearLayout>
+
+                    <!-- Sign 1: Mandatory STOP Sign -->
+                    <LinearLayout
+                        android:id="@+id/ll_sign_stop"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_onboarding_tool_item"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="6dp"
+                        android:paddingTop="3dp"
+                        android:paddingEnd="6dp"
+                        android:paddingBottom="3dp">
+
+                        <TextView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:background="@drawable/bg_onboarding_sign_stop"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:gravity="center"
+                            android:text="STOP"
+                            android:textColor="#FFFFFF"
+                            android:textSize="5.5sp" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="Mandatory: Stop Sign"
+                            android:textColor="#0F172A"
+                            android:textSize="9sp" />
+                    </LinearLayout>
+
+                    <!-- Sign 2: Speed Limit 50 -->
+                    <LinearLayout
+                        android:id="@+id/ll_sign_speed"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3.5dp"
+                        android:background="@drawable/bg_onboarding_tool_item"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="6dp"
+                        android:paddingTop="3dp"
+                        android:paddingEnd="6dp"
+                        android:paddingBottom="3dp">
+
+                        <TextView
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            android:background="@drawable/bg_onboarding_sign_speed"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:gravity="center"
+                            android:text="50"
+                            android:textColor="#DC2626"
+                            android:textSize="7.5sp" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="Speed Limit 50 km/h"
+                            android:textColor="#0F172A"
+                            android:textSize="9sp" />
+                    </LinearLayout>
+
+                    <!-- Sign 3: Cautionary Road Hazard -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3.5dp"
+                        android:background="@drawable/bg_onboarding_sign_caution"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="6dp"
+                        android:paddingTop="3dp"
+                        android:paddingEnd="6dp"
+                        android:paddingBottom="3dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="⚠️"
+                            android:textSize="10sp" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="5dp"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="Cautionary: Sharp Curve"
+                            android:textColor="#B45309"
+                            android:textSize="8.5sp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- Floating Top-Right Badge: RTO Verified -->
+                <LinearLayout
+                    android:id="@+id/pill_signs_badge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:background="@drawable/bg_onboarding_badge"
+                    android:elevation="3dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="7dp"
+                    android:paddingTop="2.5dp"
+                    android:paddingEnd="7dp"
+                    android:paddingBottom="2.5dp">
+
+                    <View
+                        android:layout_width="6dp"
+                        android:layout_height="6dp"
+                        android:layout_marginEnd="4dp"
+                        android:background="@drawable/bg_badge_ad_pill"
+                        android:backgroundTint="#059669" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/task_roboto_bold"
+                        android:text="OFFICIAL RTO"
+                        android:textColor="#059669"
+                        android:textSize="8.5sp" />
+                </LinearLayout>
+
+            </RelativeLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Bold Title -->
+        <TextView
+            android:id="@+id/tv_slide1_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/task_roboto_bold"
+            android:gravity="center"
+            android:text="Traffic Signs &amp; Road Rules"
+            android:textColor="#0F172A"
+            android:textSize="18.5sp" />
+
+        <!-- Clean Punchy Tagline -->
+        <TextView
+            android:id="@+id/tv_slide1_desc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/task_roboto_regular"
+            android:gravity="center"
+            android:text="Learn 100+ Official Road Signs &amp; Traffic Regulations"
+            android:textColor="#64748B"
+            android:textSize="12sp" />
+
+        <!-- Feature Chips Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_onboarding_badge"
+                android:fontFamily="@font/medium"
+                android:paddingStart="9dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="4dp"
+                android:text="🛑 100+ Road Signs"
+                android:textColor="#334155"
+                android:textSize="10.5sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_onboarding_badge"
+                android:fontFamily="@font/medium"
+                android:paddingStart="9dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="4dp"
+                android:text="🚦 Traffic Signals"
+                android:textColor="#334155"
+                android:textSize="10.5sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_onboarding_badge"
+                android:fontFamily="@font/medium"
+                android:paddingStart="9dp"
+                android:paddingTop="4dp"
+                android:paddingEnd="9dp"
+                android:paddingBottom="4dp"
+                android:text="🛡️ Safety Laws"
+                android:textColor="#334155"
+                android:textSize="10.5sp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
