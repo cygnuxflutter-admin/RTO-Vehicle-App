@@ -17,6 +17,8 @@ public class Task_QuestFragment extends Fragment {
     ListView ivQuestions;
     ArrayList questionList;
     String str_language;
+    Task_QuestionListAdapter questAdapter;
+    private boolean isPageVisible = true;
 
     public Task_QuestFragment(String str) {
         this.str_language = str;
@@ -27,8 +29,17 @@ public class Task_QuestFragment extends Fragment {
         if ("gujarati".equalsIgnoreCase(this.str_language)) {
             return "પ્રશ્નો";
         }
-        if ("hindi".equalsIgnoreCase(this.str_language)) {
+        if ("hindi".equalsIgnoreCase(this.str_language) || "marathi".equalsIgnoreCase(this.str_language)) {
             return "प्रश्न";
+        }
+        if ("kannada".equalsIgnoreCase(this.str_language)) {
+            return "ಪ್ರಶ್ನೆಗಳು";
+        }
+        if ("telugu".equalsIgnoreCase(this.str_language)) {
+            return "ప్రశ్నలు";
+        }
+        if ("tamil".equalsIgnoreCase(this.str_language)) {
+            return "கேள்விகள்";
         }
         return "Questions";
     }
@@ -38,8 +49,23 @@ public class Task_QuestFragment extends Fragment {
         View inflate = layoutInflater.inflate(R.layout.task_question_fragment, viewGroup, false);
         this.ivQuestions = inflate.findViewById(R.id.firstListView);
         this.questionList = new Task_DBHandler(getContext()).getAllQuestions();
-        this.ivQuestions.setAdapter((ListAdapter) new Task_QuestionListAdapter(getActivity(), this.questionList, this.str_language));
+        this.questAdapter = new Task_QuestionListAdapter(getActivity(), this.questionList, this.str_language);
+        this.ivQuestions.setAdapter((ListAdapter) this.questAdapter);
+        this.questAdapter.setFragmentVisible(this.isPageVisible);
         return inflate;
+    }
+
+    public void setPageVisible(boolean isVisible) {
+        this.isPageVisible = isVisible;
+        if (this.questAdapter != null) {
+            this.questAdapter.setFragmentVisible(isVisible);
+        }
+    }
+
+    @Override
+    public void setUserVisibleHint(boolean isVisibleToUser) {
+        super.setUserVisibleHint(isVisibleToUser);
+        setPageVisible(isVisibleToUser);
     }
 
     @Override

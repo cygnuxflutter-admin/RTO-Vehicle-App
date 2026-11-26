@@ -169,7 +169,7 @@ public class Task_NativeAdUtil {
         }
 
         recordLog("⏳ [" + getFormattedTime() + "] [SHIMMER_START] Starting Shimmer skeleton on Screen: '" + screenName + "' | Layout: " + effectiveLayout);
-        showLoadingShimmer(nativeAdContainer, activity);
+        showLoadingShimmer(nativeAdContainer, activity, layoutType);
 
         final long requestStartTime = System.currentTimeMillis();
         recordLog("🔄 [" + getFormattedTime() + "] [AD_REQUEST] Requesting Native Ad on Screen: '" + screenName + "' | Layout: " + effectiveLayout + " | ID: " + adUnitId);
@@ -247,26 +247,49 @@ public class Task_NativeAdUtil {
         builder.build().loadAd(new AdRequest.Builder().build());
     }
 
+    public interface NativeAdPositionCallback {
+        void onAdLoaded(int position);
+        void onAdFailed(int position);
+    }
+
+    public static boolean isAdCachedForPosition(int position) {
+        return nativeAdViewCache.containsKey(position) || nativeAdCache.containsKey(position);
+    }
+
     public static void loadNativeAdForPosition(final RelativeLayout container, final Activity activity, final int position, final LayoutType layoutType) {
+        loadNativeAdForPosition(container, activity, position, layoutType, null);
+    }
+
+    public static void loadNativeAdForPosition(final RelativeLayout container, final Activity activity, final int position, final LayoutType layoutType, final NativeAdPositionCallback callback) {
         if (container == null || activity == null || activity.isFinishing() || activity.isDestroyed()) {
+            if (callback != null) callback.onAdFailed(position);
             return;
         }
 
         final String screenName = activity.getClass().getSimpleName();
 
+        Task_RemoteConfigManager rcManager = Task_RemoteConfigManager.getInstance(activity);
+        if (!rcManager.isNativeAdEnabled(activity) || !Task_NetworkUtils.isNetworkAvailable(activity)) {
+            collapseContainer(container);
+            if (callback != null) callback.onAdFailed(position);
+            return;
+        }
+
         // 1. If this position has already failed in this session, DO NOT retry!
         if (failedPositions.contains(position)) {
             collapseContainer(container);
+            if (callback != null) callback.onAdFailed(position);
             return;
         }
 
         if (nativeAdViewCache.containsKey(position)) {
             NativeAdView cachedView = nativeAdViewCache.get(position);
             if (cachedView != null && cachedView.getParent() == null) {
-                recordLog("⚡ [" + getFormattedTime() + "] [CACHE_VIEW_HIT] Screen: '" + screenName + "' | Position: " + position + " -> Instant View re-attachment (0ms)");
+                recordLog("🚀 [" + getFormattedTime() + "] [CACHE_VIEW_HIT] Screen: '" + screenName + "' | Position: " + position + " -> Instant View re-attachment (0ms)");
                 container.removeAllViews();
                 container.addView(cachedView);
                 container.setVisibility(View.VISIBLE);
+                if (callback != null) callback.onAdLoaded(position);
                 return;
             }
         }
@@ -274,14 +297,15 @@ public class Task_NativeAdUtil {
         if (nativeAdCache.containsKey(position)) {
             NativeAd cachedAd = nativeAdCache.get(position);
             if (cachedAd != null) {
-                recordLog("⚡ [" + getFormattedTime() + "] [CACHE_AD_HIT] Screen: '" + screenName + "' | Position: " + position + " -> Instant inflate from cached Ad (0ms)");
+                recordLog("🚀 [" + getFormattedTime() + "] [CACHE_AD_HIT] Screen: '" + screenName + "' | Position: " + position + " -> Instant inflate from cached Ad (0ms)");
                 showNativeAdInContainer(cachedAd, container, activity, layoutType);
+                if (callback != null) callback.onAdLoaded(position);
                 return;
             }
         }
 
         if (loadingPositions.contains(position)) {
-            recordLog("💨 [" + getFormattedTime() + "] [FAST_SCROLL_GUARD] Position " + position + " request already in flight. Skipping duplicate.");
+            recordLog("⏳ [" + getFormattedTime() + "] [FAST_SCROLL_GUARD] Position " + position + " request already in flight. Skipping duplicate.");
             return;
         }
 
@@ -290,6 +314,7 @@ public class Task_NativeAdUtil {
         if (now - lastAdMobNativeFailureTime < NATIVE_FAILURE_COOLDOWN_MS) {
             recordLog("🛡️ [" + getFormattedTime() + "] [CIRCUIT_BREAKER] Screen: '" + screenName + "' | Position: " + position + " -> Cooldown active after recent AdMob failure (" + (NATIVE_FAILURE_COOLDOWN_MS - (now - lastAdMobNativeFailureTime)) + "ms remaining). Skipping request.");
             collapseContainer(container);
+            if (callback != null) callback.onAdFailed(position);
             return;
         }
 
@@ -299,7 +324,9 @@ public class Task_NativeAdUtil {
             long delay = NATIVE_REQUEST_THROTTLE_MS - timeSinceLastReq;
             new Handler(Looper.getMainLooper()).postDelayed(() -> {
                 if (!activity.isFinishing() && !activity.isDestroyed()) {
-                    loadNativeAdForPosition(container, activity, position, layoutType);
+                    loadNativeAdForPosition(container, activity, position, layoutType, callback);
+                } else if (callback != null) {
+                    callback.onAdFailed(position);
                 }
             }, delay);
             return;
@@ -307,26 +334,20 @@ public class Task_NativeAdUtil {
 
         loadingPositions.add(position);
 
-        Task_RemoteConfigManager rcManager = Task_RemoteConfigManager.getInstance(activity);
-        if (!rcManager.isNativeAdEnabled(activity) || !Task_NetworkUtils.isNetworkAvailable(activity)) {
-            loadingPositions.remove(position);
-            collapseContainer(container);
-            return;
-        }
-
         final String adUnitId = getNativeAdUnitId(activity);
         if (adUnitId.isEmpty()) {
             loadingPositions.remove(position);
             collapseContainer(container);
+            if (callback != null) callback.onAdFailed(position);
             return;
         }
 
-        showLoadingShimmer(container, activity);
+        showLoadingShimmer(container, activity, layoutType);
 
         final long positionStartTime = System.currentTimeMillis();
         lastGlobalNativeRequestTime = positionStartTime;
         final String placement = "native_list_pos_" + position;
-        recordLog("🔄 [" + getFormattedTime() + "] [LIST_AD_REQUEST] Screen: '" + screenName + "' | Position: " + position + " | ID: " + adUnitId);
+        recordLog("📡 [" + getFormattedTime() + "] [LIST_AD_REQUEST] Screen: '" + screenName + "' | Position: " + position + " | ID: " + adUnitId);
 
         AdLoader.Builder builder = new AdLoader.Builder(activity, adUnitId);
         builder.forNativeAd(nativeAd -> {
@@ -350,6 +371,7 @@ public class Task_NativeAdUtil {
             });
 
             showNativeAdInContainer(nativeAd, container, activity, layoutType);
+            if (callback != null) callback.onAdLoaded(position);
         });
 
         builder.withAdListener(new AdListener() {
@@ -361,6 +383,7 @@ public class Task_NativeAdUtil {
                 lastAdMobNativeFailureTime = System.currentTimeMillis(); // Activate circuit breaker
                 recordLog("❌ [" + getFormattedTime() + "] [LIST_AD_FAILED] Position " + position + " after " + duration + "ms | Reason: " + loadAdError.getMessage() + " -> [Blacklisted for session]");
                 collapseContainer(container);
+                if (callback != null) callback.onAdFailed(position);
             }
         });
 
@@ -398,9 +421,13 @@ public class Task_NativeAdUtil {
                 + ", Icon: " + (hasIcon ? "YES" : "NO") + ", Media: " + (hasMedia ? "YES" : "NO") + "]");
     }
 
-    private static void showLoadingShimmer(RelativeLayout container, Context context) {
+    private static void showLoadingShimmer(RelativeLayout container, Context context, LayoutType layoutType) {
+        if (container == null || context == null) return;
         container.removeAllViews();
-        View shimmerView = LayoutInflater.from(context).inflate(R.layout.task_native_ad_layout_loading, container, false);
+        int shimmerRes = (layoutType == LayoutType.COMPACT)
+                ? R.layout.task_native_compact_loading
+                : R.layout.task_native_ad_layout_loading;
+        View shimmerView = LayoutInflater.from(context).inflate(shimmerRes, container, false);
         ShimmerFrameLayout shimmerLayout = shimmerView.findViewById(R.id.shimmerLayout);
         if (shimmerLayout != null) {
             shimmerLayout.startShimmer();
@@ -410,18 +437,29 @@ public class Task_NativeAdUtil {
         container.setVisibility(View.VISIBLE);
     }
 
+    private static void showLoadingShimmer(RelativeLayout container, Context context) {
+        showLoadingShimmer(container, context, LayoutType.STANDARD);
+    }
+
     public static void collapseContainer(View container) {
-        if (container != null) {
-            container.setVisibility(View.GONE);
-            if (container instanceof ViewGroup) {
-                ((ViewGroup) container).removeAllViews();
+        if (container == null) return;
+        container.setVisibility(View.GONE);
+        if (container instanceof ViewGroup) {
+            ((ViewGroup) container).removeAllViews();
+        }
+
+        // Only collapse immediate wrapper card or ad-specific frame (e.g., R.id.ads, R.id.card_native_ad)
+        // CRITICAL SAFETY: NEVER collapse android.R.id.content, action_bar_root, or root layouts!
+        if (container.getParent() instanceof View) {
+            View parent = (View) container.getParent();
+            int parentId = parent.getId();
+            if (parentId == android.R.id.content || parentId == androidx.appcompat.R.id.action_bar_root) {
+                return;
             }
-            if (container.getParent() instanceof View) {
-                View parent = (View) container.getParent();
-                if (parent.getClass().getSimpleName().contains("CardView") ||
-                        (parent instanceof ViewGroup && ((ViewGroup) parent).getChildCount() == 1)) {
-                    parent.setVisibility(View.GONE);
-                }
+            if (parentId == R.id.ads || parentId == R.id.card_native_ad) {
+                parent.setVisibility(View.GONE);
+            } else if (parent.getClass().getSimpleName().contains("CardView")) {
+                parent.setVisibility(View.GONE);
             }
         }
     }

@@ -91,13 +91,16 @@ public class Task_RewardVideoManager {
             Task_AnalyticsManager.getInstance(context).trackAdShowAttempt(
                     Task_AnalyticsManager.FORMAT_REWARDED, adUnitId, placement, screenName, true);
 
+            final long[] showStartTimeHolder = {System.currentTimeMillis()};
             adToShow.setFullScreenContentCallback(new FullScreenContentCallback() {
                 @Override
                 public void onAdDismissedFullScreenContent() {
                     super.onAdDismissedFullScreenContent();
-                    Log.d(TAG, "👋 [REWARD_AD] User dismissed Ad. Reward earned: " + isUserEarnReward);
+                    long duration = System.currentTimeMillis() - showStartTimeHolder[0];
+                    boolean isHalfWatched = !isUserEarnReward;
+                    Log.d(TAG, "👋 [REWARD_AD] User dismissed Ad. Duration: " + duration + "ms, Reward earned: " + isUserEarnReward);
                     Task_AnalyticsManager.getInstance(context).trackAdDismissed(
-                            Task_AnalyticsManager.FORMAT_REWARDED, adUnitId, placement, screenName);
+                            Task_AnalyticsManager.FORMAT_REWARDED, adUnitId, placement, screenName, duration, isHalfWatched);
                     if (onAdLoadInterface != null) onAdLoadInterface.onAdClose(isUserEarnReward);
                 }
 
@@ -113,6 +116,7 @@ public class Task_RewardVideoManager {
 
                 @Override
                 public void onAdShowedFullScreenContent() {
+                    showStartTimeHolder[0] = System.currentTimeMillis();
                     Log.d(TAG, "✅ [REWARD_AD] Ad is now visible on screen!");
                     Task_AnalyticsManager.getInstance(context).trackAdImpression(
                             Task_AnalyticsManager.FORMAT_REWARDED, adUnitId, placement, screenName);
@@ -127,14 +131,19 @@ public class Task_RewardVideoManager {
                 }
             });
 
-            adToShow.setImmersiveMode(true);
-            adToShow.show(context, rewardItem -> {
-                isUserEarnReward = true;
-                Log.d(TAG, "🏆 [REWARD_AD] User earned reward!");
-                Task_AnalyticsManager.getInstance(context).trackAdRewardEarned(
-                        Task_AnalyticsManager.FORMAT_REWARDED, adUnitId, placement, screenName,
-                        rewardItem.getType(), rewardItem.getAmount());
-            });
+            try {
+                adToShow.setImmersiveMode(true);
+                adToShow.show(context, rewardItem -> {
+                    isUserEarnReward = true;
+                    Log.d(TAG, "🏆 [REWARD_AD] User earned reward!");
+                    Task_AnalyticsManager.getInstance(context).trackAdRewardEarned(
+                            Task_AnalyticsManager.FORMAT_REWARDED, adUnitId, placement, screenName,
+                            rewardItem.getType(), rewardItem.getAmount());
+                });
+            } catch (Exception e) {
+                Log.e(TAG, "❌ [REWARD_AD] Exception in adToShow.show: " + e.getMessage());
+                if (onAdLoadInterface != null) onAdLoadInterface.onAdFail();
+            }
             return;
         }
 
@@ -237,13 +246,16 @@ public class Task_RewardVideoManager {
                     Task_AnalyticsManager.getInstance(context).trackAdShowAttempt(
                             Task_AnalyticsManager.FORMAT_REWARDED, adUnitId, placement, screenName, false);
 
+                    final long[] showStartTimeHolder = {System.currentTimeMillis()};
                     rewardedAd.setFullScreenContentCallback(new FullScreenContentCallback() {
                         @Override
                         public void onAdDismissedFullScreenContent() {
                             super.onAdDismissedFullScreenContent();
-                            Log.d(TAG, "👋 [REWARD_AD] User dismissed on-demand Ad. Reward earned: " + isUserEarnReward);
+                            long duration = System.currentTimeMillis() - showStartTimeHolder[0];
+                            boolean isHalfWatched = !isUserEarnReward;
+                            Log.d(TAG, "👋 [REWARD_AD] User dismissed on-demand Ad. Duration: " + duration + "ms, Reward earned: " + isUserEarnReward);
                             Task_AnalyticsManager.getInstance(context).trackAdDismissed(
-                                    Task_AnalyticsManager.FORMAT_REWARDED, adUnitId, placement, screenName);
+                                    Task_AnalyticsManager.FORMAT_REWARDED, adUnitId, placement, screenName, duration, isHalfWatched);
                             if (onAdLoadInterface != null) onAdLoadInterface.onAdClose(isUserEarnReward);
                         }
 
@@ -259,6 +271,7 @@ public class Task_RewardVideoManager {
 
                         @Override
                         public void onAdShowedFullScreenContent() {
+                            showStartTimeHolder[0] = System.currentTimeMillis();
                             Log.d(TAG, "✅ [REWARD_AD] On-demand ad visible on screen! (Impression counted)");
                             Task_AnalyticsManager.getInstance(context).trackAdImpression(
                                     Task_AnalyticsManager.FORMAT_REWARDED, adUnitId, placement, screenName);
@@ -273,15 +286,20 @@ public class Task_RewardVideoManager {
                         }
                     });
 
-                    rewardedAd.setImmersiveMode(true);
-                    rewardedAd.show(context, rewardItem -> {
-                        isUserEarnReward = true;
-                        Log.d(TAG, "🏆 [REWARD_AD] User EARNED reward!");
-                        Task_AnalyticsManager.getInstance(context).trackAdRewardEarned(
-                                Task_AnalyticsManager.FORMAT_REWARDED, adUnitId, placement, screenName,
-                                rewardItem != null ? rewardItem.getType() : "on_demand_reward",
-                                rewardItem != null ? rewardItem.getAmount() : 1);
-                    });
+                    try {
+                        rewardedAd.setImmersiveMode(true);
+                        rewardedAd.show(context, rewardItem -> {
+                            isUserEarnReward = true;
+                            Log.d(TAG, "🏆 [REWARD_AD] User EARNED reward!");
+                            Task_AnalyticsManager.getInstance(context).trackAdRewardEarned(
+                                    Task_AnalyticsManager.FORMAT_REWARDED, adUnitId, placement, screenName,
+                                    rewardItem != null ? rewardItem.getType() : "on_demand_reward",
+                                    rewardItem != null ? rewardItem.getAmount() : 1);
+                        });
+                    } catch (Exception e) {
+                        Log.e(TAG, "❌ [REWARD_AD] Exception in rewardedAd.show: " + e.getMessage());
+                        if (onAdLoadInterface != null) onAdLoadInterface.onAdFail();
+                    }
                 }, minDisplayDelay);
             }
 
@@ -307,6 +325,115 @@ public class Task_RewardVideoManager {
         });
     }
 
+        private static String getResolvedLanguage(Activity activity) {
+        if (activity == null) return "english";
+        String lang = null;
+        if (activity.getIntent() != null) {
+            lang = activity.getIntent().getStringExtra("language");
+            if (lang == null || lang.trim().isEmpty()) {
+                lang = activity.getIntent().getStringExtra("user_selected_language");
+            }
+        }
+        if (lang == null || lang.trim().isEmpty()) {
+            try {
+                Task_PreferenceClass pref = new Task_PreferenceClass(activity);
+                lang = pref.getDataType("user_selected_language", "");
+                if (lang.isEmpty()) {
+                    lang = pref.getDataType("last_selected_language", "");
+                }
+            } catch (Exception ignored) {}
+        }
+        if (lang == null || lang.trim().isEmpty()) {
+            return "english";
+        }
+        return lang.trim().toLowerCase();
+    }
+
+    private static String getBadgeText(String lang) {
+        switch (lang) {
+            case "gujarati":
+                return "🎬 રિવોર્ડ વિડિયો લોડિંગ...";
+            case "hindi":
+                return "🎬 रिवॉर्ड वीडियो लोड हो रहा है...";
+            case "marathi":
+                return "🎬 रिवॉर्ड व्हिडिओ लोड होत आहे...";
+            case "kannada":
+                return "🎬 ರಿವಾರ್ಡ್ ವೀಡಿಯೊ ಲೋಡ್ ಆಗುತ್ತಿದೆ...";
+            case "telugu":
+                return "🎬 రివార్డ్ వీడియో లోడ్ అవుతోంది...";
+            case "tamil":
+                return "🎬 வெகுமதி வீடியோ ஏற்றப்படுகிறது...";
+            default:
+                return "🎬 Loading Reward Video...";
+        }
+    }
+
+    private static String getCancelText(String lang) {
+        switch (lang) {
+            case "gujarati":
+                return "રદ કરો (Cancel)";
+            case "hindi":
+                return "रद्द करें (Cancel)";
+            case "marathi":
+                return "रद्द करा (Cancel)";
+            case "kannada":
+                return "ರದ್ದುಮಾಡಿ (Cancel)";
+            case "telugu":
+                return "రద్దు చేయండి (Cancel)";
+            case "tamil":
+                return "ரத்து செய் (Cancel)";
+            default:
+                return "Cancel";
+        }
+    }
+
+    private static String[][] getMessagesForLanguage(String lang) {
+        switch (lang) {
+            case "gujarati":
+                return new String[][]{
+                        {"ટ્રાફિક સિગ્નલ ક્લિયર થઈ રહ્યું છે! 👮‍♂️🚦", "સીટી વાગી રહી છે... બસ થોડી સેકન્ડમાં વિડિયો શરૂ થશે!\nAd is loading, please wait 2-3 sec..."},
+                        {"લાલ લાઈટમાંથી લીલી લાઈટ થઈ રહી છે... 🔴🟡🟢", "જાહેરાત બસ લોડ થઈ જ ગઈ છે, થોડીવાર રાહ જુઓ...\nTraffic clearing, almost ready..."},
+                        {"ગાડી આગળ વધારવા માટે તૈયાર રહો! 🚗💨", "વિડિયો જોઈને ફીચર ફ્રીમાં અનલોક કરો 🎁\nStarting reward video now..."}
+                };
+            case "hindi":
+                return new String[][]{
+                        {"ट्रैफिक सिग्नल क्लियर हो रहा है! 👮‍♂️🚦", "सीटी बज रही है... बस कुछ ही सेकंड में वीडियो शुरू होगा!\nAd is loading, please wait 2-3 sec..."},
+                        {"लाल बत्ती से हरी बत्ती हो रही है... 🔴🟡🟢", "विज्ञापन लोड हो चुका है, थोड़ा इंतजार करें...\nTraffic clearing, almost ready..."},
+                        {"गाड़ी आगे बढ़ाने के लिए तैयार रहें! 🚗💨", "वीडियो देखकर फीचर मुफ्त में अनलॉक करें 🎁\nStarting reward video now..."}
+                };
+            case "marathi":
+                return new String[][]{
+                        {"ट्रॅफिक सिग्नल क्लिअर होत आहे! 👮‍♂️🚦", "शिट्टी वाजत आहे... अवघ्या काही सेकंदात व्हिडिओ सुरू होईल!\nAd is loading, please wait 2-3 sec..."},
+                        {"लाल दिव्याचा हिरवा दिवा होत आहे... 🔴🟡🟢", "जाहिरात लोड झाली आहे, थोडा वेळ थांबा...\nTraffic clearing, almost ready..."},
+                        {"गाडी पुढे नेण्यासाठी तयार राहा! 🚗💨", "व्हिडिओ पाहून फीचर मोफत अनलॉक करा 🎁\nStarting reward video now..."}
+                };
+            case "kannada":
+                return new String[][]{
+                        {"ಟ್ರಾಫಿಕ್ ಸಿಗ್ನಲ್ ತೆರವಾಗುತ್ತಿದೆ! 👮‍♂️🚦", "ಶಿಳ್ಳೆ ಮೊಳಗುತ್ತಿದೆ... ಕೆಲವೇ ಸೆಕೆಂಡುಗಳಲ್ಲಿ ವೀಡಿಯೊ ಪ್ರಾರಂಭವಾಗಲಿದೆ!\nAd is loading, please wait 2-3 sec..."},
+                        {"ಕೆಂಪು ದೀಪ ಹಸಿರು ದೀಪವಾಗುತ್ತಿದೆ... 🔴🟡🟢", "ಜಾಹೀರಾತು ಲೋಡ್ ಆಗಿದೆ, ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ನಿರೀಕ್ಷಿಸಿ...\nTraffic clearing, almost ready..."},
+                        {"ವಾಹನ ಚಾಲನೆಗೆ ಸಿದ್ಧರಾಗಿ! 🚗💨", "ವೀಡಿಯೊ ವೀಕ್ಷಿಸಿ ಉಚಿತವಾಗಿ ಅನ್‌ಲಾಕ್ ಮಾಡಿ 🎁\nStarting reward video now..."}
+                };
+            case "telugu":
+                return new String[][]{
+                        {"ట్రాఫిక్ సిగ్నల్ క్లియర్ అవుతోంది! 👮‍♂️🚦", "విజిల్ మోగుతోంది... కొద్ది సెకన్లలో వీడియో ప్రారంభమవుతుంది!\nAd is loading, please wait 2-3 sec..."},
+                        {"ఎరుపు లైట్ నుండి ఆకుపచ్చ లైట్ అవుతోంది... 🔴🟡🟢", "యాడ్ లోడ్ అయ్యింది, కాసేపు వేచి ఉండండి...\nTraffic clearing, almost ready..."},
+                        {"ముందుకు వెళ్ళడానికి సిద్ధంగా ఉండండి! 🚗💨", "వీడియో చూసి ఉచితంగా అన్‌లాక్ చేయండి 🎁\nStarting reward video now..."}
+                };
+            case "tamil":
+                return new String[][]{
+                        {"போக்குவரத்து சிக்னல் தெளிவாகிறது! 👮‍♂️🚦", "விசில் சத்தம் கேட்கிறது... சில நொடிகளில் வீடியோ தொடங்கும்!\nAd is loading, please wait 2-3 sec..."},
+                        {"சிவப்பு விளக்கு பச்சையாக மாறுகிறது... 🔴🟡🟢", "விளம்பரம் தயாராகிவிட்டது, சிறிது நேரம் காத்திருக்கவும்...\nTraffic clearing, almost ready..."},
+                        {"வாகனத்தை இயக்க தயாராகுங்கள்! 🚗💨", "வீடியோ பார்த்து இலவசமாக அன்லாக் செய்யுங்கள் 🎁\nStarting reward video now..."}
+                };
+            default: // English
+                return new String[][]{
+                        {"Traffic Signal Clearing! 👮‍♂️🚦", "Whistle is blowing... Video starting in a few seconds!\nAd is loading, please wait 2-3 sec..."},
+                        {"Red Light Turning Green... 🔴🟡🟢", "Ad is loaded, almost ready...\nTraffic clearing, please wait..."},
+                        {"Get Ready to Accelerate! 🚗💨", "Watch video to unlock feature for free 🎁\nStarting reward video now..."}
+                };
+        }
+    }
+
     private static void showRewardLoadingDialog(final Activity activity, final Runnable onCancel) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         dismissLoadingDialog();
@@ -329,15 +456,34 @@ public class Task_RewardVideoManager {
                 cardRoot.setPadding(padPx, padPx, padPx, padPx);
             }
 
-            // Dynamic entertaining micro-copy rotation to keep user amused and attentive
+            String lang = getResolvedLanguage(activity);
+            final String[][] funnyMessages = getMessagesForLanguage(lang);
+
+            final TextView tvBadge = dialogView.findViewById(R.id.tvRewardLoadingBadge);
+            if (tvBadge != null) {
+                tvBadge.setText(getBadgeText(lang));
+            }
+
             final TextView tvTitle = dialogView.findViewById(R.id.tvRewardLoadingTitle);
             final TextView tvSubtitle = dialogView.findViewById(R.id.tvRewardLoadingSubtitle);
 
-            final String[][] funnyMessages = {
-                    {"ટ્રાફિક સિગ્નલ ક્લિયર થઈ રહ્યું છે! 👮‍♂️🚦", "સીટી વાગી રહી છે... બસ થોડી સેકન્ડમાં વિડિયો શરૂ થશે!\nAd is loading, please wait 2-3 sec..."},
-                    {"લાલ લાઈટમાંથી લીલી લાઈટ થઈ રહી છે... 🔴🟡🟢", "જાહેરાત બસ લોડ થઈ જ ગઈ છે, થોડીવાર રાહ જુઓ...\nTraffic clearing, almost ready..."},
-                    {"ગાડી આગળ વધારવા માટે તૈયાર રહો! 🚗💨", "વિડિયો જોઈને ફીચર ફ્રીમાં અનલોક કરો 🎁\nStarting reward video now..."}
-            };
+            if (tvTitle != null) {
+                tvTitle.setText(funnyMessages[0][0]);
+            }
+            if (tvSubtitle != null) {
+                tvSubtitle.setText(funnyMessages[0][1]);
+            }
+
+            final TextView btnCancel = dialogView.findViewById(R.id.btnCancelRewardLoading);
+            if (btnCancel != null) {
+                btnCancel.setText(getCancelText(lang));
+                btnCancel.setOnClickListener(v -> {
+                    dismissLoadingDialog();
+                    if (onCancel != null) {
+                        onCancel.run();
+                    }
+                });
+            }
 
             final int[] msgIndex = {0};
             animHandler = new Handler(Looper.getMainLooper());
@@ -359,16 +505,6 @@ public class Task_RewardVideoManager {
                 }
             };
             animHandler.postDelayed(animRunnable, 1800);
-
-            View btnCancel = dialogView.findViewById(R.id.btnCancelRewardLoading);
-            if (btnCancel != null) {
-                btnCancel.setOnClickListener(v -> {
-                    dismissLoadingDialog();
-                    if (onCancel != null) {
-                        onCancel.run();
-                    }
-                });
-            }
 
             alertDialog.show();
         } catch (Exception ignored) {}

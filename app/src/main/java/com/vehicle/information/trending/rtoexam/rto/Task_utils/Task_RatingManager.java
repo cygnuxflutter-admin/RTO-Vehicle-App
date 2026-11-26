@@ -16,120 +16,199 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.view.animation.OvershootInterpolator;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import com.google.android.gms.tasks.Task;
-import com.google.android.play.core.review.ReviewInfo;
-import com.google.android.play.core.review.ReviewManager;
-import com.google.android.play.core.review.ReviewManagerFactory;
-import com.vehicle.information.trending.rtoexam.rto.R;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
+import com.vehicle.information.trending.rtoexam.rto.MyApplication;
+import com.vehicle.information.trending.rtoexam.rto.R;
+import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager;
+
+/**
+ * Smart In-App Rating & Review Manager.
+ * Rules:
+ * 1. Strictly English-only UI across the entire app.
+ * 2. Triggered exclusively after an Exam is finished (e.g. Task_ResultActivity).
+ * 3. Visit-Based Qualification: ONLY shows on 3rd visit or higher (user_app_open_count >= 3). Never on 1st or 2nd visit!
+ * 4. One-Time Only: Once rated, permanently marked and never shown again.
+ * 5. Routing: 4-5 Stars -> Google Play Store | 1-3 Stars -> Warm in-dialog Thank You and dismiss (no Play Store).
+ * 6. Remote Config toggle: Controlled via 'rate_dialog_enabled' and 'rate_dialog_min_visit_count'.
+ */
 public class Task_RatingManager {
     private static final String TAG = "Task_RatingManager";
 
     private static final String PREF_NAME = "rto_rating_prefs";
     private static final String KEY_HAS_RATED = "rto_has_rated_app";
     private static final String KEY_LAST_DISMISSED_TIME = "rto_rating_dismissed_time";
-    private static final String KEY_SUCCESS_ACTION_COUNT = "rto_success_action_count";
-    private static final String KEY_APP_OPEN_COUNT = "rto_app_open_count";
 
-    // 7 Days cooldown between dismissals
-    private static final long COOLDOWN_MILLIS = 7L * 24 * 60 * 60 * 1000L;
-    // Show after at least 2 successful actions
-    private static final int MIN_SUCCESS_ACTIONS = 2;
+    // 5 Days cooldown if user clicked 'Maybe Later'
+    private static final long COOLDOWN_MILLIS = 5L * 24 * 60 * 60 * 1000L;
+    private static Dialog sCurrentDialog = null;
 
     private static SharedPreferences getPrefs(Context context) {
         return context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
     }
 
-    /**
-     * Record a successful user achievement / action (e.g. searched vehicle, checked challan, completed quiz)
-     */
-    public static void recordSuccessfulAction(Context context) {
+    public static boolean hasRated(Context context) {
+        if (context == null) return false;
+        return getPrefs(context).getBoolean(KEY_HAS_RATED, false);
+    }
+
+    public static void markAsRated(Context context) {
         if (context == null) return;
-        SharedPreferences prefs = getPrefs(context);
-        int currentCount = prefs.getInt(KEY_SUCCESS_ACTION_COUNT, 0);
-        prefs.edit().putInt(KEY_SUCCESS_ACTION_COUNT, currentCount + 1).apply();
-        Log.d(TAG, "Recorded successful action. Total: " + (currentCount + 1));
+        getPrefs(context).edit().putBoolean(KEY_HAS_RATED, true).commit();
+        Log.d(TAG, "⭐ [RATING_PREF] User marked as rated. Review dialog permanently suppressed.");
+    }
+
+    public static void markDismissedWithCooldown(Context context) {
+        if (context == null) return;
+        getPrefs(context).edit().putLong(KEY_LAST_DISMISSED_TIME, System.currentTimeMillis()).commit();
+        Log.d(TAG, "⏳ [RATING_PREF] User dismissed review dialog. Cooldown active for 5 days.");
     }
 
     /**
-     * Record app launch count
+     * Legacy tracking compatibility: Records app open count
      */
     public static void recordAppOpen(Context context) {
-        if (context == null) return;
-        SharedPreferences prefs = getPrefs(context);
-        int currentCount = prefs.getInt(KEY_APP_OPEN_COUNT, 0);
-        prefs.edit().putInt(KEY_APP_OPEN_COUNT, currentCount + 1).apply();
+        // Maintained for backward compatibility with StartActivity
     }
 
     /**
-     * Checks if it is the right time to prompt user for rating
+     * Legacy tracking compatibility
      */
-    public static boolean shouldShowRating(Context context) {
-        if (context == null) return false;
-        SharedPreferences prefs = getPrefs(context);
-
-        // 1. If already rated, never ask again
-        if (prefs.getBoolean(KEY_HAS_RATED, false)) {
-            return false;
-        }
-
-        // 2. If user clicked later, respect cooldown
-        long lastDismissed = prefs.getLong(KEY_LAST_DISMISSED_TIME, 0);
-        long now = System.currentTimeMillis();
-        if (now - lastDismissed < COOLDOWN_MILLIS) {
-            return false;
-        }
-
-        // 3. User must have experienced real value
-        int actions = prefs.getInt(KEY_SUCCESS_ACTION_COUNT, 0);
-        int opens = prefs.getInt(KEY_APP_OPEN_COUNT, 0);
-
-        return actions >= MIN_SUCCESS_ACTIONS || opens >= 4;
+    public static void recordSuccessfulAction(Context context) {
+        // Maintained for backward compatibility
     }
 
     /**
-     * Call this at "Moment of Delight" (e.g. RC details loaded, quiz completed)
+     * Fallback Trigger for users who do NOT take an exam:
+     * - Visit 1: No exam -> No review box
+     * - Visit 2: No exam -> No review box
+     * - Visit 3: App Open Count >= 3 -> SHOWS REVIEW BOX!
+     * Once rated: permanently marked and never shown again.
      */
-    public static void maybeShowRatingDialog(Activity activity) {
+    public static void maybeShowRatingDialog(final Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
 
-        if (shouldShowRating(activity)) {
-            // Delay by 1.2 seconds so user sees their content first
-            new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                if (activity.isFinishing() || activity.isDestroyed()) return;
-                showRatingDialog(activity, null);
-            }, 1200);
+        // 0. Check if Review Dialog is enabled in Remote Config ('rate_dialog_enabled')
+        if (!Task_RemoteConfigManager.isRateDialogEnabled(activity)) return;
+
+        // 1. If user has already rated in the past, NEVER show again!
+        if (hasRated(activity)) return;
+
+        // 2. Check visit count: strictly ONLY on 3rd visit or higher! (1st and 2nd visit -> NO dialog)
+        Task_PreferenceClass pref = new Task_PreferenceClass(activity);
+        int appOpenCount = pref.getUserAppOpenCount();
+        int minRequiredVisits = Task_RemoteConfigManager.getRateDialogMinVisitCount(activity); // Default 3
+
+        if (appOpenCount < minRequiredVisits) {
+            Log.d(TAG, "ℹ️ [RATING_CHECK] Non-exam visit count (" + appOpenCount + ") < " + minRequiredVisits + ". Review dialog suppressed.");
+            return;
         }
+
+        // 3. Check cooldown if user clicked 'Maybe Later' previously
+        SharedPreferences rPrefs = getPrefs(activity);
+        long lastDismissed = rPrefs.getLong(KEY_LAST_DISMISSED_TIME, 0);
+        long timePassed = System.currentTimeMillis() - lastDismissed;
+        if (lastDismissed > 0 && timePassed < COOLDOWN_MILLIS) return;
+
+        // Target Qualified on 3rd visit!
+        Log.d(TAG, "🎯 [RATING_CHECK] Qualified! User is on 3rd visit (" + appOpenCount + "). Showing review dialog after 1600ms.");
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            if (activity.isFinishing() || activity.isDestroyed()) return;
+            if (hasRated(activity)) return;
+            SharedPreferences checkPrefs = getPrefs(activity);
+            long dismissed = checkPrefs.getLong(KEY_LAST_DISMISSED_TIME, 0);
+            if (dismissed > 0 && (System.currentTimeMillis() - dismissed) < COOLDOWN_MILLIS) {
+                Log.d(TAG, "⏳ [RATING_CHECK] Delayed prompt canceled: cooldown is currently active.");
+                return;
+            }
+            showRatingDialog(activity, null);
+        }, 1600);
+    }
+
+    public static void onExamCompleted(final Activity activity, @Nullable final String ignoredLanguage) {
+        onExamCompleted(activity);
     }
 
     /**
-     * Shows the Smart Rating Dialog
+     * Primary Trigger: Called immediately when an Exam is completed (Task_ResultActivity).
+     * - When user takes & finishes an exam, they experienced real value -> SHOW REVIEW BOX!
+     * - Once rated, permanently marked and never shown again.
      */
-    public static void showRatingDialog(Activity activity, Runnable onComplete) {
+    public static void onExamCompleted(final Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
 
-        Dialog dialog = new Dialog(activity);
+        // 0. Check if Review Dialog is enabled in Remote Config ('rate_dialog_enabled')
+        if (!Task_RemoteConfigManager.isRateDialogEnabled(activity)) {
+            Log.d(TAG, "🔴 [RATING_REMOTE_CONFIG] Review dialog disabled via Remote Config ('rate_dialog_enabled: false').");
+            return;
+        }
+
+        // 1. If user has already rated in the past, NEVER show again!
+        if (hasRated(activity)) {
+            Log.d(TAG, "⭐ [RATING_CHECK] User already gave a review. Dialog permanently suppressed.");
+            return;
+        }
+
+        // 2. Check cooldown if user clicked 'Maybe Later' previously
+        SharedPreferences rPrefs = getPrefs(activity);
+        long lastDismissed = rPrefs.getLong(KEY_LAST_DISMISSED_TIME, 0);
+        long timePassed = System.currentTimeMillis() - lastDismissed;
+        if (lastDismissed > 0 && timePassed < COOLDOWN_MILLIS) {
+            Log.d(TAG, "⏳ [RATING_CHECK] Cooldown active (" + (timePassed / 1000) + "s < " + (COOLDOWN_MILLIS / 1000) + "s). Skipping prompt.");
+            return;
+        }
+
+        // Target Qualified: User finished an exam! Show review dialog after 1200ms.
+        Log.d(TAG, "🎯 [RATING_CHECK] Exam completed! Showing review dialog after 1200ms.");
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            if (activity.isFinishing() || activity.isDestroyed()) return;
+            if (hasRated(activity)) return;
+            SharedPreferences checkPrefs = getPrefs(activity);
+            long dismissed = checkPrefs.getLong(KEY_LAST_DISMISSED_TIME, 0);
+            if (dismissed > 0 && (System.currentTimeMillis() - dismissed) < COOLDOWN_MILLIS) {
+                Log.d(TAG, "⏳ [RATING_CHECK] Delayed exam prompt canceled: cooldown is currently active.");
+                return;
+            }
+            showRatingDialog(activity, null);
+        }, 1200);
+    }
+
+    /**
+     * Shows the Smart Review Dialog in strictly English language.
+     */
+    public static void showRatingDialog(final Activity activity, final Runnable onComplete) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
+        if (sCurrentDialog != null && sCurrentDialog.isShowing()) {
+            Log.d(TAG, "⚠️ [RATING_DIALOG] Review dialog already visible on screen. Skipping duplicate popup.");
+            return;
+        }
+
+        Task_PreferenceClass pref = new Task_PreferenceClass(activity);
+        final int visitCount = pref.getUserAppOpenCount();
+
+        // Track dialog shown event in Firebase Analytics
+        Task_AnalyticsManager.getInstance(activity).trackRateDialogShown(visitCount, activity.getClass().getSimpleName());
+
+        final Dialog dialog = new Dialog(activity);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setContentView(R.layout.dialog_rate_experience);
         dialog.setCancelable(true);
 
         if (dialog.getWindow() != null) {
             dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-            dialog.getWindow().setLayout(
-                    (int) (activity.getResources().getDisplayMetrics().widthPixels * 0.90),
-                    WindowManager.LayoutParams.WRAP_CONTENT
-            );
+            int dialogWidth = (int) (activity.getResources().getDisplayMetrics().widthPixels * 0.90);
+            dialog.getWindow().setLayout(dialogWidth, WindowManager.LayoutParams.WRAP_CONTENT);
         }
 
         final int[] selectedRating = {5}; // Default 5 stars
 
-        ImageView[] stars = new ImageView[]{
+        final ImageView[] stars = new ImageView[]{
                 dialog.findViewById(R.id.iv_star_1),
                 dialog.findViewById(R.id.iv_star_2),
                 dialog.findViewById(R.id.iv_star_3),
@@ -137,137 +216,181 @@ public class Task_RatingManager {
                 dialog.findViewById(R.id.iv_star_5)
         };
 
-        TextView tvRatingMood = dialog.findViewById(R.id.tv_rating_mood);
-        LinearLayout layoutFeedbackInput = dialog.findViewById(R.id.layout_feedback_input);
-        EditText etFeedbackText = dialog.findViewById(R.id.et_feedback_text);
-        TextView btnRateAction = dialog.findViewById(R.id.btn_rate_action);
-        TextView tvRateLater = dialog.findViewById(R.id.tv_rate_later);
-        ImageView ivClose = dialog.findViewById(R.id.iv_close_rate_dialog);
+        final View badgeIconContainer = dialog.findViewById(R.id.badge_icon_container);
+        final ImageView ivHeaderStar = dialog.findViewById(R.id.iv_header_star);
+        final ImageView ivClose = dialog.findViewById(R.id.iv_close_rate_dialog);
+        final TextView tvRateTitle = dialog.findViewById(R.id.tv_rate_title);
+        final TextView tvRateDesc = dialog.findViewById(R.id.tv_rate_desc);
+        final LinearLayout layoutStars = dialog.findViewById(R.id.layout_stars);
+        final TextView tvRatingMood = dialog.findViewById(R.id.tv_rating_mood);
+        final LinearLayout layoutFeedbackInput = dialog.findViewById(R.id.layout_feedback_input);
+        final TextView btnRateAction = dialog.findViewById(R.id.btn_rate_action);
+        final TextView tvRateLater = dialog.findViewById(R.id.tv_rate_later);
 
-        // Helper to update star UI
-        Runnable updateStarUI = () -> {
+        // Strictly English Texts across the whole app
+        final String titleText = "Enjoying RTO Exam App?";
+        final String descTextPositive = "Your review helps our team bring more features and keeps the app free!";
+        final String descTextFeedback = "We are constantly working to improve. Your honest rating helps us get better!";
+        final String laterText = "Maybe Later";
+
+        if (tvRateTitle != null) tvRateTitle.setText(titleText);
+        if (tvRateDesc != null) tvRateDesc.setText(descTextPositive);
+        if (tvRateLater != null) tvRateLater.setText(laterText);
+        if (layoutFeedbackInput != null) layoutFeedbackInput.setVisibility(View.GONE);
+
+        // Star selection UI updater
+        final Runnable updateStarUI = () -> {
+            int rating = selectedRating[0];
             for (int i = 0; i < 5; i++) {
-                if (i < selectedRating[0]) {
-                    stars[i].setImageResource(R.drawable.ic_star_filled);
-                } else {
-                    stars[i].setImageResource(R.drawable.ic_star_outline);
+                if (stars[i] != null) {
+                    if (i < rating) {
+                        stars[i].setImageResource(R.drawable.ic_star_filled);
+                    } else {
+                        stars[i].setImageResource(R.drawable.ic_star_outline);
+                    }
                 }
             }
 
-            int rating = selectedRating[0];
             if (rating >= 4) {
-                // Happy user -> Google Play Flow
-                layoutFeedbackInput.setVisibility(View.GONE);
-                btnRateAction.setText("Rate on Google Play ⭐");
-                if (rating == 5) {
-                    tvRatingMood.setText("Loved it! 🤩");
-                } else {
-                    tvRatingMood.setText("Good experience! 😊");
+                // 4 or 5 Stars: Positive Google Play Store Flow
+                if (tvRateDesc != null) tvRateDesc.setText(descTextPositive);
+                if (layoutFeedbackInput != null) layoutFeedbackInput.setVisibility(View.GONE);
+                if (btnRateAction != null) {
+                    btnRateAction.setText("Rate on Google Play ⭐");
+                    btnRateAction.setBackgroundResource(R.drawable.bg_btn_rate_primary);
+                }
+                if (tvRatingMood != null) {
+                    tvRatingMood.setText(rating == 5 ? "Loved it! 🤩" : "Good experience! 😊");
+                    tvRatingMood.setTextColor(Color.parseColor("#16A34A")); // Emerald green
                 }
             } else {
-                // Unhappy/Average user -> In-App Feedback Flow (prevents public 1-star reviews!)
-                layoutFeedbackInput.setVisibility(View.VISIBLE);
-                btnRateAction.setText("Send Feedback 📩");
-                if (rating == 3) {
-                    tvRatingMood.setText("It's OK 🙂");
-                } else if (rating == 2) {
-                    tvRatingMood.setText("Needs improvement 😕");
-                } else {
-                    tvRatingMood.setText("Disappointed 😔");
+                // 1, 2, or 3 Stars: Internal Friendly Feedback Flow (NO Google Play Store redirection!)
+                if (tvRateDesc != null) tvRateDesc.setText(descTextFeedback);
+                if (layoutFeedbackInput != null) layoutFeedbackInput.setVisibility(View.GONE);
+                if (btnRateAction != null) {
+                    btnRateAction.setText("Submit Rating 🙏");
+                    btnRateAction.setBackgroundResource(R.drawable.bg_btn_rate_neutral);
+                }
+                if (tvRatingMood != null) {
+                    tvRatingMood.setText(rating == 3 ? "It's OK 🙂" : "Needs improvement 😕");
+                    tvRatingMood.setTextColor(Color.parseColor("#D97706")); // Warm amber
                 }
             }
         };
 
-        // Initialize with 5 stars
+        // Initialize UI with 5 stars selected
         updateStarUI.run();
 
-        // Setup click listeners for each star
+        // Star click listeners with punch animation
         for (int i = 0; i < 5; i++) {
             final int starIndex = i + 1;
-            stars[i].setOnClickListener(v -> {
-                selectedRating[0] = starIndex;
-                v.animate().scaleX(1.25f).scaleY(1.25f).setDuration(120)
-                        .setInterpolator(new OvershootInterpolator())
-                        .withEndAction(() -> v.animate().scaleX(1f).scaleY(1f).setDuration(100).start())
-                        .start();
-                updateStarUI.run();
+            if (stars[i] != null) {
+                stars[i].setOnClickListener(v -> {
+                    selectedRating[0] = starIndex;
+                    v.animate().scaleX(1.3f).scaleY(1.3f).setDuration(120)
+                            .setInterpolator(new OvershootInterpolator())
+                            .withEndAction(() -> v.animate().scaleX(1f).scaleY(1f).setDuration(100).start())
+                            .start();
+                    updateStarUI.run();
+                });
+            }
+        }
+
+        // Action Button Click Listener
+        if (btnRateAction != null) {
+            btnRateAction.setOnClickListener(v -> {
+                if (MyApplication.isFastDoubleClick(1000)) return;
+                int rating = selectedRating[0];
+
+                // Once submitted, user has rated -> NEVER ask again!
+                markAsRated(activity);
+
+                if (rating >= 4) {
+                    // 🌟 4 or 5 Stars: Log Analytics & Redirect to Play Store!
+                    Task_AnalyticsManager.getInstance(activity).trackRateStarSelected(rating, "positive_4_5");
+                    Task_AnalyticsManager.getInstance(activity).trackRatePlayStoreRedirect(rating);
+
+                    dialog.dismiss();
+                    openPlayStore(activity);
+                    if (onComplete != null) onComplete.run();
+
+                } else {
+                    // 🌟 1, 2, or 3 Stars: Log Analytics & Show warm "Thank You" inside popup then dismiss!
+                    Task_AnalyticsManager.getInstance(activity).trackRateStarSelected(rating, "critical_1_2_3");
+                    Task_AnalyticsManager.getInstance(activity).trackRateInternalThanks(rating, null);
+
+                    // Transform popup to lovely Thank You state (English only)
+                    if (layoutStars != null) layoutStars.setVisibility(View.GONE);
+                    if (tvRatingMood != null) tvRatingMood.setVisibility(View.GONE);
+                    if (layoutFeedbackInput != null) layoutFeedbackInput.setVisibility(View.GONE);
+                    if (btnRateAction != null) btnRateAction.setVisibility(View.GONE);
+                    if (tvRateLater != null) tvRateLater.setVisibility(View.GONE);
+                    if (ivClose != null) ivClose.setVisibility(View.INVISIBLE);
+
+                    if (ivHeaderStar != null) {
+                        ivHeaderStar.setImageResource(R.drawable.ic_exam_pass);
+                        ivHeaderStar.setColorFilter(Color.parseColor("#16A34A"));
+                    }
+
+                    if (tvRateTitle != null) {
+                        tvRateTitle.setText("Thank You So Much! 🙏");
+                        tvRateTitle.setTextColor(Color.parseColor("#16A34A"));
+                    }
+                    if (tvRateDesc != null) {
+                        tvRateDesc.setText("We appreciate your feedback! We are constantly working to improve your experience.");
+                    }
+
+                    Toast.makeText(activity, "Thank you for your valuable feedback! 🙏", Toast.LENGTH_SHORT).show();
+
+                    // Smooth 1.6-second delay to show appreciation before closing popup
+                    new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                        if (!activity.isFinishing() && !activity.isDestroyed() && dialog.isShowing()) {
+                            dialog.dismiss();
+                        }
+                        if (onComplete != null) onComplete.run();
+                    }, 1600);
+                }
             });
         }
 
-        // Action button (Rate on Play Store OR Send Feedback)
-        btnRateAction.setOnClickListener(v -> {
-            int rating = selectedRating[0];
-            if (rating >= 4) {
-                // Mark rated
-                markAsRated(activity);
-                dialog.dismiss();
-
-                // Launch In-App Review Flow
-                launchInAppReview(activity, onComplete);
-            } else {
-                // Feedback submitted
-                String feedback = etFeedbackText.getText() != null ? etFeedbackText.getText().toString().trim() : "";
+        // Maybe Later button
+        if (tvRateLater != null) {
+            tvRateLater.setOnClickListener(v -> {
                 markDismissedWithCooldown(activity);
+                Task_AnalyticsManager.getInstance(activity).trackRateDialogDismissed("maybe_later", visitCount);
                 dialog.dismiss();
-
-                if (!feedback.isEmpty()) {
-                    sendFeedbackEmail(activity, feedback, rating);
-                } else {
-                    Toast.makeText(activity, "Thank you for your valuable feedback!", Toast.LENGTH_SHORT).show();
-                }
-
                 if (onComplete != null) onComplete.run();
+            });
+        }
+
+        // Top Close button
+        if (ivClose != null) {
+            ivClose.setOnClickListener(v -> {
+                markDismissedWithCooldown(activity);
+                Task_AnalyticsManager.getInstance(activity).trackRateDialogDismissed("close_button", visitCount);
+                dialog.dismiss();
+                if (onComplete != null) onComplete.run();
+            });
+        }
+
+        dialog.setOnCancelListener(dialogInterface -> {
+            markDismissedWithCooldown(activity);
+            Task_AnalyticsManager.getInstance(activity).trackRateDialogDismissed("back_pressed", visitCount);
+            if (onComplete != null) onComplete.run();
+        });
+
+        dialog.setOnDismissListener(dialogInterface -> {
+            if (sCurrentDialog == dialog) {
+                sCurrentDialog = null;
             }
         });
 
-        // Remind me later
-        tvRateLater.setOnClickListener(v -> {
-            markDismissedWithCooldown(activity);
-            dialog.dismiss();
-            if (onComplete != null) onComplete.run();
-        });
-
-        // Close button
-        ivClose.setOnClickListener(v -> {
-            markDismissedWithCooldown(activity);
-            dialog.dismiss();
-            if (onComplete != null) onComplete.run();
-        });
-
+        sCurrentDialog = dialog;
         dialog.show();
     }
 
     /**
-     * Triggers Google Play In-App Review API with graceful fallback
-     */
-    public static void launchInAppReview(Activity activity, Runnable onComplete) {
-        if (activity == null || activity.isFinishing()) return;
-
-        try {
-            ReviewManager manager = ReviewManagerFactory.create(activity);
-            Task<ReviewInfo> request = manager.requestReviewFlow();
-            request.addOnCompleteListener(task -> {
-                if (task.isSuccessful() && task.getResult() != null) {
-                    ReviewInfo reviewInfo = task.getResult();
-                    Task<Void> flow = manager.launchReviewFlow(activity, reviewInfo);
-                    flow.addOnCompleteListener(flowTask -> {
-                        if (onComplete != null) onComplete.run();
-                    });
-                } else {
-                    // Fallback to Play Store app page
-                    openPlayStore(activity);
-                    if (onComplete != null) onComplete.run();
-                }
-            });
-        } catch (Exception e) {
-            Log.e(TAG, "Error launching In-App Review: " + e.getMessage());
-            openPlayStore(activity);
-            if (onComplete != null) onComplete.run();
-        }
-    }
-
-    /**
-     * Opens Play Store page directly (useful for manual 'Rate App' button in drawer/start screen)
+     * Opens Play Store page for app review
      */
     public static void openPlayStore(Context context) {
         if (context == null) return;
@@ -280,41 +403,6 @@ public class Task_RatingManager {
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("https://play.google.com/store/apps/details?id=" + packageName));
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             context.startActivity(intent);
-        }
-    }
-
-    /**
-     * User clicked 'Later' or closed dialog: set 7-day cooldown
-     */
-    public static void markDismissedWithCooldown(Context context) {
-        if (context == null) return;
-        getPrefs(context).edit().putLong(KEY_LAST_DISMISSED_TIME, System.currentTimeMillis()).apply();
-    }
-
-    /**
-     * User rated the app: never disturb again
-     */
-    public static void markAsRated(Context context) {
-        if (context == null) return;
-        getPrefs(context).edit().putBoolean(KEY_HAS_RATED, true).apply();
-    }
-
-    public static final String SUPPORT_FEEDBACK_EMAIL = "cygnuxmobile@gmail.com";
-
-    /**
-     * Send in-app feedback via Email intent to developer
-     */
-    private static void sendFeedbackEmail(Context context, String feedback, int stars) {
-        try {
-            Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
-            emailIntent.setData(Uri.parse("mailto:" + SUPPORT_FEEDBACK_EMAIL));
-            emailIntent.putExtra(Intent.EXTRA_EMAIL, new String[]{SUPPORT_FEEDBACK_EMAIL});
-            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "RTO Vehicle App Feedback (" + stars + " Stars)");
-            emailIntent.putExtra(Intent.EXTRA_TEXT, "Feedback / Suggestions:\n" + feedback + "\n\n---\nApp Version: 4.0\nPackage: " + context.getPackageName() + "\nDevice: " + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL + "\nAndroid OS: " + android.os.Build.VERSION.RELEASE);
-            emailIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(Intent.createChooser(emailIntent, "Send Feedback"));
-        } catch (Exception e) {
-            Toast.makeText(context, "Thank you for your feedback!", Toast.LENGTH_SHORT).show();
         }
     }
 }

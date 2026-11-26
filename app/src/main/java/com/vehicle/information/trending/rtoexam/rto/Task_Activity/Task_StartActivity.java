@@ -8,6 +8,7 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.Log;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
@@ -58,19 +59,18 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
     private Task_PreferenceClass taskPreferenceClass;
     RelativeLayout rl_collapsible,rl_banner_ad;
     View fuelLoader;
+    private boolean isStarting = false;
+    private Task_FuelAdapter fuelAdapter;
+    private GetData getDataTask;
 
     @Override
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
+        getWindow().setBackgroundDrawableResource(R.color.theme_bg);
         setContentView(R.layout.task_start_activity);
-        if (Build.VERSION.SDK_INT >= 23) {
-            checkAndRequestPermissions();
-        }
-
-
-        // Ensure offline scheduled local notifications (1000 static templates) are active
-        com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_LocalNotificationScheduler.ensureScheduled(this);
+        // Notifications permission requested gracefully on MainActivity to avoid freezing Start screen
         com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_RatingManager.recordAppOpen(this);
+        com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_RatingManager.maybeShowRatingDialog(this);
 
         taskPreferenceClass = new Task_PreferenceClass(this);
         rl_collapsible = findViewById(R.id.rl_collapsible);
@@ -88,10 +88,12 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
             if (adsView != null) adsView.setVisibility(View.GONE);
             if (rl_banner_ad != null) rl_banner_ad.setVisibility(View.GONE);
         } else if (adPref == 1 && isBannerEnabled) {
-            if (rl_collapsible != null) rl_collapsible.setVisibility(View.VISIBLE);
+            if (rl_collapsible != null) rl_collapsible.setVisibility(View.GONE);
             if (adsView != null) adsView.setVisibility(View.GONE);
-            if (rl_banner_ad != null) rl_banner_ad.setVisibility(View.GONE);
-            Task_LoadAds.loadCollapsibleBanner(this, "top", findViewById(R.id.CollapsibleContainer), rl_collapsible, findViewById(R.id.shimmer_view_CollapsibleContainer));
+            if (rl_banner_ad != null) {
+                rl_banner_ad.setVisibility(View.VISIBLE);
+                Task_LoadAds.loadCollapsibleBanner(this, "bottom", rl_ad != null ? rl_ad : rl_banner_ad);
+            }
         } else if (adPref == 2 && isBannerEnabled) {
             if (rl_collapsible != null) rl_collapsible.setVisibility(View.GONE);
             if (adsView != null) adsView.setVisibility(View.GONE);
@@ -102,7 +104,21 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
             if (adsView != null) adsView.setVisibility(View.VISIBLE);
             if (rl_banner_ad != null) rl_banner_ad.setVisibility(View.GONE);
             if (native_banner_ad_container != null) {
-                Task_NativeAdUtil.loadNativeAd(native_banner_ad_container, this);
+                String nativeLayout = taskPreferenceClass.getDataType("StartScreen_NativeLayout", "compact").trim().toLowerCase();
+                Task_NativeAdUtil.LayoutType layoutType = Task_NativeAdUtil.LayoutType.COMPACT;
+                if ("standard".equals(nativeLayout) || "large".equals(nativeLayout)) {
+                    layoutType = Task_NativeAdUtil.LayoutType.STANDARD;
+                } else if ("medium".equals(nativeLayout)) {
+                    layoutType = Task_NativeAdUtil.LayoutType.MEDIUM;
+                }
+                Task_NativeAdUtil.loadNativeAd(native_banner_ad_container, this, layoutType);
+            }
+        } else if (adPref == 4 && isNativeEnabled) {
+            if (rl_collapsible != null) rl_collapsible.setVisibility(View.GONE);
+            if (adsView != null) adsView.setVisibility(View.VISIBLE);
+            if (rl_banner_ad != null) rl_banner_ad.setVisibility(View.GONE);
+            if (native_banner_ad_container != null) {
+                Task_NativeAdUtil.loadNativeAd(native_banner_ad_container, this, Task_NativeAdUtil.LayoutType.STANDARD);
             }
         } else if (isBannerEnabled) {
             if (rl_collapsible != null) rl_collapsible.setVisibility(View.GONE);
@@ -117,6 +133,11 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
             if (rl_banner_ad != null) rl_banner_ad.setVisibility(View.GONE);
         }
 
+        View cardHero = findViewById(R.id.card_start_hero);
+        if (cardHero != null) {
+            Task_AnimationHelper.applyTouchFeedback(cardHero);
+            cardHero.setOnClickListener(this::onClick);
+        }
         View startBtn = findViewById(R.id.start);
         if (startBtn != null) {
             Task_AnimationHelper.applyTouchFeedback(startBtn);
@@ -179,6 +200,11 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
     @Override
     protected void onResume() {
         super.onResume();
+        isStarting = false;
+        View sBtn = findViewById(R.id.start);
+        View cHero = findViewById(R.id.card_start_hero);
+        if (sBtn != null) sBtn.setEnabled(true);
+        if (cHero != null) cHero.setEnabled(true);
         GlobalReferenceEngine.setCallback(Task_StartActivity.this);
         GlobalReferenceEngine.updateConfig();
         SharedPreferences sharedPreferences = getSharedPreferences(Task_Constant.MY_PREFS_NAME, 0);
@@ -195,26 +221,33 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
     }
 
     private void loadFuelData() {
-        if (fuelLoader != null) {
+        if (fuelLoader != null && (fuelAdapter == null || fuelAdapter.getItemCount() == 0)) {
             fuelLoader.setVisibility(View.VISIBLE);
         }
-        if (fuelRec != null) {
+        if (fuelRec != null && (fuelAdapter == null || fuelAdapter.getItemCount() == 0)) {
             fuelRec.setVisibility(View.GONE);
         }
-        new GetData().execute(new String[0]);
+        if (getDataTask != null && getDataTask.getStatus() == AsyncTask.Status.RUNNING) {
+            getDataTask.cancel(true);
+        }
+        getDataTask = new GetData();
+        getDataTask.execute();
     }
 
     private void Next_FuelCityActivity() {
-        startActivity(new Intent(Task_StartActivity.this, Task_FuelCityActivity.class));
+        MyApplication.showInterstitialAd(Task_StartActivity.this, () ->
+            startActivity(new Intent(Task_StartActivity.this, Task_FuelCityActivity.class))
+        );
     }
     @Override
     public void onConfigLoaded() {
 
     }
 
-    private class GetData extends AsyncTask<String, String, String> {
-        public String doInBackground(String[] strArr) {
-            Task_StartActivity.this.FuelList.clear();
+    private class GetData extends AsyncTask<Void, Void, ArrayList<Task_FuelModel>> {
+        @Override
+        public ArrayList<Task_FuelModel> doInBackground(Void... voids) {
+            ArrayList<Task_FuelModel> localList = new ArrayList<>();
             String fetchId = Task_StartActivity.this.cityId;
             if (fetchId == null || fetchId.equals("0") || fetchId.trim().isEmpty()) {
                 fetchId = "4";
@@ -227,9 +260,10 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
                         .select("div.OuterDiv");
                 int size = select.size();
                 for (int i = 0; i < size; i++) {
+                    if (isCancelled()) return localList;
                     String name = select.eq(i).select("div.UCFuelName").text();
                     if (!name.isEmpty()) {
-                        Task_StartActivity.this.FuelList.add(new Task_FuelModel(
+                        localList.add(new Task_FuelModel(
                                 name,
                                 select.eq(i).select("div.Italic").text(),
                                 select.eq(i).select("span.day").text(),
@@ -245,7 +279,7 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
                 e.printStackTrace();
             }
 
-            if (Task_StartActivity.this.FuelList.isEmpty()) {
+            if (localList.isEmpty()) {
                 java.text.SimpleDateFormat sdfDay = new java.text.SimpleDateFormat("dd", java.util.Locale.getDefault());
                 java.text.SimpleDateFormat sdfMonth = new java.text.SimpleDateFormat("MMM", java.util.Locale.getDefault());
                 java.text.SimpleDateFormat sdfYear = new java.text.SimpleDateFormat("yyyy", java.util.Locale.getDefault());
@@ -254,23 +288,39 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
                 String monthStr = sdfMonth.format(now);
                 String yearStr = sdfYear.format(now);
 
-                Task_StartActivity.this.FuelList.add(new Task_FuelModel("Petrol", "Petrol Price", dayStr, monthStr, yearStr, "₹ 101.50", "0.00", "Petrol"));
-                Task_StartActivity.this.FuelList.add(new Task_FuelModel("Diesel", "Diesel Price", dayStr, monthStr, yearStr, "₹ 89.70", "0.00", "Diesel"));
-                Task_StartActivity.this.FuelList.add(new Task_FuelModel("CNG", "CNG Price", dayStr, monthStr, yearStr, "₹ 76.20", "0.00", "CNG"));
-                Task_StartActivity.this.FuelList.add(new Task_FuelModel("AutoGas", "AutoGas Price", dayStr, monthStr, yearStr, "₹ 52.40", "0.00", "AutoGas"));
+                localList.add(new Task_FuelModel("Petrol", "Petrol Price", dayStr, monthStr, yearStr, "₹ 101.50", "0.00", "Petrol"));
+                localList.add(new Task_FuelModel("Diesel", "Diesel Price", dayStr, monthStr, yearStr, "₹ 89.70", "0.00", "Diesel"));
+                localList.add(new Task_FuelModel("CNG", "CNG Price", dayStr, monthStr, yearStr, "₹ 76.20", "0.00", "CNG"));
+                localList.add(new Task_FuelModel("AutoGas", "AutoGas Price", dayStr, monthStr, yearStr, "₹ 52.40", "0.00", "AutoGas"));
             }
-            return null;
+            return localList;
         }
 
-        public void onPostExecute(String str) {
-            super.onPostExecute(str);
+        @Override
+        public void onPostExecute(ArrayList<Task_FuelModel> result) {
+            super.onPostExecute(result);
+            if (isFinishing() || isDestroyed() || isCancelled()) return;
+
             if (fuelLoader != null) {
                 fuelLoader.setVisibility(View.GONE);
             }
-            if (fuelRec != null) {
-                fuelRec.setLayoutManager(new LinearLayoutManager(Task_StartActivity.this, RecyclerView.HORIZONTAL, false));
-                fuelRec.setAdapter(new Task_FuelAdapter(Task_StartActivity.this, Task_StartActivity.this.FuelList));
-                fuelRec.setVisibility(View.VISIBLE);
+            if (result != null && !result.isEmpty()) {
+                if (FuelList == null) {
+                    FuelList = new ArrayList<>();
+                }
+                FuelList.clear();
+                FuelList.addAll(result);
+
+                if (fuelRec != null) {
+                    if (fuelAdapter == null) {
+                        fuelAdapter = new Task_FuelAdapter(Task_StartActivity.this, FuelList);
+                        fuelRec.setLayoutManager(new LinearLayoutManager(Task_StartActivity.this, RecyclerView.HORIZONTAL, false));
+                        fuelRec.setAdapter(fuelAdapter);
+                    } else {
+                        fuelAdapter.updateData(FuelList);
+                    }
+                    fuelRec.setVisibility(View.VISIBLE);
+                }
             }
         }
     }
@@ -293,8 +343,23 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
             case R.id.share:
                 ShareApp();
                 return;
+            case R.id.card_start_hero:
             case R.id.start:
-                MyApplication.showInterstitialAdWithLoader(Task_StartActivity.this, () -> startActivity(new Intent(Task_StartActivity.this, Task_MainActivity.class)));
+                if (isStarting) {
+                    return;
+                }
+                isStarting = true;
+                View sBtn = findViewById(R.id.start);
+                View cHero = findViewById(R.id.card_start_hero);
+                if (sBtn != null) sBtn.setEnabled(false);
+                if (cHero != null) cHero.setEnabled(false);
+
+                MyApplication.showInterstitialAdWithLoader(Task_StartActivity.this, () -> {
+                    isStarting = false;
+                    if (sBtn != null) sBtn.setEnabled(true);
+                    if (cHero != null) cHero.setEnabled(true);
+                    startActivity(new Intent(Task_StartActivity.this, Task_MainActivity.class));
+                });
                 return;
             default:
                 return;
@@ -365,6 +430,12 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
 
     @Override
     public void onDestroy() {
+        if (getDataTask != null) {
+            getDataTask.cancel(true);
+            getDataTask = null;
+        }
         super.onDestroy();
     }
 }
+
+

@@ -16,6 +16,7 @@ public class Task_SignFragment extends Fragment {
     Task_CustomAdpter ctm_adp;
     ListView secondListView;
     String str_language;
+    private boolean isPageVisible = false;
 
     public Task_SignFragment(String str) {
         this.str_language = str;
@@ -29,6 +30,18 @@ public class Task_SignFragment extends Fragment {
         if ("hindi".equalsIgnoreCase(this.str_language)) {
             return "प्रतीक";
         }
+        if ("marathi".equalsIgnoreCase(this.str_language)) {
+            return "चिन्हे";
+        }
+        if ("kannada".equalsIgnoreCase(this.str_language)) {
+            return "ಚಿಹ್ನೆಗಳು";
+        }
+        if ("telugu".equalsIgnoreCase(this.str_language)) {
+            return "చిహ్నాలు";
+        }
+        if ("tamil".equalsIgnoreCase(this.str_language)) {
+            return "குறியீடுகள்";
+        }
         return "Signs";
     }
 
@@ -40,11 +53,33 @@ public class Task_SignFragment extends Fragment {
             this.ctm_adp = new Task_CustomAdpter(getActivity(), getSigns_gujarati(), this.str_language);
         } else if ("hindi".equalsIgnoreCase(this.str_language)) {
             this.ctm_adp = new Task_CustomAdpter(getActivity(), getSigns_hindi(), this.str_language);
+        } else if ("marathi".equalsIgnoreCase(this.str_language)) {
+            this.ctm_adp = new Task_CustomAdpter(getActivity(), getSigns_marathi(), this.str_language);
+        } else if ("kannada".equalsIgnoreCase(this.str_language)) {
+            this.ctm_adp = new Task_CustomAdpter(getActivity(), getSigns_kannada(), this.str_language);
+        } else if ("telugu".equalsIgnoreCase(this.str_language)) {
+            this.ctm_adp = new Task_CustomAdpter(getActivity(), getSigns_telugu(), this.str_language);
+        } else if ("tamil".equalsIgnoreCase(this.str_language)) {
+            this.ctm_adp = new Task_CustomAdpter(getActivity(), getSigns_tamil(), this.str_language);
         } else {
             this.ctm_adp = new Task_CustomAdpter(getActivity(), getSigns_english(), this.str_language);
         }
         this.secondListView.setAdapter((ListAdapter) this.ctm_adp);
+        this.ctm_adp.setFragmentVisible(this.isPageVisible);
         return inflate;
+    }
+
+    public void setPageVisible(boolean isVisible) {
+        this.isPageVisible = isVisible;
+        if (this.ctm_adp != null) {
+            this.ctm_adp.setFragmentVisible(isVisible);
+        }
+    }
+
+    @Override
+    public void setUserVisibleHint(boolean isVisibleToUser) {
+        super.setUserVisibleHint(isVisibleToUser);
+        setPageVisible(isVisibleToUser);
     }
 
     @Override
@@ -157,6 +192,214 @@ public class Task_SignFragment extends Fragment {
         arrayList.add(new Task_SignModel("सीधी चढ़ाई", R.drawable.ic_symbol_49));
         arrayList.add(new Task_SignModel("सीधी ढलान", R.drawable.ic_symbol_50));
         arrayList.add(new Task_SignModel("आगे सड़क चौड़ी है", R.drawable.ic_symbol_51));
+        return arrayList;
+    }
+
+    private ArrayList<Task_SignModel> getSigns_marathi() {
+        ArrayList<Task_SignModel> arrayList = new ArrayList<>();
+        arrayList.add(new Task_SignModel("वाहन थांबवा (Stop)", R.drawable.ic_symbol_1));
+        arrayList.add(new Task_SignModel("डाव्या बाजूने जाणे अनिवार्य आहे", R.drawable.ic_symbol_2));
+        arrayList.add(new Task_SignModel("रस्ता द्या (Give Way)", R.drawable.ic_symbol_3));
+        arrayList.add(new Task_SignModel("प्रवेश बंद (No Entry)", R.drawable.ic_symbol_4));
+        arrayList.add(new Task_SignModel("उजवीकडे तीव्र वळण", R.drawable.ic_symbol_5));
+        arrayList.add(new Task_SignModel("पादचारी क्रॉसिंग (झेब्रा क्रॉसिंग)", R.drawable.ic_symbol_6));
+        arrayList.add(new Task_SignModel("उजव्या बाजूला पार्किंग उपलब्ध", R.drawable.ic_symbol_7));
+        arrayList.add(new Task_SignModel("यू-टर्न घेण्यास मनाई आहे", R.drawable.ic_symbol_8));
+        arrayList.add(new Task_SignModel("हॉर्न वाजवण्यास मनाई आहे", R.drawable.ic_symbol_9));
+        arrayList.add(new Task_SignModel("पुढे अरुंद पूल आहे", R.drawable.ic_symbol_10));
+        arrayList.add(new Task_SignModel("वेग मर्यादा समाप्त", R.drawable.ic_symbol_11));
+        arrayList.add(new Task_SignModel("पुढे अरुंद रस्ता आहे", R.drawable.ic_symbol_12));
+        arrayList.add(new Task_SignModel("ओव्हरटेक करण्यास मनाई आहे", R.drawable.ic_symbol_14));
+        arrayList.add(new Task_SignModel("चौक (क्रॉस रोड पुढे आहे)", R.drawable.ic_symbol_15));
+        arrayList.add(new Task_SignModel("अनिवार्यपणे पुढे जा किंवा डावीकडे वळा", R.drawable.ic_symbol_16));
+        arrayList.add(new Task_SignModel("हॉर्न वाजवणे अनिवार्य आहे", R.drawable.ic_symbol_17));
+        arrayList.add(new Task_SignModel("उजवीकडे बाजूचा रस्ता आहे", R.drawable.ic_symbol_18));
+        arrayList.add(new Task_SignModel("वाहन थांबवण्यास किंवा उभे करण्यास सक्त मनाई", R.drawable.ic_symbol_19));
+        arrayList.add(new Task_SignModel("सरळ पुढे जा", R.drawable.ic_symbol_20));
+        arrayList.add(new Task_SignModel("सर्व वाहनांसाठी प्रवेश बंद", R.drawable.ic_symbol_21));
+        arrayList.add(new Task_SignModel("ट्रकसाठी प्रवेश बंद", R.drawable.ic_symbol_22));
+        arrayList.add(new Task_SignModel("पादचाऱ्यांना चालण्यास मनाई", R.drawable.ic_symbol_24));
+        arrayList.add(new Task_SignModel("डावीकडे वळण्यास मनाई आहे", R.drawable.ic_symbol_25));
+        arrayList.add(new Task_SignModel("५० किमी/तास पेक्षा जास्त वेगास मनाई", R.drawable.ic_symbol_26));
+        arrayList.add(new Task_SignModel("अनिवार्यपणे पुढे जा किंवा उजवीकडे वळा", R.drawable.ic_symbol_27));
+        arrayList.add(new Task_SignModel("डावीकडे वळण", R.drawable.ic_symbol_29));
+        arrayList.add(new Task_SignModel("उजवे हेअरपिन वळण", R.drawable.ic_symbol_30));
+        arrayList.add(new Task_SignModel("डावे हेअरपिन वळण", R.drawable.ic_symbol_31));
+        arrayList.add(new Task_SignModel("उजवीकडे नागमोडी रस्ता", R.drawable.ic_symbol_32));
+        arrayList.add(new Task_SignModel("डावीकडे नागमोडी रस्ता", R.drawable.ic_symbol_33));
+        arrayList.add(new Task_SignModel("वाय-आकाराचा चौक", R.drawable.ic_symbol_34));
+        arrayList.add(new Task_SignModel("ॲक्सल वजन मर्यादा", R.drawable.ic_symbol_35));
+        arrayList.add(new Task_SignModel("गोल वाहतूक बेट (राउंडअबाउट)", R.drawable.ic_symbol_37));
+        arrayList.add(new Task_SignModel("धोकादायक खड्डा / तीव्र उतार", R.drawable.ic_symbol_38));
+        arrayList.add(new Task_SignModel("उजवीकडे वाय-आकाराचा रस्ता", R.drawable.ic_symbol_39));
+        arrayList.add(new Task_SignModel("डावीकडे वाय-आकाराचा रस्ता", R.drawable.ic_symbol_40));
+        arrayList.add(new Task_SignModel("निसरडा रस्ता आहे", R.drawable.ic_symbol_41));
+        arrayList.add(new Task_SignModel("रस्त्यावर सैल खडी / दगड", R.drawable.ic_symbol_42));
+        arrayList.add(new Task_SignModel("सायकल क्रॉसिंग", R.drawable.ic_symbol_43));
+        arrayList.add(new Task_SignModel("रस्त्यावर जनावरे येण्याची शक्यता", R.drawable.ic_symbol_44));
+        arrayList.add(new Task_SignModel("पुढे शाळा आहे (हळू चालवा)", R.drawable.ic_symbol_45));
+        arrayList.add(new Task_SignModel("रस्त्यावर काम सुरू आहे", R.drawable.ic_symbol_46));
+        arrayList.add(new Task_SignModel("दरड / खडक कोसळण्याचा धोका", R.drawable.ic_symbol_47));
+        arrayList.add(new Task_SignModel("उपहारगृह / चहा-नाश्ता केंद्र", R.drawable.ic_symbol_48));
+        arrayList.add(new Task_SignModel("तीव्र चढण", R.drawable.ic_symbol_49));
+        arrayList.add(new Task_SignModel("तीव्र उतार", R.drawable.ic_symbol_50));
+        arrayList.add(new Task_SignModel("पुढे रस्ता रुंद होत आहे", R.drawable.ic_symbol_51));
+        return arrayList;
+    }
+
+    private ArrayList<Task_SignModel> getSigns_kannada() {
+        ArrayList<Task_SignModel> arrayList = new ArrayList<>();
+        arrayList.add(new Task_SignModel("ವಾಹನ ನಿಲ್ಲಿಸಿ (Stop)", R.drawable.ic_symbol_1));
+        arrayList.add(new Task_SignModel("ಎಡಭಾಗದಲ್ಲೇ ಕಡ್ಡಾಯವಾಗಿ ಚಲಿಸಿ", R.drawable.ic_symbol_2));
+        arrayList.add(new Task_SignModel("ದಾರಿ ಬಿಡಿ (Give Way)", R.drawable.ic_symbol_3));
+        arrayList.add(new Task_SignModel("ಪ್ರವೇಶ ನಿಷೇಧಿಸಲಾಗಿದೆ (No Entry)", R.drawable.ic_symbol_4));
+        arrayList.add(new Task_SignModel("ಬಲಕ್ಕೆ ತೀಕ್ಷ್ಣ ತಿರುವು", R.drawable.ic_symbol_5));
+        arrayList.add(new Task_SignModel("ಪಾದಚಾರಿ ಕ್ರಾಸಿಂಗ್ (ಝೀಬ್ರಾ ಕ್ರಾಸಿಂಗ್)", R.drawable.ic_symbol_6));
+        arrayList.add(new Task_SignModel("ಬಲಭಾಗದಲ್ಲಿ ಪಾರ್ಕಿಂಗ್ ಅನುಮತಿಸಲಾಗಿದೆ", R.drawable.ic_symbol_7));
+        arrayList.add(new Task_SignModel("ಯು-ಟರ್ನ್ ನಿಷೇಧಿಸಲಾಗಿದೆ", R.drawable.ic_symbol_8));
+        arrayList.add(new Task_SignModel("ಹಾರ್ನ್ ಬಾರಿಸುವುದನ್ನು ನಿಷೇಧಿಸಲಾಗಿದೆ", R.drawable.ic_symbol_9));
+        arrayList.add(new Task_SignModel("ಮುಂದೆ ಕಿರಿದಾದ ಸೇತುವೆ ಇದೆ", R.drawable.ic_symbol_10));
+        arrayList.add(new Task_SignModel("ವೇಗದ ಮಿತಿ ಮುಕ್ತಾಯ", R.drawable.ic_symbol_11));
+        arrayList.add(new Task_SignModel("ಮುಂದೆ ಕಿರಿದಾದ ರಸ್ತೆ ಇದೆ", R.drawable.ic_symbol_12));
+        arrayList.add(new Task_SignModel("ಓವರ್‌ಟೇಕ್ ಮಾಡುವುದನ್ನು ನಿಷೇಧಿಸಲಾಗಿದೆ", R.drawable.ic_symbol_14));
+        arrayList.add(new Task_SignModel("ನಾಲ್ಕು ರಸ್ತೆ ಕೂಡುವ ಜಾಗ (ಚೌಕ)", R.drawable.ic_symbol_15));
+        arrayList.add(new Task_SignModel("ಕಡ್ಡಾಯವಾಗಿ ನೇರವಾಗಿ ಹೋಗಿ ಅಥವಾ ಎಡಕ್ಕೆ ತಿರುಗಿ", R.drawable.ic_symbol_16));
+        arrayList.add(new Task_SignModel("ಕಡ್ಡಾಯವಾಗಿ ಹಾರ್ನ್ ಬಾರಿಸಿ", R.drawable.ic_symbol_17));
+        arrayList.add(new Task_SignModel("ಬಲಕ್ಕೆ ರಸ್ತೆ ಇದೆ", R.drawable.ic_symbol_18));
+        arrayList.add(new Task_SignModel("ವಾಹನ ನಿಲ್ಲಿಸುವುದನ್ನು ಕಟ್ಟುನಿಟ್ಟಾಗಿ ನಿಷೇಧಿಸಲಾಗಿದೆ", R.drawable.ic_symbol_19));
+        arrayList.add(new Task_SignModel("ನೇರವಾಗಿ ಮುಂದೆ ಸಾಗಿ", R.drawable.ic_symbol_20));
+        arrayList.add(new Task_SignModel("ಎಲ್ಲಾ ವಾಹನಗಳ ಪ್ರವೇಶ ನಿಷೇಧಿಸಲಾಗಿದೆ", R.drawable.ic_symbol_21));
+        arrayList.add(new Task_SignModel("ಟ್ರಕ್‌ಗಳ ಪ್ರವೇಶ ನಿಷೇಧಿಸಲಾಗಿದೆ", R.drawable.ic_symbol_22));
+        arrayList.add(new Task_SignModel("ಪಾದಚಾರಿಗಳಿಗೆ ಪ್ರವೇಶ ನಿಷೇಧಿಸಲಾಗಿದೆ", R.drawable.ic_symbol_24));
+        arrayList.add(new Task_SignModel("ಎಡಕ್ಕೆ ತಿರುವು ನಿಷೇಧಿಸಲಾಗಿದೆ", R.drawable.ic_symbol_25));
+        arrayList.add(new Task_SignModel("ಗಂಟೆಗೆ 50 ಕಿ.ಮೀ. ಗಿಂತ ವೇಗವಾಗಿ ಚಲಿಸಬಾರದು", R.drawable.ic_symbol_26));
+        arrayList.add(new Task_SignModel("ಕಡ್ಡಾಯವಾಗಿ ನೇರವಾಗಿ ಹೋಗಿ ಅಥವಾ ಬಲಕ್ಕೆ ತಿರುಗಿ", R.drawable.ic_symbol_27));
+        arrayList.add(new Task_SignModel("ಎಡಕ್ಕೆ ತಿರುವು", R.drawable.ic_symbol_29));
+        arrayList.add(new Task_SignModel("ಬಲ ಹೇರ್‌ಪಿನ್ ತಿರುವು", R.drawable.ic_symbol_30));
+        arrayList.add(new Task_SignModel("ಎಡ ಹೇರ್‌ಪಿನ್ ತಿರುವು", R.drawable.ic_symbol_31));
+        arrayList.add(new Task_SignModel("ಬಲಕ್ಕೆ ಅಂಕುಡೊಂಕು ರಸ್ತೆ", R.drawable.ic_symbol_32));
+        arrayList.add(new Task_SignModel("ಎಡಕ್ಕೆ ಅಂಕುಡೊಂಕು ರಸ್ತೆ", R.drawable.ic_symbol_33));
+        arrayList.add(new Task_SignModel("ವೈ-ಆಕಾರದ ಜಂಕ್ಷನ್", R.drawable.ic_symbol_34));
+        arrayList.add(new Task_SignModel("ಆಕ್ಸಲ್ ತೂಕದ ಮಿತಿ", R.drawable.ic_symbol_35));
+        arrayList.add(new Task_SignModel("ವೃತ್ತಾಕಾರದ ಸಂಚಾರ (ರೌಂಡ್‌ಅಬೌಟ್)", R.drawable.ic_symbol_37));
+        arrayList.add(new Task_SignModel("ಅಪಾಯಕಾರಿ ತಗ್ಗು / ಹಳ್ಳ", R.drawable.ic_symbol_38));
+        arrayList.add(new Task_SignModel("ಬಲಕ್ಕೆ ವೈ-ಜಂಕ್ಷನ್", R.drawable.ic_symbol_39));
+        arrayList.add(new Task_SignModel("ಎಡಕ್ಕೆ ವೈ-ಜಂಕ್ಷನ್", R.drawable.ic_symbol_40));
+        arrayList.add(new Task_SignModel("ಜಾರು ರಸ್ತೆ", R.drawable.ic_symbol_41));
+        arrayList.add(new Task_SignModel("ಸಡಿಲವಾದ ಜಲ್ಲಿಕಲ್ಲು ರಸ್ತೆ", R.drawable.ic_symbol_42));
+        arrayList.add(new Task_SignModel("ಸೈಕಲ್ ಕ್ರಾಸಿಂಗ್", R.drawable.ic_symbol_43));
+        arrayList.add(new Task_SignModel("ರಸ್ತೆಯಲ್ಲಿ ಜಾನುವಾರು ಬರುವ ಸಾಧ್ಯತೆ", R.drawable.ic_symbol_44));
+        arrayList.add(new Task_SignModel("ಮುಂದೆ ಶಾಲೆ ಇದೆ (ನಿಧಾನವಾಗಿ ಚಲಿಸಿ)", R.drawable.ic_symbol_45));
+        arrayList.add(new Task_SignModel("ರಸ್ತೆ ಕಾಮಗಾರಿ ಪ್ರಗತಿಯಲ್ಲಿದೆ", R.drawable.ic_symbol_46));
+        arrayList.add(new Task_SignModel("ಬಂಡೆಗಳು ಉರುಳುವ ಅಪಾಯ", R.drawable.ic_symbol_47));
+        arrayList.add(new Task_SignModel("ಉಪಹಾರ ಗೃಹ / ಚಹಾ ತಿಂಡಿ", R.drawable.ic_symbol_48));
+        arrayList.add(new Task_SignModel("ಕಡಿದಾದ ಏರು ರಸ್ತೆ", R.drawable.ic_symbol_49));
+        arrayList.add(new Task_SignModel("ಕಡಿದಾದ ಇಳಿಜಾರು ರಸ್ತೆ", R.drawable.ic_symbol_50));
+        arrayList.add(new Task_SignModel("ಮುಂದೆ ಅಗಲವಾದ ರಸ್ತೆ ಇದೆ", R.drawable.ic_symbol_51));
+        return arrayList;
+    }
+
+    private ArrayList<Task_SignModel> getSigns_telugu() {
+        ArrayList<Task_SignModel> arrayList = new ArrayList<>();
+        arrayList.add(new Task_SignModel("వాహనాన్ని ఆపండి (Stop)", R.drawable.ic_symbol_1));
+        arrayList.add(new Task_SignModel("ఎడమ వైపునే తప్పనిసరిగా వెళ్ళాలి", R.drawable.ic_symbol_2));
+        arrayList.add(new Task_SignModel("దారి ఇవ్వండి (Give Way)", R.drawable.ic_symbol_3));
+        arrayList.add(new Task_SignModel("ప్రవేశం నిషేధించబడింది (No Entry)", R.drawable.ic_symbol_4));
+        arrayList.add(new Task_SignModel("కుడివైపు తీవ్రమైన మలుపు", R.drawable.ic_symbol_5));
+        arrayList.add(new Task_SignModel("జీబ్రా క్రాసింగ్ (పాదచారుల దారి)", R.drawable.ic_symbol_6));
+        arrayList.add(new Task_SignModel("కుడివైపు పార్కింగ్ అనుమతించబడింది", R.drawable.ic_symbol_7));
+        arrayList.add(new Task_SignModel("యు-టర్న్ నిషేధం", R.drawable.ic_symbol_8));
+        arrayList.add(new Task_SignModel("హారన్ మోగించడం నిషేధం", R.drawable.ic_symbol_9));
+        arrayList.add(new Task_SignModel("ముందు ఇరుకైన వంతెన ఉంది", R.drawable.ic_symbol_10));
+        arrayList.add(new Task_SignModel("వేగ పరిమితి ముగింపు", R.drawable.ic_symbol_11));
+        arrayList.add(new Task_SignModel("ముందు ఇరుకైన రోడ్డు ఉంది", R.drawable.ic_symbol_12));
+        arrayList.add(new Task_SignModel("ఓవర్‌టేక్ చేయడం నిషేధం", R.drawable.ic_symbol_14));
+        arrayList.add(new Task_SignModel("నాలుగు రోడ్ల కూడలి (చౌరస్తా)", R.drawable.ic_symbol_15));
+        arrayList.add(new Task_SignModel("తప్పనిసరిగా నేరుగా వెళ్ళండి లేదా ఎడమకు తిరగండి", R.drawable.ic_symbol_16));
+        arrayList.add(new Task_SignModel("తప్పనిసరిగా హారన్ మోగించండి", R.drawable.ic_symbol_17));
+        arrayList.add(new Task_SignModel("కుడివైపునకు రోడ్డు ఉంది", R.drawable.ic_symbol_18));
+        arrayList.add(new Task_SignModel("వాహనం నిలపడం పూర్తిగా నిషేధం", R.drawable.ic_symbol_19));
+        arrayList.add(new Task_SignModel("నేరుగా ముందుకు వెళ్ళండి", R.drawable.ic_symbol_20));
+        arrayList.add(new Task_SignModel("అన్ని వాహనాల ప్రవేశం నిషేధం", R.drawable.ic_symbol_21));
+        arrayList.add(new Task_SignModel("ట్రక్కుల ప్రవేశం నిషేధం", R.drawable.ic_symbol_22));
+        arrayList.add(new Task_SignModel("పాదచారులకు ప్రవేశం నిషేధం", R.drawable.ic_symbol_24));
+        arrayList.add(new Task_SignModel("ఎడమవైపు తిరగడం నిషేధం", R.drawable.ic_symbol_25));
+        arrayList.add(new Task_SignModel("గంటకు 50 కి.మీ. మించి వేగం నిషేధం", R.drawable.ic_symbol_26));
+        arrayList.add(new Task_SignModel("తప్పనిసరిగా నేరుగా వెళ్ళండి లేదా కుడివైపు తిరగండి", R.drawable.ic_symbol_27));
+        arrayList.add(new Task_SignModel("ఎడమవైపు మలుపు", R.drawable.ic_symbol_29));
+        arrayList.add(new Task_SignModel("కుడివైపు హెయిర్‌పిన్ మలుపు", R.drawable.ic_symbol_30));
+        arrayList.add(new Task_SignModel("ఎడమవైపు హెయిర్‌పిన్ మలుపు", R.drawable.ic_symbol_31));
+        arrayList.add(new Task_SignModel("కుడివైపు వంకరటింకర రోడ్డు", R.drawable.ic_symbol_32));
+        arrayList.add(new Task_SignModel("ఎడమవైపు వంకరటింకర రోడ్డు", R.drawable.ic_symbol_33));
+        arrayList.add(new Task_SignModel("వై-ఆకారపు కూడలి", R.drawable.ic_symbol_34));
+        arrayList.add(new Task_SignModel("యాక్సిల్ బరువు పరిమితి", R.drawable.ic_symbol_35));
+        arrayList.add(new Task_SignModel("రౌండ్‌అబౌట్ (వృత్తాకార కూడలి)", R.drawable.ic_symbol_37));
+        arrayList.add(new Task_SignModel("ప్రమాదకరమైన గుంత / లోయ", R.drawable.ic_symbol_38));
+        arrayList.add(new Task_SignModel("కుడివైపు వై-కూడలి", R.drawable.ic_symbol_39));
+        arrayList.add(new Task_SignModel("ఎడమవైపు వై-కూడలి", R.drawable.ic_symbol_40));
+        arrayList.add(new Task_SignModel("జారే రోడ్డు", R.drawable.ic_symbol_41));
+        arrayList.add(new Task_SignModel("వదులుగా ఉన్న కంకర రోడ్డు", R.drawable.ic_symbol_42));
+        arrayList.add(new Task_SignModel("సైకిల్ క్రాసింగ్", R.drawable.ic_symbol_43));
+        arrayList.add(new Task_SignModel("జంతువులు వచ్చే అవకాశం ఉంది", R.drawable.ic_symbol_44));
+        arrayList.add(new Task_SignModel("ముందు పాఠశాల ఉంది (నెమ్మదిగా వెళ్ళండి)", R.drawable.ic_symbol_45));
+        arrayList.add(new Task_SignModel("రోడ్డు పనులు జరుగుతున్నాయి", R.drawable.ic_symbol_46));
+        arrayList.add(new Task_SignModel("రాళ్ళు పడే ప్రమాదం ఉంది", R.drawable.ic_symbol_47));
+        arrayList.add(new Task_SignModel("అల్పాహార కేంద్రం / హోటల్", R.drawable.ic_symbol_48));
+        arrayList.add(new Task_SignModel("ఎత్తైన రోడ్డు (పైకి ఎక్కే దారి)", R.drawable.ic_symbol_49));
+        arrayList.add(new Task_SignModel("దిగుడు రోడ్డు", R.drawable.ic_symbol_50));
+        arrayList.add(new Task_SignModel("ముందు రోడ్డు వెడల్పుగా ఉంది", R.drawable.ic_symbol_51));
+        return arrayList;
+    }
+
+    private ArrayList<Task_SignModel> getSigns_tamil() {
+        ArrayList<Task_SignModel> arrayList = new ArrayList<>();
+        arrayList.add(new Task_SignModel("வாகனத்தை நிறுத்து (Stop)", R.drawable.ic_symbol_1));
+        arrayList.add(new Task_SignModel("கட்டாயமாக இடதுபுறமே செல்ல வேண்டும்", R.drawable.ic_symbol_2));
+        arrayList.add(new Task_SignModel("வழி விடுங்கள் (Give Way)", R.drawable.ic_symbol_3));
+        arrayList.add(new Task_SignModel("நுழைவு தடை (No Entry)", R.drawable.ic_symbol_4));
+        arrayList.add(new Task_SignModel("வலதுபுறம் கடுமையான வளைவு", R.drawable.ic_symbol_5));
+        arrayList.add(new Task_SignModel("ஜீப்ரா கிராசிங் (பாதசாரிகள் பாதை)", R.drawable.ic_symbol_6));
+        arrayList.add(new Task_SignModel("வலதுபுறம் பார்க்கிங் அனுமதிக்கப்பட்டுள்ளது", R.drawable.ic_symbol_7));
+        arrayList.add(new Task_SignModel("யு-டர்ன் தடை செய்யப்பட்டுள்ளது", R.drawable.ic_symbol_8));
+        arrayList.add(new Task_SignModel("ஹாரன் ஒலிப்பது தடை செய்யப்பட்டுள்ளது", R.drawable.ic_symbol_9));
+        arrayList.add(new Task_SignModel("முன்னால் குறுகிய பாலம் உள்ளது", R.drawable.ic_symbol_10));
+        arrayList.add(new Task_SignModel("வேக வரம்பு முடிவு", R.drawable.ic_symbol_11));
+        arrayList.add(new Task_SignModel("முன்னால் குறுகிய சாலை உள்ளது", R.drawable.ic_symbol_12));
+        arrayList.add(new Task_SignModel("முந்திச் செல்வது தடை செய்யப்பட்டுள்ளது", R.drawable.ic_symbol_14));
+        arrayList.add(new Task_SignModel("நான்கு முனை சந்திப்பு (சதுக்கம்)", R.drawable.ic_symbol_15));
+        arrayList.add(new Task_SignModel("கட்டாயமாக நேராகச் செல் அல்லது இடதுபுறம் திரும்பு", R.drawable.ic_symbol_16));
+        arrayList.add(new Task_SignModel("கட்டாயமாக ஹாரன் ஒலிக்கவும்", R.drawable.ic_symbol_17));
+        arrayList.add(new Task_SignModel("வலதுபுறம் கிளைப் பாதை உள்ளது", R.drawable.ic_symbol_18));
+        arrayList.add(new Task_SignModel("வாகனத்தை நிறுத்த முற்றிலும் தடை", R.drawable.ic_symbol_19));
+        arrayList.add(new Task_SignModel("நேராக செல்லவும்", R.drawable.ic_symbol_20));
+        arrayList.add(new Task_SignModel("அனைத்து வாகனங்களுக்கும் நுழைவு தடை", R.drawable.ic_symbol_21));
+        arrayList.add(new Task_SignModel("லாரிகளுக்கு நுழைவு தடை", R.drawable.ic_symbol_22));
+        arrayList.add(new Task_SignModel("பாதசாரிகள் செல்ல தடை", R.drawable.ic_symbol_24));
+        arrayList.add(new Task_SignModel("இடதுபுறம் திரும்ப தடை", R.drawable.ic_symbol_25));
+        arrayList.add(new Task_SignModel("மணிக்கு 50 கி.மீ. வேக வரம்பு", R.drawable.ic_symbol_26));
+        arrayList.add(new Task_SignModel("கட்டாயமாக நேராகச் செல் அல்லது வலதுபுறம் திரும்பு", R.drawable.ic_symbol_27));
+        arrayList.add(new Task_SignModel("இடதுபுற வளைவு", R.drawable.ic_symbol_29));
+        arrayList.add(new Task_SignModel("வலது கொண்டை ஊசி வளைவு", R.drawable.ic_symbol_30));
+        arrayList.add(new Task_SignModel("இடது கொண்டை ஊசி வளைவு", R.drawable.ic_symbol_31));
+        arrayList.add(new Task_SignModel("வலது வளைந்து நெளிந்த சாலை", R.drawable.ic_symbol_32));
+        arrayList.add(new Task_SignModel("இடது வளைந்து நெளிந்த சாலை", R.drawable.ic_symbol_33));
+        arrayList.add(new Task_SignModel("ஒய்-சந்திப்பு", R.drawable.ic_symbol_34));
+        arrayList.add(new Task_SignModel("அச்சு எடை வரம்பு", R.drawable.ic_symbol_35));
+        arrayList.add(new Task_SignModel("வட்டாரப் போக்குவரத்து (ரவுண்டானா)", R.drawable.ic_symbol_37));
+        arrayList.add(new Task_SignModel("ஆபத்தான பள்ளம் / இறக்கம்", R.drawable.ic_symbol_38));
+        arrayList.add(new Task_SignModel("வலதுபுற ஒய்-சந்திப்பு", R.drawable.ic_symbol_39));
+        arrayList.add(new Task_SignModel("இடதுபுற ஒய்-சந்திப்பு", R.drawable.ic_symbol_40));
+        arrayList.add(new Task_SignModel("வழுக்கும் சாலை", R.drawable.ic_symbol_41));
+        arrayList.add(new Task_SignModel("கற்கள் சிதறிய சாலை", R.drawable.ic_symbol_42));
+        arrayList.add(new Task_SignModel("சைக்கிள் பாதை", R.drawable.ic_symbol_43));
+        arrayList.add(new Task_SignModel("கால்நடைகள் கடக்கும் பகுதி", R.drawable.ic_symbol_44));
+        arrayList.add(new Task_SignModel("முன்னால் பள்ளி உள்ளது (மெதுவாகச் செல்லவும்)", R.drawable.ic_symbol_45));
+        arrayList.add(new Task_SignModel("சாலை வேலை நடக்கிறது", R.drawable.ic_symbol_46));
+        arrayList.add(new Task_SignModel("பாறைகள் உருளும் அபாயம்", R.drawable.ic_symbol_47));
+        arrayList.add(new Task_SignModel("சிற்றுண்டி சாலை / உணவகம்", R.drawable.ic_symbol_48));
+        arrayList.add(new Task_SignModel("செங்குத்தான ஏற்றம்", R.drawable.ic_symbol_49));
+        arrayList.add(new Task_SignModel("செங்குத்தான இறக்கம்", R.drawable.ic_symbol_50));
+        arrayList.add(new Task_SignModel("முன்னால் சாலை அகலமாகிறது", R.drawable.ic_symbol_51));
         return arrayList;
     }
 

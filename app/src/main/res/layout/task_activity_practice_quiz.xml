@@ -1,0 +1,557 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
+
+    <!-- Top Toolbar -->
+    <LinearLayout
+        android:id="@+id/ll_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="54dp"
+        android:background="#1E40AF"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="16dp">
+
+        <ImageView
+            android:id="@+id/iv_back"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="back"
+            android:padding="6dp"
+            android:src="@drawable/ic_back"
+            app:tint="@color/white" />
+
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:fontFamily="@font/task_roboto_bold"
+            android:maxLines="1"
+            android:text="RTO સરાવ ક્વિઝ (Practice)"
+            android:textColor="@color/white"
+            android:textSize="17sp" />
+
+        <!-- Correct Count Pill -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_milestone_active"
+            android:backgroundTint="#16A34A"
+            android:gravity="center"
+            android:paddingStart="9dp"
+            android:paddingTop="3.5dp"
+            android:paddingEnd="9dp"
+            android:paddingBottom="3.5dp">
+
+            <TextView
+                android:id="@+id/tv_correct_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/task_roboto_bold"
+                android:text="✓ 0"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Wrong Count Pill -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:background="@drawable/bg_milestone_active"
+            android:backgroundTint="#DC2626"
+            android:gravity="center"
+            android:paddingStart="9dp"
+            android:paddingTop="3.5dp"
+            android:paddingEnd="9dp"
+            android:paddingBottom="3.5dp">
+
+            <TextView
+                android:id="@+id/tv_wrong_count"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/task_roboto_bold"
+                android:text="✗ 0"
+                android:textColor="@color/white"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Sub-header Filter Tabs Row -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:elevation="1dp"
+        android:paddingStart="12dp"
+        android:paddingTop="9dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="9dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/chip_all"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:background="@drawable/bg_quiz_chip_selected_blue"
+                android:fontFamily="@font/task_roboto_bold"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="બધા પ્રશ્નો (All)"
+                android:textColor="#1E40AF"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/chip_signs"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_quiz_chip_default"
+                android:fontFamily="@font/task_roboto_bold"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="ટ્રાફિક સંકેતો (Signs)"
+                android:textColor="#475569"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/chip_rules"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_quiz_chip_default"
+                android:fontFamily="@font/task_roboto_bold"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="નિયમો (Rules)"
+                android:textColor="#475569"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/chip_mistakes"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_quiz_chip_mistakes_default"
+                android:fontFamily="@font/task_roboto_bold"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="❌ મારી ભૂલો (0)"
+                android:textColor="#DC2626"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Main Content Container: Question vs Empty State -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- Question View (Scrollable so it never gets cropped on small screens) -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/scroll_question_container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:overScrollMode="never">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="12dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="10dp">
+
+                <!-- Question Card -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/card_practice_question"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp"
+                    app:strokeColor="#E2E8F0"
+                    app:strokeWidth="1.2dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="11dp">
+
+                        <!-- Top Meta Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tvQuestionNumber"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:background="#EFF6FF"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:paddingStart="10dp"
+                                android:paddingTop="4dp"
+                                android:paddingEnd="10dp"
+                                android:paddingBottom="4dp"
+                                android:text="# 1 / 102"
+                                android:textColor="#1E40AF"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tvQuestionTag"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:background="#F1F5F9"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:paddingStart="10dp"
+                                android:paddingTop="4dp"
+                                android:paddingEnd="10dp"
+                                android:paddingBottom="4dp"
+                                android:text="ટ્રાફિક નિયમ"
+                                android:textColor="#64748B"
+                                android:textSize="12sp" />
+
+                            <View
+                                android:layout_width="0dp"
+                                android:layout_height="1dp"
+                                android:layout_weight="1" />
+
+                            <ImageView
+                                android:id="@+id/ivStatusIcon"
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:visibility="gone" />
+                        </LinearLayout>
+
+                        <!-- Question Text -->
+                        <TextView
+                            android:id="@+id/tvQuestion"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:lineSpacingExtra="3dp"
+                            android:text="Question text will appear here"
+                            android:textColor="#0F172A"
+                            android:textSize="15.5sp" />
+
+                        <!-- Traffic Symbol Image (Shown if photo exists) -->
+                        <androidx.cardview.widget.CardView
+                            android:id="@+id/cvImageWrapper"
+                            android:layout_width="115dp"
+                            android:layout_height="75dp"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginTop="10dp"
+                            android:layout_marginBottom="4dp"
+                            android:visibility="gone"
+                            app:cardBackgroundColor="#F8FAFC"
+                            app:cardCornerRadius="12dp"
+                            app:cardElevation="0dp">
+
+                            <ImageView
+                                android:id="@+id/ivQuestionImage"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:adjustViewBounds="true"
+                                android:contentDescription="traffic sign"
+                                android:padding="6dp"
+                                android:scaleType="fitCenter" />
+                        </androidx.cardview.widget.CardView>
+
+                        <!-- Option 1 Container -->
+                        <LinearLayout
+                            android:id="@+id/llOption1"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_practice_option_default"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="12dp"
+                            android:paddingTop="9dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="9dp">
+
+                            <TextView
+                                android:id="@+id/tvOptionBadge1"
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:gravity="center"
+                                android:text="A"
+                                android:textColor="#475569"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:id="@+id/tvOption1"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:lineSpacingExtra="2dp"
+                                android:text="Option 1 text"
+                                android:textColor="#1E293B"
+                                android:textSize="13.5sp" />
+
+                            <ImageView
+                                android:id="@+id/ivOptionIcon1"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginStart="6dp"
+                                android:visibility="gone" />
+                        </LinearLayout>
+
+                        <!-- Option 2 Container -->
+                        <LinearLayout
+                            android:id="@+id/llOption2"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/bg_practice_option_default"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="12dp"
+                            android:paddingTop="9dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="9dp">
+
+                            <TextView
+                                android:id="@+id/tvOptionBadge2"
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:gravity="center"
+                                android:text="B"
+                                android:textColor="#475569"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:id="@+id/tvOption2"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:lineSpacingExtra="2dp"
+                                android:text="Option 2 text"
+                                android:textColor="#1E293B"
+                                android:textSize="13.5sp" />
+
+                            <ImageView
+                                android:id="@+id/ivOptionIcon2"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginStart="6dp"
+                                android:visibility="gone" />
+                        </LinearLayout>
+
+                        <!-- Option 3 Container -->
+                        <LinearLayout
+                            android:id="@+id/llOption3"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/bg_practice_option_default"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="12dp"
+                            android:paddingTop="9dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="9dp">
+
+                            <TextView
+                                android:id="@+id/tvOptionBadge3"
+                                android:layout_width="26dp"
+                                android:layout_height="26dp"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:gravity="center"
+                                android:text="C"
+                                android:textColor="#475569"
+                                android:textSize="13sp" />
+
+                            <TextView
+                                android:id="@+id/tvOption3"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_weight="1"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:lineSpacingExtra="2dp"
+                                android:text="Option 3 text"
+                                android:textColor="#1E293B"
+                                android:textSize="13.5sp" />
+
+                            <ImageView
+                                android:id="@+id/ivOptionIcon3"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:layout_marginStart="6dp"
+                                android:visibility="gone" />
+                        </LinearLayout>
+
+                        <!-- Instant Feedback Banner -->
+                        <LinearLayout
+                            android:id="@+id/llFeedback"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_practice_option_correct"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="12dp"
+                            android:paddingTop="8dp"
+                            android:paddingEnd="12dp"
+                            android:paddingBottom="8dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                android:id="@+id/tvFeedbackText"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:text="✓ સાચો જવાબ છે!"
+                                android:textColor="#16A34A"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Navigation Controls Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <!-- Prev Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_prev_question"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/task_roboto_bold"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:text="⏴ અગાઉ"
+                        android:textColor="#475569"
+                        android:textSize="13sp"
+                        app:cornerRadius="10dp"
+                        app:strokeColor="#CBD5E1"
+                        app:strokeWidth="1dp" />
+
+                    <!-- Next Button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_next_question"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1.6"
+                        android:backgroundTint="#1E40AF"
+                        android:fontFamily="@font/task_roboto_bold"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        android:letterSpacing="0.02"
+                        android:text="આગળ વધો (Next) ⏵"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        app:cornerRadius="10dp" />
+                </LinearLayout>
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+        <!-- Empty State Screen -->
+        <LinearLayout
+            android:id="@+id/llEmptyState"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="24dp"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🎉"
+                android:textSize="48sp" />
+
+            <TextView
+                android:id="@+id/tvEmptyTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:fontFamily="@font/task_roboto_bold"
+                android:text="કોઈ પ્રશ્નો નથી!"
+                android:textColor="#0F172A"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/tvEmptySub"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/task_roboto_regular"
+                android:gravity="center"
+                android:text="આ કેટેગરીમાં કોઈ પ્રશ્નો ઉપલબ્ધ નથી."
+                android:textColor="#64748B"
+                android:textSize="13.5sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Bottom Fixed Native Ad Container (100% Policy Compliant, Always Visible) -->
+    <RelativeLayout
+        android:id="@+id/native_ad_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#F8FAFC"
+        android:paddingStart="8dp"
+        android:paddingTop="2dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="4dp"
+        android:visibility="visible">
+
+        <include
+            android:id="@+id/shimmer_native_placeholder"
+            layout="@layout/task_native_compact_loading" />
+    </RelativeLayout>
+
+</LinearLayout>

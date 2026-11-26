@@ -5,72 +5,77 @@
     android:layout_height="match_parent"
     android:background="@color/theme_bg">
 
-    <!-- Top Curved Sapphire Header -->
-    <RelativeLayout
-        android:id="@+id/header"
+    <!-- Top Bar Container (Header + Optional Top Collapsible Banner) -->
+    <LinearLayout
+        android:id="@+id/ll_top_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/bg_header_modern"
-        android:elevation="6dp"
-        android:paddingStart="20dp"
-        android:paddingTop="20dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="24dp">
+        android:layout_alignParentTop="true"
+        android:orientation="vertical">
 
-        <LinearLayout
+        <!-- Top Curved Sapphire Header -->
+        <RelativeLayout
+            android:id="@+id/header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:background="@drawable/bg_header_modern"
+            android:elevation="6dp"
+            android:paddingStart="20dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/task_roboto_bold"
-                android:text="RTO Exam &amp; Vehicle Guide"
-                android:textColor="@color/white"
-                android:textSize="20sp" />
+                android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:fontFamily="@font/task_roboto_regular"
-                android:text="Your Complete Driving Exam &amp; Utilities Assistant"
-                android:textColor="#D1E4FF"
-                android:textSize="12sp" />
-        </LinearLayout>
-    </RelativeLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/task_roboto_bold"
+                    android:text="RTO Exam &amp; Vehicle Guide"
+                    android:textColor="@color/white"
+                    android:textSize="20sp" />
 
-    <!-- Collapsible Ad Container (Top) -->
-    <RelativeLayout
-        android:id="@+id/rl_collapsible"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/header"
-        android:visibility="gone">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="@font/task_roboto_regular"
+                    android:text="Your Complete Driving Exam &amp; Utilities Assistant"
+                    android:textColor="#D1E4FF"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </RelativeLayout>
 
-        <FrameLayout
-            android:id="@+id/CollapsibleContainer"
+        <!-- Collapsible Ad Container (Top) -->
+        <RelativeLayout
+            android:id="@+id/rl_collapsible"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="1dp" />
+            android:visibility="gone">
 
-        <com.facebook.shimmer.ShimmerFrameLayout
-            android:id="@+id/shimmer_view_CollapsibleContainer"
-            android:layout_width="match_parent"
-            android:layout_height="50dp"
-            app:shimmer_auto_start="true">
-
-            <TextView
-                android:id="@+id/CollapsibleTextView"
-                android:layout_width="wrap_content"
+            <FrameLayout
+                android:id="@+id/CollapsibleContainer"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="Ad Loading...."
-                android:textColor="@color/black"
-                android:textSize="20sp" />
-        </com.facebook.shimmer.ShimmerFrameLayout>
-    </RelativeLayout>
+                android:layout_marginTop="1dp" />
+
+            <com.facebook.shimmer.ShimmerFrameLayout
+                android:id="@+id/shimmer_view_CollapsibleContainer"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                app:shimmer_auto_start="true">
+
+                <View
+                    android:id="@+id/CollapsibleTextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#E5E7EB" />
+            </com.facebook.shimmer.ShimmerFrameLayout>
+        </RelativeLayout>
+    </LinearLayout>
 
     <!-- Single Bottom Banner Ad Container with In-Place Shimmer -->
     <RelativeLayout
@@ -102,7 +107,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@id/rl_banner_ad"
-        android:layout_below="@+id/header"
+        android:layout_below="@+id/ll_top_container"
         android:clipChildren="false"
         android:clipToPadding="false"
         android:overScrollMode="never"
@@ -119,35 +124,12 @@
             android:paddingStart="14dp"
             android:paddingEnd="14dp">
 
-            <!-- Native Top Ad Container -->
-            <RelativeLayout
-                android:id="@+id/ads"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:visibility="gone">
-
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:cardElevation="0dp"
-                    app:cardCornerRadius="14dp">
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-
-                        <RelativeLayout
-                            android:id="@+id/native_banner_ad_container"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:visibility="visible" />
-                    </RelativeLayout>
-                </androidx.cardview.widget.CardView>
-            </RelativeLayout>
-
             <!-- Hero Welcome Card with 3D Illustration -->
             <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_start_hero"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="2dp"
@@ -402,6 +384,34 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
+
+            <!-- Native Bottom Ad Container -->
+            <RelativeLayout
+                android:id="@+id/ads"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="16dp"
+                android:visibility="gone">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardElevation="0dp"
+                    app:cardCornerRadius="14dp">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <RelativeLayout
+                            android:id="@+id/native_banner_ad_container"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:visibility="visible" />
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+            </RelativeLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </RelativeLayout>

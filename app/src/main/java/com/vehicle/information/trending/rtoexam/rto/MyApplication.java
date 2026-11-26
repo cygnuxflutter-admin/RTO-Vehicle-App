@@ -1,5 +1,9 @@
 package com.vehicle.information.trending.rtoexam.rto;
 
+import com.google.firebase.messaging.FirebaseMessaging;
+import com.vehicle.information.trending.rtoexam.rto.Task_service.Task_FcmMessagingService;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_FcmBackendManager;
+
 import android.app.Activity;
 import android.util.Log;
 
@@ -7,7 +11,6 @@ import androidx.annotation.NonNull;
 
 import com.facebook.ads.AudienceNetworkAds;
 import com.google.android.gms.ads.MobileAds;
-import com.google.firebase.database.FirebaseDatabase;
 import com.onesignal.OneSignal;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_AppOpenManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_InterstitialAdManager;
@@ -20,6 +23,23 @@ public class MyApplication extends android.app.Application {
     public Task_AppOpenManager taskAppOpenManager;
     private Task_InterstitialAdManager taskInterstitialAdManager;
     public static MyApplication mInstance;
+
+    private static long lastGlobalClickTimestamp = 0;
+
+    public static synchronized boolean isFastDoubleClick() {
+        return isFastDoubleClick(800);
+    }
+
+    public static synchronized boolean isFastDoubleClick(long throttleMs) {
+        long current = android.os.SystemClock.elapsedRealtime();
+        long diff = current - lastGlobalClickTimestamp;
+        if (0 < diff && diff < throttleMs) {
+            return true;
+        }
+        lastGlobalClickTimestamp = current;
+        return false;
+    }
+
 
     public static void showInterstitialAd(Activity activity, Task_InterstitialAdManager.OnAdLoadInterface onAdLoadInterface) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
@@ -62,11 +82,15 @@ public class MyApplication extends android.app.Application {
     }
 
     public static void showOnboardingInterstitialAd(Activity activity, Task_InterstitialAdManager.OnAdLoadInterface onAdLoadInterface) {
+        showOnboardingInterstitialAd(activity, 1, onAdLoadInterface);
+    }
+
+    public static void showOnboardingInterstitialAd(Activity activity, int stepNumber, Task_InterstitialAdManager.OnAdLoadInterface onAdLoadInterface) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
             if (onAdLoadInterface != null) onAdLoadInterface.onAdClose();
             return;
         }
-        ((MyApplication) activity.getApplication()).getInterstitialAdManager().showOnboardingInterstitialAd(activity, onAdLoadInterface);
+        ((MyApplication) activity.getApplication()).getInterstitialAdManager().showOnboardingInterstitialAd(activity, stepNumber, onAdLoadInterface);
     }
 
     public static void showFaceBookInterstitial(Activity activity, Task_InterstitialAdManager.OnAdLoadInterface onAdLoadInterface) {
@@ -92,24 +116,25 @@ public class MyApplication extends android.app.Application {
         return taskInterstitialAdManager;
     }
 
+    public Activity getCurrentActivity() {
+        return (taskAppOpenManager != null) ? taskAppOpenManager.getCurrentActivity() : null;
+    }
+
     public void loadInterstitialAd() {
+        loadInterstitialAd("Background");
+    }
+
+    public void loadInterstitialAd(String screenName) {
         if (taskInterstitialAdManager == null) {
             taskInterstitialAdManager = new Task_InterstitialAdManager(MyApplication.this);
         }
-        taskInterstitialAdManager.fetchAdMobAd();
+        taskInterstitialAdManager.fetchAdMobAd(screenName);
     }
 
     @Override
     public void onCreate() {
         super.onCreate();
         mInstance = this;
-
-        // Enable Firebase Realtime Database disk persistence immediately for 0ms cold-start access
-        try {
-            FirebaseDatabase.getInstance().setPersistenceEnabled(true);
-        } catch (Exception e) {
-            Log.w("MyApplication", "FirebaseDatabase persistence already configured or error: " + e.getMessage());
-        }
 
         // Task_AdLogRecorder disabled for release
 
@@ -119,7 +144,7 @@ public class MyApplication extends android.app.Application {
         // OneSignal Initialization
         OneSignal.initWithContext(this);
         OneSignal.setAppId("954e122b-0001-46ac-beea-23b466f4f83c");
-        OneSignal.promptForPushNotifications();
+        // OneSignal.promptForPushNotifications(); // Moved to Activities to prevent popup from disrupting splash/loading flow
 
         AudienceNetworkAds.initialize(this);
         if (BuildConfig.DEBUG) {
@@ -134,15 +159,40 @@ public class MyApplication extends android.app.Application {
         MobileAds.initialize(this, initializationStatus -> Log.d(" AD", " RTO open ad"));
         com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager.getInstance(this).init();
         taskAppOpenManager = new Task_AppOpenManager(this);
-        taskAppOpenManager.fetchAd();
-        loadInterstitialAd();
+        // Note: Do not fetch ads in Application.onCreate() to avoid blind requests when waking from background services/receivers.
+        // App Open ad will be requested by foreground Activity (Task_SplashScreenActivity / onStart).
         GlobalContext.initialize(this);
 
         // Preload anticipation crash & tow animation in cache for instant display
         com.airbnb.lottie.LottieCompositionFactory.fromRawRes(this, R.raw.task_anim_funny_crash);
 
-        // Ensure offline scheduled local notifications (1000 templates cycle) are active
-        com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_LocalNotificationScheduler.ensureScheduled(this);
+        // Cancel any pending legacy local notifications from previous versions
+        com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_LocalNotificationScheduler.cancelAll(this);
+
+        // Initialize FCM Notification Channel
+        Task_FcmMessagingService.createNotificationChannel(this);
+
+        // 1. Subscribe device to global broadcast topic: "all_rto_users"
+        FirebaseMessaging.getInstance().subscribeToTopic("all_rto_users")
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        Log.d("FCM", "✅ Subscribed to topic: all_rto_users");
+                    } else {
+                        Log.w("FCM", "❌ Failed to subscribe to topic: all_rto_users", task.getException());
+                    }
+                });
+
+        // 2. Fetch current FCM registration token asynchronously and register with backend
+        FirebaseMessaging.getInstance().getToken()
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful() && task.getResult() != null) {
+                        String token = task.getResult();
+                        Log.d("FCM", "🔑 Current FCM Token: " + token);
+                        Task_FcmBackendManager.registerToken(this, token);
+                    } else {
+                        Log.w("FCM", "❌ Failed to retrieve FCM token", task.getException());
+                    }
+                });
     }
 
     public static synchronized MyApplication getInstance() {

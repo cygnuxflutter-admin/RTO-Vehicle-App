@@ -105,12 +105,23 @@ public class Task_DBHandler extends SQLiteOpenHelper {
         }
     }
 
+    public void clearAllQuestions() {
+        if (this.db == null || !this.db.isOpen()) {
+            this.db = getWritableDatabase();
+        }
+        this.db.delete("RTODATABASETABLE", null, null);
+        this.db.delete("QuesImg", null, null);
+        if (this.quesList != null) {
+            this.quesList.clear();
+        }
+    }
+
     public void addQuestion(int i, String question, String answer) {
         ContentValues contentValues = new ContentValues();
         contentValues.put("ID", Integer.valueOf(i));
         contentValues.put("QUESTION", fixMojibake(question));
         contentValues.put("ANSWER", fixMojibake(answer));
-        if (this.db.insert("RTODATABASETABLE", null, contentValues) < 0) {
+        if (this.db.insertWithOnConflict("RTODATABASETABLE", null, contentValues, SQLiteDatabase.CONFLICT_REPLACE) < 0) {
             Log.d("TT", "INSERT ISSUE");
         } else {
             Log.d("TT", "INSERT SUCCESS");
@@ -146,13 +157,14 @@ public class Task_DBHandler extends SQLiteOpenHelper {
         contentValues.put("option2", fixMojibake(m_rtoTaskQueConstructor.getOption2()));
         contentValues.put("option3", fixMojibake(m_rtoTaskQueConstructor.getOption3()));
         contentValues.put("photo", m_rtoTaskQueConstructor.getPhoto());
-        this.db.insert("QuesImg", null, contentValues);
+        this.db.insertWithOnConflict("QuesImg", null, contentValues, SQLiteDatabase.CONFLICT_REPLACE);
     }
 
     public ArrayList<Task_QueConstructor> getAllQuestions2() {
         if (this.db == null || !this.db.isOpen()) {
             this.db = getWritableDatabase();
         }
+        this.quesList = new ArrayList<>();
         Cursor query = this.db.query("QuesImg", null, null, null, null, null, null);
         if (query != null) {
             if (query.moveToFirst()) {

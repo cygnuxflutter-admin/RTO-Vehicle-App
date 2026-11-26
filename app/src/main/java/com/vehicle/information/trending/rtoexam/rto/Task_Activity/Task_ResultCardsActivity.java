@@ -13,6 +13,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.vehicle.information.trending.rtoexam.rto.MyApplication;
 import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_Adapter.Task_ResultLstAdpter;
 import com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_DBHandler;
@@ -97,18 +98,42 @@ public class Task_ResultCardsActivity extends AllBaseActivity {
             this.str_language = "english";
         }
 
+        com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager rc =
+                com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager.getInstance(this);
+        boolean isRetryAdRequired = rc.isRetryExamRewardAdEnabled();
+
+        if (this.btnRetry != null) {
+            this.btnRetry.setBackgroundResource(isRetryAdRequired ? R.drawable.bg_exam_reward_btn : R.drawable.bg_exam_start_btn);
+        }
+
         if (this.str_language.equalsIgnoreCase("gujarati")) {
             if (this.tvHeaderTitle != null) this.tvHeaderTitle.setText("તપાસેલા જવાબો");
             this.btnHome.setText("હોમ");
-            this.btnRetry.setText("ફરી ક્વિઝ આપો");
+            this.btnRetry.setText(isRetryAdRequired ? "ફરી ક્વિઝ આપો 🎬" : "ફરી ક્વિઝ આપો");
         } else if (this.str_language.equalsIgnoreCase("hindi")) {
             if (this.tvHeaderTitle != null) this.tvHeaderTitle.setText("जांचे गए उत्तर");
             this.btnHome.setText("होम");
-            this.btnRetry.setText("फिर से क्विज़ दें");
+            this.btnRetry.setText(isRetryAdRequired ? "फिर से क्विज़ दें 🎬" : "फिर से क्विज़ दें");
+        } else if (this.str_language.equalsIgnoreCase("marathi")) {
+            if (this.tvHeaderTitle != null) this.tvHeaderTitle.setText("तपासलेली उत्तरे");
+            this.btnHome.setText("मुख्यपृष्ठ");
+            this.btnRetry.setText(isRetryAdRequired ? "पुन्हा परीक्षा द्या 🎬" : "पुन्हा परीक्षा द्या");
+        } else if (this.str_language.equalsIgnoreCase("kannada")) {
+            if (this.tvHeaderTitle != null) this.tvHeaderTitle.setText("ಪರಿಶೀಲಿಸಿದ ಉತ್ತರಗಳು");
+            this.btnHome.setText("ಮುಖಪುಟ");
+            this.btnRetry.setText(isRetryAdRequired ? "ಮತ್ತೆ ಪರೀಕ್ಷೆ ನೀಡಿ 🎬" : "ಮತ್ತೆ ಪರೀಕ್ಷೆ ನೀಡಿ");
+        } else if (this.str_language.equalsIgnoreCase("telugu")) {
+            if (this.tvHeaderTitle != null) this.tvHeaderTitle.setText("సమీక్షించిన సమాధానాలు");
+            this.btnHome.setText("హోమ్");
+            this.btnRetry.setText(isRetryAdRequired ? "మళ్ళీ పరీక్ష రాయండి 🎬" : "మళ్ళీ పరీక్ష రాయండి");
+        } else if (this.str_language.equalsIgnoreCase("tamil")) {
+            if (this.tvHeaderTitle != null) this.tvHeaderTitle.setText("சரிபார்க்கப்பட்ட பதில்கள்");
+            this.btnHome.setText("முகப்பு");
+            this.btnRetry.setText(isRetryAdRequired ? "மீண்டும் தேர்வு எழுதுங்கள் 🎬" : "மீண்டும் தேர்வு எழுதுங்கள்");
         } else {
             if (this.tvHeaderTitle != null) this.tvHeaderTitle.setText("Reviewed Answers");
             this.btnHome.setText("Home");
-            this.btnRetry.setText("Retry Quiz");
+            this.btnRetry.setText(isRetryAdRequired ? "Retry Quiz 🎬" : "Retry Quiz");
         }
 
         // Fallback safety if lists were empty
@@ -148,7 +173,7 @@ public class Task_ResultCardsActivity extends AllBaseActivity {
         this.btnHome.setOnClickListener(view -> goHome());
 
         this.btnRetry.setOnClickListener(view -> {
-            Task_ExamDailyLimitManager.showRewardAdDialog(Task_ResultCardsActivity.this, str_language, () -> {
+            Task_ExamDailyLimitManager.showRetryExamRewardAdDialog(Task_ResultCardsActivity.this, str_language, () -> {
                 Intent intent = new Intent(Task_ResultCardsActivity.this, Task_QuizActivity.class);
                 intent.putExtra("language", Task_ResultCardsActivity.this.str_language);
                 Task_ResultCardsActivity.this.startActivity(intent);
@@ -158,10 +183,12 @@ public class Task_ResultCardsActivity extends AllBaseActivity {
     }
 
     private void goHome() {
-        Intent homeIntent = new Intent(Task_ResultCardsActivity.this, Task_MainActivity.class);
-        homeIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        startActivity(homeIntent);
-        finish();
+        MyApplication.showInterstitialAd(Task_ResultCardsActivity.this, () -> {
+            Intent homeIntent = new Intent(Task_ResultCardsActivity.this, Task_MainActivity.class);
+            homeIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(homeIntent);
+            finish();
+        });
     }
 
     @Override

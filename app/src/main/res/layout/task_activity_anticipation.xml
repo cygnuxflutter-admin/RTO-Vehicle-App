@@ -79,6 +79,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
+                android:layout_marginBottom="16dp"
                 app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="3dp"
@@ -237,14 +238,16 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Anchored Native Ad Container (Pre-reserved fixed 290dp height) -->
+    <!-- Anchored Native Ad Container (Pre-reserved fixed 290dp height with policy-safe margins) -->
     <RelativeLayout
         android:id="@+id/native_ad_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="@color/theme_card_bg"
-        android:elevation="4dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="8dp"
+        android:background="@android:color/transparent"
         android:minHeight="290dp" />
 
 </RelativeLayout>

@@ -16,13 +16,14 @@ import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_LoadAds;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_NativeAdUtil;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_NetworkUtils;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_SymbolDataProvider;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_TrafficSignsLimitManager;
 
 public class Task_SymbolActivity extends AllBaseActivity {
 
     private String str_language = "english";
     private TextView tvHeaderTitle;
-    private TextView tabGujarati, tabHindi, tabEnglish;
+
     private TextView tvMandatoryTitle, tvMandatorySub;
     private TextView tvCautionaryTitle, tvCautionarySub;
     private TextView tvInformatoryTitle, tvInformatorySub;
@@ -64,9 +65,7 @@ public class Task_SymbolActivity extends AllBaseActivity {
         }
 
         tvHeaderTitle = findViewById(R.id.tv_header_title);
-        tabGujarati = findViewById(R.id.tab_gujarati);
-        tabHindi = findViewById(R.id.tab_hindi);
-        tabEnglish = findViewById(R.id.tab_english);
+
 
         tvMandatoryTitle = findViewById(R.id.tv_mandatory_title);
         tvMandatorySub = findViewById(R.id.tv_mandatory_sub);
@@ -81,15 +80,7 @@ public class Task_SymbolActivity extends AllBaseActivity {
         tvTrafficPoliceTitle = findViewById(R.id.tv_trafficpolice_title);
         tvTrafficPoliceSub = findViewById(R.id.tv_trafficpolice_sub);
 
-        if (tabGujarati != null) {
-            tabGujarati.setOnClickListener(v -> setLanguage("gujarati"));
-        }
-        if (tabHindi != null) {
-            tabHindi.setOnClickListener(v -> setLanguage("hindi"));
-        }
-        if (tabEnglish != null) {
-            tabEnglish.setOnClickListener(v -> setLanguage("english"));
-        }
+
 
         updateUiLanguage();
 
@@ -129,76 +120,20 @@ public class Task_SymbolActivity extends AllBaseActivity {
         updateUiLanguage();
     }
 
-    private void updateUiLanguage() {
-        // Update Segmented Tabs styling
-        if (tabGujarati != null && tabHindi != null && tabEnglish != null) {
-            if ("hindi".equalsIgnoreCase(str_language)) {
-                tabHindi.setBackgroundResource(R.drawable.bg_tab_active);
-                tabHindi.setTextColor(Color.parseColor("#1E40AF"));
-                tabGujarati.setBackgroundResource(R.drawable.bg_tab_inactive);
-                tabGujarati.setTextColor(Color.parseColor("#64748B"));
-                tabEnglish.setBackgroundResource(R.drawable.bg_tab_inactive);
-                tabEnglish.setTextColor(Color.parseColor("#64748B"));
-            } else if ("gujarati".equalsIgnoreCase(str_language)) {
-                tabGujarati.setBackgroundResource(R.drawable.bg_tab_active);
-                tabGujarati.setTextColor(Color.parseColor("#1E40AF"));
-                tabHindi.setBackgroundResource(R.drawable.bg_tab_inactive);
-                tabHindi.setTextColor(Color.parseColor("#64748B"));
-                tabEnglish.setBackgroundResource(R.drawable.bg_tab_inactive);
-                tabEnglish.setTextColor(Color.parseColor("#64748B"));
-            } else {
-                tabEnglish.setBackgroundResource(R.drawable.bg_tab_active);
-                tabEnglish.setTextColor(Color.parseColor("#1E40AF"));
-                tabGujarati.setBackgroundResource(R.drawable.bg_tab_inactive);
-                tabGujarati.setTextColor(Color.parseColor("#64748B"));
-                tabHindi.setBackgroundResource(R.drawable.bg_tab_inactive);
-                tabHindi.setTextColor(Color.parseColor("#64748B"));
-            }
-        }
-
-        if ("gujarati".equalsIgnoreCase(str_language)) {
-            if (tvHeaderTitle != null) tvHeaderTitle.setText("RTO સંકેતો / ચિહ્નો");
-            if (tvMandatoryTitle != null) tvMandatoryTitle.setText("ફરજિયાત સંકેતો");
-            if (tvMandatorySub != null) tvMandatorySub.setText("ફરજિયાત પાલન કરવાના ટ્રાફિક ચિહ્નો");
-            if (tvCautionaryTitle != null) tvCautionaryTitle.setText("ચેતવણી સંકેતો");
-            if (tvCautionarySub != null) tvCautionarySub.setText("સાવચેતી અને ચેતવણી આપતા ચિહ્નો");
-            if (tvInformatoryTitle != null) tvInformatoryTitle.setText("માહિતીદર્શક સંકેતો");
-            if (tvInformatorySub != null) tvInformatorySub.setText("દિશા, પાર્કિંગ અને જાહેર સુવિધાઓ");
-            if (tvRoadSignalsTitle != null) tvRoadSignalsTitle.setText("રોડ માર્કિંગ અને સિગ્નલ");
-            if (tvRoadSignalsSub != null) tvRoadSignalsSub.setText("લેન માર્કિંગ અને ટ્રાફિક સિગ્નલ");
-            if (tvDrivingRulesTitle != null) tvDrivingRulesTitle.setText("ડ્રાઇવિંગના નિયમો");
-            if (tvDrivingRulesSub != null) tvDrivingRulesSub.setText("ડ્રાઇવરના હાથના સંકેતો અને નિયમો");
-            if (tvTrafficPoliceTitle != null) tvTrafficPoliceTitle.setText("ટ્રાફિક પોલીસના સંકેતો");
-            if (tvTrafficPoliceSub != null) tvTrafficPoliceSub.setText("હાથ વડે ટ્રાફિક નિયંત્રણના સંકેતો");
-        } else if ("hindi".equalsIgnoreCase(str_language)) {
-            if (tvHeaderTitle != null) tvHeaderTitle.setText("RTO संकेत और चिन्ह");
-            if (tvMandatoryTitle != null) tvMandatoryTitle.setText("अनिवार्य संकेत");
-            if (tvMandatorySub != null) tvMandatorySub.setText("अनिवार्य ट्रैफिक नियम और संकेत");
-            if (tvCautionaryTitle != null) tvCautionaryTitle.setText("चेतावनी संकेत");
-            if (tvCautionarySub != null) tvCautionarySub.setText("सावधानी और चेतावनी देने वाले संकेत");
-            if (tvInformatoryTitle != null) tvInformatoryTitle.setText("सूचनात्मक संकेत");
-            if (tvInformatorySub != null) tvInformatorySub.setText("दिशा, पार्किंग और सार्वजनिक सुविधाएं");
-            if (tvRoadSignalsTitle != null) tvRoadSignalsTitle.setText("सड़क और सिग्नल");
-            if (tvRoadSignalsSub != null) tvRoadSignalsSub.setText("लेन मार्किंग और ट्रैफिक सिग्नल");
-            if (tvDrivingRulesTitle != null) tvDrivingRulesTitle.setText("ड्राइविंग के नियम");
-            if (tvDrivingRulesSub != null) tvDrivingRulesSub.setText("चालक के हाथ के संकेत और सुरक्षा नियम");
-            if (tvTrafficPoliceTitle != null) tvTrafficPoliceTitle.setText("ट्रैफिक पुलिस के संकेत");
-            if (tvTrafficPoliceSub != null) tvTrafficPoliceSub.setText("हाथ द्वारा यातायात नियंत्रण के संकेत");
-        } else {
-            if (tvHeaderTitle != null) tvHeaderTitle.setText("RTO Symbols");
-            if (tvMandatoryTitle != null) tvMandatoryTitle.setText("Mandatory");
-            if (tvMandatorySub != null) tvMandatorySub.setText("Compulsory traffic signs");
-            if (tvCautionaryTitle != null) tvCautionaryTitle.setText("Cautionary");
-            if (tvCautionarySub != null) tvCautionarySub.setText("Warning & caution alerts");
-            if (tvInformatoryTitle != null) tvInformatoryTitle.setText("Informatory");
-            if (tvInformatorySub != null) tvInformatorySub.setText("Directions, parking & facilities");
-            if (tvRoadSignalsTitle != null) tvRoadSignalsTitle.setText("Road & Signals");
-            if (tvRoadSignalsSub != null) tvRoadSignalsSub.setText("Lane markings & traffic signals");
-            if (tvDrivingRulesTitle != null) tvDrivingRulesTitle.setText("Driving Rules");
-            if (tvDrivingRulesSub != null) tvDrivingRulesSub.setText("Driver hand signals & safety rules");
-            if (tvTrafficPoliceTitle != null) tvTrafficPoliceTitle.setText("Traffic Police Signals");
-            if (tvTrafficPoliceSub != null) tvTrafficPoliceSub.setText("Manual traffic control gestures");
-        }
+        private void updateUiLanguage() {
+        if (tvHeaderTitle != null) tvHeaderTitle.setText(Task_SymbolDataProvider.getCategoryTitle("Header", str_language));
+        if (tvMandatoryTitle != null) tvMandatoryTitle.setText(Task_SymbolDataProvider.getCategoryTitle("Mandatory", str_language));
+        if (tvMandatorySub != null) tvMandatorySub.setText(Task_SymbolDataProvider.getCategorySubtitle("Mandatory", str_language));
+        if (tvCautionaryTitle != null) tvCautionaryTitle.setText(Task_SymbolDataProvider.getCategoryTitle("Cautionary", str_language));
+        if (tvCautionarySub != null) tvCautionarySub.setText(Task_SymbolDataProvider.getCategorySubtitle("Cautionary", str_language));
+        if (tvInformatoryTitle != null) tvInformatoryTitle.setText(Task_SymbolDataProvider.getCategoryTitle("Informatory", str_language));
+        if (tvInformatorySub != null) tvInformatorySub.setText(Task_SymbolDataProvider.getCategorySubtitle("Informatory", str_language));
+        if (tvRoadSignalsTitle != null) tvRoadSignalsTitle.setText(Task_SymbolDataProvider.getCategoryTitle("Road & Signals", str_language));
+        if (tvRoadSignalsSub != null) tvRoadSignalsSub.setText(Task_SymbolDataProvider.getCategorySubtitle("Road & Signals", str_language));
+        if (tvDrivingRulesTitle != null) tvDrivingRulesTitle.setText(Task_SymbolDataProvider.getCategoryTitle("Driving Rules", str_language));
+        if (tvDrivingRulesSub != null) tvDrivingRulesSub.setText(Task_SymbolDataProvider.getCategorySubtitle("Driving Rules", str_language));
+        if (tvTrafficPoliceTitle != null) tvTrafficPoliceTitle.setText(Task_SymbolDataProvider.getCategoryTitle("Traffic Police Signals", str_language));
+        if (tvTrafficPoliceSub != null) tvTrafficPoliceSub.setText(Task_SymbolDataProvider.getCategorySubtitle("Traffic Police Signals", str_language));
     }
 
     private void openDetail(String passValue) {
@@ -212,12 +147,16 @@ public class Task_SymbolActivity extends AllBaseActivity {
     protected void onResume() {
         super.onResume();
         if (!Task_TrafficSignsLimitManager.isUnlocked(this)) {
-            finish();
+            Task_TrafficSignsLimitManager.showUnlockDialog(this, str_language, () -> {
+                // Unlocked successfully, stay in activity
+            }, () -> {
+                finish();
+            });
         }
     }
 
     @Override
     public void onBackPressed() {
-        super.onBackPressed();
+        MyApplication.showInterstitialAd(this, () -> super.onBackPressed());
     }
 }

@@ -40,6 +40,7 @@ public class Task_FormsHubActivity extends AllBaseActivity {
     private LinearLayout ll_empty_state;
     private Task_FormsHubAdapter formsAdapter;
     private List<Task_FormModel> formsList;
+    private Dialog activeDetailsDialog;
 
     private TextView[] categoryChips;
     private String selectedCategory = "All";
@@ -127,6 +128,11 @@ public class Task_FormsHubActivity extends AllBaseActivity {
     }
 
     private void showFormDetailsDialog(Task_FormModel form) {
+        if (isFinishing() || isDestroyed()) return;
+        if (MyApplication.isFastDoubleClick(600)) return;
+        if (activeDetailsDialog != null && activeDetailsDialog.isShowing()) {
+            return;
+        }
         Dialog dialog = new Dialog(this);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setContentView(R.layout.dialog_form_details);
@@ -168,7 +174,24 @@ public class Task_FormsHubActivity extends AllBaseActivity {
             startActivity(Intent.createChooser(shareIntent, "Share " + form.getFormNumber() + " Info"));
         });
 
+        dialog.setOnDismissListener(d -> {
+            if (activeDetailsDialog == dialog) {
+                activeDetailsDialog = null;
+            }
+        });
+        activeDetailsDialog = dialog;
         dialog.show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (activeDetailsDialog != null && activeDetailsDialog.isShowing()) {
+            try {
+                activeDetailsDialog.dismiss();
+            } catch (Exception ignored) {}
+            activeDetailsDialog = null;
+        }
+        super.onDestroy();
     }
 
     private void setupSearch() {

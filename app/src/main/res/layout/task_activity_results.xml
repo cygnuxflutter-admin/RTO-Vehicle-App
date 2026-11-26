@@ -191,11 +191,25 @@
                     android:layout_height="wrap_content" />
             </RelativeLayout>
 
-            <Button
+            <!-- Retake / Retry Exam Button with Rewarded Ad -->
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/btnRetry"
+                style="@style/Widget.AppCompat.Button.Borderless"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_exam_reward_btn"
+                android:fontFamily="@font/task_roboto_bold"
+                android:text="🔄 Retake Exam 🎬"
+                android:textColor="@color/white"
+                android:textSize="16sp" />
+
+            <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnViewResult"
                 style="@style/Widget.AppCompat.Button.Borderless"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
+                android:layout_marginTop="10dp"
                 android:background="@drawable/bg_exam_start_btn"
                 android:fontFamily="@font/task_roboto_bold"
                 android:text="See Answers"
@@ -207,7 +221,7 @@
                 android:id="@+id/btnHome"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="10dp"
                 android:background="@drawable/bg_outline_btn_blue"
                 android:fontFamily="@font/task_roboto_bold"
                 android:text="Back to Home"

@@ -10,6 +10,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.viewpager.widget.ViewPager;
 
+import com.vehicle.information.trending.rtoexam.rto.MyApplication;
 import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_Adapter.Task_PagerAdapter;
 import com.vehicle.information.trending.rtoexam.rto.Task_Fragment.Task_QuestFragment;
@@ -26,6 +27,8 @@ public class Task_SelectExamsPrepareActivity extends AllBaseActivity implements 
     TextView tvHeaderTitle;
     TextView tvTabQuestions;
     TextView tvTabSigns;
+    Task_QuestFragment questFragment;
+    Task_SignFragment signFragment;
 
     @Override
     public void onPageScrollStateChanged(int state) {
@@ -81,6 +84,22 @@ public class Task_SelectExamsPrepareActivity extends AllBaseActivity implements 
             if (this.tvHeaderTitle != null) this.tvHeaderTitle.setText("परीक्षा की तैयारी");
             if (this.tvTabQuestions != null) this.tvTabQuestions.setText("प्रश्न");
             if (this.tvTabSigns != null) this.tvTabSigns.setText("प्रतीक");
+        } else if (this.str_language.equalsIgnoreCase("marathi")) {
+            if (this.tvHeaderTitle != null) this.tvHeaderTitle.setText("परीक्षेची तयारी");
+            if (this.tvTabQuestions != null) this.tvTabQuestions.setText("प्रश्न");
+            if (this.tvTabSigns != null) this.tvTabSigns.setText("चिन्हे");
+        } else if (this.str_language.equalsIgnoreCase("kannada")) {
+            if (this.tvHeaderTitle != null) this.tvHeaderTitle.setText("ಪರೀಕ್ಷೆಯ ತಯಾರಿ");
+            if (this.tvTabQuestions != null) this.tvTabQuestions.setText("ಪ್ರಶ್ನೆಗಳು");
+            if (this.tvTabSigns != null) this.tvTabSigns.setText("ಚಿಹ್ನೆಗಳು");
+        } else if (this.str_language.equalsIgnoreCase("telugu")) {
+            if (this.tvHeaderTitle != null) this.tvHeaderTitle.setText("పరీక్ష తయారీ");
+            if (this.tvTabQuestions != null) this.tvTabQuestions.setText("ప్రశ్నలు");
+            if (this.tvTabSigns != null) this.tvTabSigns.setText("చిహ్నాలు");
+        } else if (this.str_language.equalsIgnoreCase("tamil")) {
+            if (this.tvHeaderTitle != null) this.tvHeaderTitle.setText("தேர்வு தயாரிப்பு");
+            if (this.tvTabQuestions != null) this.tvTabQuestions.setText("கேள்விகள்");
+            if (this.tvTabSigns != null) this.tvTabSigns.setText("குறியீடுகள்");
         } else {
             if (this.tvHeaderTitle != null) this.tvHeaderTitle.setText("Exam Preparation");
             if (this.tvTabQuestions != null) this.tvTabQuestions.setText("Questions");
@@ -99,6 +118,12 @@ public class Task_SelectExamsPrepareActivity extends AllBaseActivity implements 
 
     private void selectTab(int position) {
         if (position == 0) {
+            if (this.questFragment != null) {
+                this.questFragment.setPageVisible(true);
+            }
+            if (this.signFragment != null) {
+                this.signFragment.setPageVisible(false);
+            }
             if (this.tvTabQuestions != null) {
                 this.tvTabQuestions.setBackgroundResource(R.drawable.bg_tab_selected);
                 this.tvTabQuestions.setTextColor(Color.WHITE);
@@ -108,6 +133,12 @@ public class Task_SelectExamsPrepareActivity extends AllBaseActivity implements 
                 this.tvTabSigns.setTextColor(Color.parseColor("#64748B"));
             }
         } else {
+            if (this.questFragment != null) {
+                this.questFragment.setPageVisible(false);
+            }
+            if (this.signFragment != null) {
+                this.signFragment.setPageVisible(true);
+            }
             if (this.tvTabSigns != null) {
                 this.tvTabSigns.setBackgroundResource(R.drawable.bg_tab_selected);
                 this.tvTabSigns.setTextColor(Color.WHITE);
@@ -121,13 +152,15 @@ public class Task_SelectExamsPrepareActivity extends AllBaseActivity implements 
 
     private void addPages() {
         Task_PagerAdapter m_rtoTaskPagerAdapter = new Task_PagerAdapter(getSupportFragmentManager());
-        m_rtoTaskPagerAdapter.addFragment(new Task_QuestFragment(this.str_language));
-        m_rtoTaskPagerAdapter.addFragment(new Task_SignFragment(this.str_language));
+        this.questFragment = new Task_QuestFragment(this.str_language);
+        this.signFragment = new Task_SignFragment(this.str_language);
+        m_rtoTaskPagerAdapter.addFragment(this.questFragment);
+        m_rtoTaskPagerAdapter.addFragment(this.signFragment);
         this.vp.setAdapter(m_rtoTaskPagerAdapter);
     }
 
     @Override
     public void onBackPressed() {
-        super.onBackPressed();
+        MyApplication.showInterstitialAd(this, () -> super.onBackPressed());
     }
 }

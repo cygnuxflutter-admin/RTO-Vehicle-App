@@ -21,7 +21,9 @@ import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_Adapter.Task_FuelCityAdapter;
 import com.vehicle.information.trending.rtoexam.rto.Task_Extra.Task_Constant;
 import com.vehicle.information.trending.rtoexam.rto.Task_Model.Task_StateListModel;
+import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_LoadAds;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_NativeAdUtil;
+import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_NetworkUtils;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
 
@@ -97,7 +99,7 @@ public class Task_FuelCityActivity extends AllBaseActivity {
         adapter = new Task_FuelCityAdapter(this, currentDisplayList, this::onItemClicked);
         recyclerView.setAdapter(adapter);
 
-
+        loadBannerAd();
 
         showStateList();
 
@@ -227,7 +229,7 @@ public class Task_FuelCityActivity extends AllBaseActivity {
         }
 
         if (adapter != null) {
-            adapter.setFilteredList(filtered);
+            adapter.setFilteredList(filtered, !trimmed.isEmpty());
         }
     }
 
@@ -279,6 +281,23 @@ public class Task_FuelCityActivity extends AllBaseActivity {
 
             stateCityMap.put(stateName, cityList);
             stateList.add(new Task_StateListModel(stateName, "STATE", cityList.size() + " cities available", true));
+        }
+    }
+
+    private void loadBannerAd() {
+        RelativeLayout rlBannerAd = findViewById(R.id.rl_banner_ad);
+        if (rlBannerAd == null) return;
+
+        Task_RemoteConfigManager rc = Task_RemoteConfigManager.getInstance(this);
+        if (rc.isBannerAdEnabled(this) && Task_NetworkUtils.isNetworkAvailable(this)) {
+            rlBannerAd.setVisibility(View.VISIBLE);
+            if (rc.isCollapsibleBannerEnabled(this)) {
+                Task_LoadAds.loadCollapsibleBanner(this, "bottom", rlBannerAd);
+            } else {
+                Task_LoadAds.loadAdmobBannerAd(this, rlBannerAd);
+            }
+        } else {
+            rlBannerAd.setVisibility(View.GONE);
         }
     }
 }

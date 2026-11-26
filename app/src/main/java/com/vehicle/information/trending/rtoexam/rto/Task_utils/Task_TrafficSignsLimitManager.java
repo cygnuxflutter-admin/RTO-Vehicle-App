@@ -36,6 +36,13 @@ public class Task_TrafficSignsLimitManager {
             return true;
         }
 
+        // Remote Config module toggle check
+        com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager rc =
+                com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager.getInstance(context);
+        if (!rc.isAdsGloballyEnabled() || !rc.isRewardAdGloballyEnabled() || !rc.isRewardModuleEnabled("traffic_signs")) {
+            return true;
+        }
+
         long lastUnlockTime = pref.getLong(KEY_SIGNS_UNLOCK_TIME);
         if (lastUnlockTime <= 0) {
             return false;
@@ -115,6 +122,10 @@ public class Task_TrafficSignsLimitManager {
      * Shows the 24-hour unlock dialog prompting the user to watch a rewarded video ad.
      */
     public static void showUnlockDialog(final Activity activity, final String language, final Runnable onUnlocked) {
+        showUnlockDialog(activity, language, onUnlocked, null);
+    }
+
+    public static void showUnlockDialog(final Activity activity, final String language, final Runnable onUnlocked, final Runnable onDismiss) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
             return;
         }
@@ -205,6 +216,9 @@ public class Task_TrafficSignsLimitManager {
                                 cancelMsg = "⚠️ You must watch the complete video ad to unlock Traffic Signs.";
                             }
                             Toast.makeText(activity, cancelMsg, Toast.LENGTH_LONG).show();
+                            if (onDismiss != null) {
+                                onDismiss.run();
+                            }
                         }
                     }
 
@@ -221,18 +235,31 @@ public class Task_TrafficSignsLimitManager {
                             failMsg = "Video ad could not be loaded. Please try again later.";
                         }
                         Toast.makeText(activity, failMsg, Toast.LENGTH_SHORT).show();
-                    recordUnlocked(activity);
-                    if (onUnlocked != null) {
-                        onUnlocked.run();
-                    }
+                        recordUnlocked(activity);
+                        if (onUnlocked != null) {
+                            onUnlocked.run();
+                        }
                     }
                 });
             });
         }
 
         if (btnCancel != null) {
-            btnCancel.setOnClickListener(v -> { Task_AnalyticsManager.getInstance(activity).trackRewardPopupDismissed("traffic_signs_unlock", "signs_dialog"); dialog.dismiss(); });
+            btnCancel.setOnClickListener(v -> {
+                Task_AnalyticsManager.getInstance(activity).trackRewardPopupDismissed("traffic_signs_unlock", "signs_dialog");
+                dialog.dismiss();
+                if (onDismiss != null) {
+                    onDismiss.run();
+                }
+            });
         }
+
+        dialog.setOnCancelListener(d -> {
+            Task_AnalyticsManager.getInstance(activity).trackRewardPopupDismissed("traffic_signs_unlock", "signs_dialog");
+            if (onDismiss != null) {
+                onDismiss.run();
+            }
+        });
 
         Task_AnalyticsManager.getInstance(activity).trackRewardPopupShown("traffic_signs_unlock", "signs_dialog");
         dialog.show();

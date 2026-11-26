@@ -34,6 +34,7 @@ public class AllBaseActivity extends AppCompatActivity {
     private AlertDialog mInternetDialog;
     private Dialog mAdBlockDialog;
     private boolean mIsAdBlockChecking = false;
+    private boolean mPendingAdBlockRecheck = false;
 
     public static boolean getConnectivityStatus(Context context) {
         if (context == null) return true;
@@ -97,8 +98,10 @@ public class AllBaseActivity extends AppCompatActivity {
                 if (mInternetDialog != null && mInternetDialog.isShowing()) {
                     mInternetDialog.dismiss();
                 }
-                // Check if Ad Blocker or Private DNS is active
-                checkAdBlockStatus(false);
+                // Check if Ad Blocker or Private DNS is active (force fresh check if returning from Settings)
+                boolean forceRecheck = mPendingAdBlockRecheck;
+                mPendingAdBlockRecheck = false;
+                checkAdBlockStatus(forceRecheck);
             }
 
             BroadcastReceiver broadcastReceiver = new BroadcastReceiver() {
@@ -138,6 +141,12 @@ public class AllBaseActivity extends AppCompatActivity {
      */
     public void checkAdBlockStatus(boolean force) {
         if (isFinishing() || isDestroyed()) return;
+        com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager rc =
+                com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager.getInstance(this);
+        if (!rc.isAdsGloballyEnabled() || !rc.isAdBlockDetectionEnabled()) {
+            dismissAdBlockDialog();
+            return;
+        }
         Task_AdBlockDetector.checkAdBlocker(this, force, isBlocked -> {
             if (isFinishing() || isDestroyed()) return;
             if (isBlocked) {
@@ -153,6 +162,12 @@ public class AllBaseActivity extends AppCompatActivity {
      */
     public void showAdBlockDialog() {
         if (isFinishing() || isDestroyed()) return;
+        com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager rc =
+                com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager.getInstance(this);
+        if (!rc.isAdsGloballyEnabled() || !rc.isAdBlockDetectionEnabled()) {
+            dismissAdBlockDialog();
+            return;
+        }
         try {
             if (mAdBlockDialog == null) {
                 mAdBlockDialog = new Dialog(this);
@@ -168,7 +183,11 @@ public class AllBaseActivity extends AppCompatActivity {
                 // Primary Action: Open Settings
                 TextView btnOpenSettings = mAdBlockDialog.findViewById(R.id.btn_open_settings);
                 if (btnOpenSettings != null) {
-                    btnOpenSettings.setOnClickListener(v -> Task_AdBlockDetector.openDnsSettings(AllBaseActivity.this));
+                    btnOpenSettings.setOnClickListener(v -> {
+                        mPendingAdBlockRecheck = true;
+                        Task_AdBlockDetector.clearCache();
+                        Task_AdBlockDetector.openDnsSettings(AllBaseActivity.this);
+                    });
                 }
 
                 // Secondary Action: Check Again with Progress Feedback
@@ -254,6 +273,10 @@ public class AllBaseActivity extends AppCompatActivity {
             finishAffinity();
             return;
         }
+        if (com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_LoadAds.isScreenLocked(this)) {
+            Log.d("FIREBASE_ADS", "Back navigation paused while banner ad is loading (max 3s)");
+            return;
+        }
         try {
             GlobalTracker.from(this).logNavigationBack(getScreenTrackingName(), "system_back");
         } catch (Exception e) {
@@ -297,7 +320,7 @@ public class AllBaseActivity extends AppCompatActivity {
                     com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_AppOpenManager.setReturningFromIntent(true);
                 } else if (intent.getAction() != null && !intent.getAction().startsWith(getPackageName())) {
                     String action = intent.getAction();
-                    if (action.startsWith("android.intent.action.") || action.equals(Intent.ACTION_VIEW) || action.equals(Intent.ACTION_SEND) || action.equals(Intent.ACTION_PICK) || action.equals(Intent.ACTION_GET_CONTENT)) {
+                    if (action.startsWith("android.intent.action.") || action.startsWith("android.settings.") || action.equals(Intent.ACTION_VIEW) || action.equals(Intent.ACTION_SEND) || action.equals(Intent.ACTION_PICK) || action.equals(Intent.ACTION_GET_CONTENT)) {
                         com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_AppOpenManager.setReturningFromIntent(true);
                     }
                 }

@@ -16,8 +16,10 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.vehicle.information.trending.rtoexam.rto.MyApplication;
 import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_LoadAds;
+import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_NetworkUtils;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
 
@@ -47,16 +49,7 @@ public class Task_DetailActivity extends AllBaseActivity {
             this.ruleTitle = titleExtra;
         }
 
-        RelativeLayout rl_ad = this.findViewById(R.id.rl_ad);
-        if (Task_NetworkUtils.isNetworkAvailable(this)) {
-            Task_PreferenceClass taskPreferenceClass = new Task_PreferenceClass(this);
-            if (taskPreferenceClass.getInt("BannerAdShow") == 1 && !"Privacy Policy".equals(this.ruleTitle)) {
-                Task_LoadAds.loadAdmobBannerAd(this, rl_ad);
-            } else {
-                rl_ad.setVisibility(View.GONE);
-                findViewById(R.id.rlBanner).setVisibility(View.GONE);
-            }
-        }
+        loadBannerAd();
 
         iv_back = findViewById(R.id.iv_back);
         iv_share_rule = findViewById(R.id.iv_share_rule);
@@ -189,9 +182,39 @@ public class Task_DetailActivity extends AllBaseActivity {
         startActivity(Intent.createChooser(shareIntent, "Share Rule"));
     }
 
+    private void loadBannerAd() {
+        if ("Privacy Policy".equals(this.ruleTitle)) {
+            View rlBanner = findViewById(R.id.rlBanner);
+            if (rlBanner != null) rlBanner.setVisibility(View.GONE);
+            return;
+        }
+        RelativeLayout rl_ad = findViewById(R.id.rl_ad);
+        View rlBanner = findViewById(R.id.rlBanner);
+        if (rl_ad == null) return;
+
+        Task_RemoteConfigManager rc = Task_RemoteConfigManager.getInstance(this);
+        if (!rc.isBannerAdEnabled(this)) {
+            rl_ad.removeAllViews();
+            rl_ad.setVisibility(View.GONE);
+            if (rlBanner != null) rlBanner.setVisibility(View.GONE);
+        } else if (rc.isCollapsibleBannerEnabled(this)) {
+            if (rlBanner != null) rlBanner.setVisibility(View.VISIBLE);
+            rl_ad.setVisibility(View.VISIBLE);
+            Task_LoadAds.loadCollapsibleBanner(this, "bottom", rl_ad);
+        } else {
+            if (rlBanner != null) rlBanner.setVisibility(View.VISIBLE);
+            rl_ad.setVisibility(View.VISIBLE);
+            Task_LoadAds.loadAdmobBannerAd(this, rl_ad);
+        }
+    }
+
     @Override
     public void onBackPressed() {
-        super.onBackPressed();
+        if ("Privacy Policy".equals(this.ruleTitle)) {
+            super.onBackPressed();
+            return;
+        }
+        MyApplication.showInterstitialAd(this, () -> super.onBackPressed());
     }
 }
 

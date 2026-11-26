@@ -62,6 +62,7 @@ public class Task_AnticipationActivity extends AllBaseActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().setBackgroundDrawableResource(R.color.theme_bg);
         setContentView(R.layout.task_activity_anticipation);
 
         if (getIntent() != null) {
@@ -351,17 +352,9 @@ public class Task_AnticipationActivity extends AllBaseActivity {
 
 
 
-            Task_PreferenceClass pref = new Task_PreferenceClass(Task_AnticipationActivity.this);
-            Intent intent;
-            // Onboarding is strictly ONE TIME ONLY upon initial install
-            if (pref.isFirstTimeLaunch()) {
-                pref.setFirstTimeLaunch(false);
-                intent = new Intent(Task_AnticipationActivity.this, Task_OnboardingActivity.class);
-            } else {
-                intent = new Intent(Task_AnticipationActivity.this, Task_StartActivity.class);
-            }
+            Intent intent = new Intent(Task_AnticipationActivity.this, Task_StartActivity.class);
             startActivity(intent);
-            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+            overridePendingTransition(R.anim.task_fade_in, R.anim.task_stay_still);
             finish();
         }, 250);
     }

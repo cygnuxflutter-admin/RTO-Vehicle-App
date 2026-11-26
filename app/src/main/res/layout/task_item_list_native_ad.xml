@@ -12,4 +12,33 @@
         android:layout_height="wrap_content"
         android:minHeight="85dp" />
 
+    <LinearLayout
+        android:id="@+id/layout_next_loader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone"
+        android:paddingTop="12dp"
+        android:paddingBottom="16dp"
+        android:layout_marginTop="6dp">
+
+        <ProgressBar
+            android:id="@+id/pb_next_questions"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:indeterminateTint="#2563EB" />
+
+        <TextView
+            android:id="@+id/tv_loading_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="Loading more..."
+            android:textColor="#475569"
+            android:textSize="13sp"
+            android:fontFamily="sans-serif-medium" />
+    </LinearLayout>
+
 </LinearLayout>

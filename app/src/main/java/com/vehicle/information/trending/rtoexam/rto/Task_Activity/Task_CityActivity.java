@@ -126,7 +126,7 @@ public class Task_CityActivity extends AllBaseActivity {
 
     @Override
     public void onBackPressed() {
-        super.onBackPressed();
+        MyApplication.showInterstitialAd(this, () -> super.onBackPressed());
     }
 
     private void fill_category(String str) {

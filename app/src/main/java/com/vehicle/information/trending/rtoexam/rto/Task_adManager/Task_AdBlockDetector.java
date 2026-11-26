@@ -384,28 +384,38 @@ public class Task_AdBlockDetector {
      */
     public static void openDnsSettings(Context context) {
         if (context == null) return;
-        Intent intent;
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                intent = new Intent("android.settings.NETWORK_PROVIDER_SETTINGS");
-                if (intent.resolveActivity(context.getPackageManager()) == null) {
-                    intent = new Intent(Settings.ACTION_WIRELESS_SETTINGS);
-                }
-            } else {
-                intent = new Intent(Settings.ACTION_WIRELESS_SETTINGS);
-            }
-            if (intent.resolveActivity(context.getPackageManager()) == null) {
-                intent = new Intent(Settings.ACTION_SETTINGS);
-            }
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            context.startActivity(intent);
-        } catch (Exception e) {
+        java.util.List<String> actions = new java.util.ArrayList<>();
+        if (isVpnAdBlockerActive(context)) {
+            actions.add("android.settings.VPN_SETTINGS");
+        }
+        actions.add(Settings.ACTION_WIRELESS_SETTINGS);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            actions.add("android.settings.NETWORK_PROVIDER_SETTINGS");
+        }
+        actions.add(Settings.ACTION_WIFI_SETTINGS);
+        actions.add(Settings.ACTION_SETTINGS);
+
+        boolean isActivityContext = context instanceof android.app.Activity;
+        for (String action : actions) {
             try {
-                Intent fallback = new Intent(Settings.ACTION_SETTINGS);
-                fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                context.startActivity(fallback);
-            } catch (Exception ignored) {
+                Intent intent = new Intent(action);
+                if (!isActivityContext) {
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                }
+                context.startActivity(intent);
+                return;
+            } catch (Exception e) {
+                Log.w(TAG, "Failed to open settings action " + action + ": " + e.getMessage());
             }
+        }
+
+        // Last resort with NEW_TASK flag in case Activity context rejected direct launch
+        try {
+            Intent fallback = new Intent(Settings.ACTION_SETTINGS);
+            fallback.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            context.startActivity(fallback);
+        } catch (Exception e) {
+            Log.e(TAG, "Failed to open fallback system settings: " + e.getMessage());
         }
     }
 

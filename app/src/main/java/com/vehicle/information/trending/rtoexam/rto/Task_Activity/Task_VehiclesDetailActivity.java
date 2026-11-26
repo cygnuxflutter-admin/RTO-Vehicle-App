@@ -7,9 +7,11 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.vehicle.information.trending.rtoexam.rto.MyApplication;
 import com.vehicle.information.trending.rtoexam.rto.Task_Model.Task_VehiclseDetailRespondModel;
 import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_LoadAds;
+import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_NetworkUtils;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
 
@@ -52,18 +54,7 @@ public class Task_VehiclesDetailActivity extends AllBaseActivity {
     public void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         setContentView(R.layout.task_activity_vehicles_details);
-       //AdsManager.getInstance().loadBanner(this);
-
-        RelativeLayout rl_ad = this.findViewById(R.id.rl_ad);
-        if (Task_NetworkUtils.isNetworkAvailable(this)) {
-            Task_PreferenceClass taskPreferenceClass = new Task_PreferenceClass(this);
-            if (taskPreferenceClass.getInt("BannerAdShow") == 1){
-                Task_LoadAds.loadAdmobBannerAd(this, rl_ad);
-            } else {
-                rl_ad.setVisibility(View.GONE);
-            findViewById(R.id.rlBanner).setVisibility(View.GONE);
-            }
-        }
+        loadBannerAd();
 
 
         ((ImageView) findViewById(R.id.iv_back)).setOnClickListener(new View.OnClickListener() {
@@ -187,6 +178,27 @@ public class Task_VehiclesDetailActivity extends AllBaseActivity {
 
     @Override
     public void onBackPressed() {
-        super.onBackPressed();
+        MyApplication.showInterstitialAd(this, () -> super.onBackPressed());
+    }
+
+    private void loadBannerAd() {
+        RelativeLayout rl_ad = findViewById(R.id.rl_ad);
+        View rlBanner = findViewById(R.id.rlBanner);
+        if (rl_ad == null) return;
+
+        Task_RemoteConfigManager rc = Task_RemoteConfigManager.getInstance(this);
+        if (rc.isBannerAdEnabled(this) && Task_NetworkUtils.isNetworkAvailable(this)) {
+            if (rlBanner != null) rlBanner.setVisibility(View.VISIBLE);
+            rl_ad.setVisibility(View.VISIBLE);
+
+            if (rc.isCollapsibleBannerEnabled(this)) {
+                Task_LoadAds.loadCollapsibleBanner(this, "bottom", rl_ad);
+            } else {
+                Task_LoadAds.loadAdmobBannerAd(this, rl_ad);
+            }
+        } else {
+            rl_ad.setVisibility(View.GONE);
+            if (rlBanner != null) rlBanner.setVisibility(View.GONE);
+        }
     }
 }

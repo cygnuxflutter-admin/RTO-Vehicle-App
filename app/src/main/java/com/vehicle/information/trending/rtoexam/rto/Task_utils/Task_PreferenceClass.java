@@ -37,6 +37,28 @@ public class Task_PreferenceClass {
         }
     }
 
+    private static final String PREF_USER_APP_OPEN_COUNT = "user_app_open_count";
+
+    public int getUserAppOpenCount() {
+        if (prefs == null) return 1;
+        return prefs.getInt(PREF_USER_APP_OPEN_COUNT, 1);
+    }
+
+    public int incrementUserAppOpenCount() {
+        if (prefs == null) return 1;
+        int current = prefs.getInt(PREF_USER_APP_OPEN_COUNT, 0);
+        int updated = current + 1;
+        prefs.edit().putInt(PREF_USER_APP_OPEN_COUNT, updated).commit();
+        return updated;
+    }
+
+    public int getUserVisitTier() {
+        int count = getUserAppOpenCount();
+        if (count <= 1) return 1;
+        if (count == 2) return 2;
+        return 3;
+    }
+
     public void setDataType(String type, String value) {
         prefs.edit().putString(type, value).apply();
     }
@@ -63,9 +85,11 @@ public class Task_PreferenceClass {
                     case "AdxBannerAdunitID":
                     case "AdxBannerUnitID":
                         return "ca-app-pub-3940256099942544/6300978111";
+                    case "app_open_ad":
                     case "GoogleAppopenAd":
                     case "AdxAppOpenID":
                         return "ca-app-pub-3940256099942544/9257395921";
+                    case "interstitial_ad":
                     case "GoogleInterstitialAd":
                     case "GoogleInterstialRewardAd":
                     case "AdxInterstitalAdunitID":
@@ -122,17 +146,48 @@ public class Task_PreferenceClass {
         return false;
     }
 
+    public void setBoolean(String type, boolean value) {
+        if (prefs != null) {
+            prefs.edit().putBoolean(type, value).apply();
+        }
+    }
+
+    public boolean getBoolean(String type, boolean def) {
+        if (prefs != null) {
+            return prefs.getBoolean(type, def);
+        }
+        return def;
+    }
+
     public void setAdsStatus(String type, int value) {
         prefs.edit().putInt(type, value).apply();
     }
 
     public int getAdsStatus(String type) {
-        if (context != null) {
+        if ("NativeAdIntervalCount".equals(type)) {
+            return prefs != null ? prefs.getInt(type, 4) : 4;
+        }
+        if ("FreeQuestionsCount".equals(type)) {
+            return prefs != null ? prefs.getInt(type, 20) : 20;
+        }
+        if ("FreeSignsCount".equals(type)) {
+            return prefs != null ? prefs.getInt(type, 8) : 8;
+        }
+        if ("RewardUnlockEnabled".equals(type)) {
+            return prefs != null ? prefs.getInt(type, 1) : 1;
+        }
+        if ("search_interstitial_count".equals(type)) {
+            return prefs != null ? prefs.getInt(type, 3) : 3;
+        }
+        if ("native_show_shimmer_on_fail".equals(type)) {
+            return prefs != null ? prefs.getInt(type, 0) : 0;
+        }
+        if (context != null && ("InerstialClickCount".equals(type) || "interstitial_count".equals(type) || "EditScreenAdCount".equals(type))) {
             Task_RemoteConfigManager rc = Task_RemoteConfigManager.getInstance(context);
-            if (!rc.isAdsGloballyEnabled()) {
-                return 0; // Master kill switch: 0 clicks disables all interstitial ads
-            }
-            if ("InerstialClickCount".equals(type) || "interstitial_count".equals(type) || "EditScreenAdCount".equals(type)) {
+            if (rc != null) {
+                if (!rc.isAdsGloballyEnabled()) {
+                    return 0; // Master kill switch: 0 clicks disables all interstitial ads
+                }
                 if (context instanceof Activity) {
                     return rc.isInterstitialAdEnabled((Activity) context) ? rc.getInterstitialClickCount((Activity) context) : 0;
                 }
@@ -140,27 +195,9 @@ public class Task_PreferenceClass {
             }
         }
         if ("InerstialClickCount".equals(type) || "interstitial_count".equals(type) || "EditScreenAdCount".equals(type)) {
-            return prefs.getInt("interstitial_count", prefs.getInt("InerstialClickCount", 4));
+            return prefs != null ? prefs.getInt("interstitial_count", prefs.getInt("InerstialClickCount", 4)) : 4;
         }
-        if ("search_interstitial_count".equals(type)) {
-            return prefs.getInt(type, 3);
-        }
-        if ("native_show_shimmer_on_fail".equals(type)) {
-            return prefs.getInt(type, 0);
-        }
-        if ("NativeAdIntervalCount".equals(type)) {
-            return prefs.getInt(type, 10);
-        }
-        if ("FreeQuestionsCount".equals(type)) {
-            return prefs.getInt(type, 20);
-        }
-        if ("FreeSignsCount".equals(type)) {
-            return prefs.getInt(type, 8);
-        }
-        if ("RewardUnlockEnabled".equals(type)) {
-            return prefs.getInt(type, 1);
-        }
-        return prefs.getInt(type, 1);
+        return prefs != null ? prefs.getInt(type, 1) : 1;
     }
 
     public void setInt(String type, int value) {
@@ -172,6 +209,10 @@ public class Task_PreferenceClass {
     }
 
     public int getInt(String type, int def) {
+        if ("NativeAdIntervalCount".equals(type) || "QuestionsNativeInterval".equals(type) ||
+            "SymbolsNativeInterval".equals(type) || "FuelNativeInterval".equals(type)) {
+            return prefs != null ? prefs.getInt(type, def) : def;
+        }
         if (context != null) {
             Task_RemoteConfigManager rc = Task_RemoteConfigManager.getInstance(context);
             if (!rc.isAdsGloballyEnabled()) {

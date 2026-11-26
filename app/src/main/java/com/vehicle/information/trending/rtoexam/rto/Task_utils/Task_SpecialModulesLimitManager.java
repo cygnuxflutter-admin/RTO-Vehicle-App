@@ -42,6 +42,13 @@ public class Task_SpecialModulesLimitManager {
             return true;
         }
 
+        // Remote Config module toggle check
+        com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager rc =
+                com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager.getInstance(context);
+        if (!rc.isAdsGloballyEnabled() || !rc.isRewardAdGloballyEnabled() || (moduleKey != null && !rc.isRewardModuleEnabled(moduleKey))) {
+            return true;
+        }
+
         long now = System.currentTimeMillis();
 
         // 1. Check if all special modules unlocked

@@ -134,4 +134,12 @@
         android:paddingEnd="14dp"
         android:paddingBottom="8dp"
         android:scrollbars="none" />
+
+    <!-- Bottom Banner / Collapsible Banner Container -->
+    <RelativeLayout
+        android:id="@+id/rl_banner_ad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:visibility="gone" />
 </LinearLayout>

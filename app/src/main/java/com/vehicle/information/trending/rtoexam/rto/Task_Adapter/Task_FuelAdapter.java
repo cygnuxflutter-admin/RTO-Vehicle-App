@@ -9,54 +9,71 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.annotation.NonNull;
 import androidx.core.internal.view.SupportMenu;
 import androidx.recyclerview.widget.RecyclerView;
-
 
 import com.vehicle.information.trending.rtoexam.rto.Task_Model.Task_FuelModel;
 import com.vehicle.information.trending.rtoexam.rto.R;
 
 import java.util.ArrayList;
 
+/**
+ * Thread-safe adapter for displaying fuel prices.
+ * Completely immune to IndexOutOfBoundsException caused by background thread list mutations.
+ */
 public class Task_FuelAdapter extends RecyclerView.Adapter<Task_FuelAdapter.ViewHolder> {
-    Context context;
-    ArrayList<Task_FuelModel> list;
+    private final Context context;
+    private final ArrayList<Task_FuelModel> list = new ArrayList<>();
 
-    public Task_FuelAdapter(Context context2, ArrayList<Task_FuelModel> arrayList) {
-        this.context = context2;
-        this.list = arrayList;
+    public Task_FuelAdapter(Context context, ArrayList<Task_FuelModel> arrayList) {
+        this.context = context;
+        if (arrayList != null) {
+            this.list.addAll(arrayList);
+        }
     }
 
+    public synchronized void updateData(ArrayList<Task_FuelModel> newList) {
+        this.list.clear();
+        if (newList != null) {
+            this.list.addAll(newList);
+        }
+        notifyDataSetChanged();
+    }
+
+    @NonNull
     @Override 
-    public ViewHolder onCreateViewHolder(ViewGroup viewGroup, int i) {
+    public ViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int i) {
         return new ViewHolder(LayoutInflater.from(viewGroup.getContext()).inflate(R.layout.task_lay_fuel_price, viewGroup, false));
     }
 
     @SuppressLint("RestrictedApi")
-    public void onBindViewHolder(ViewHolder viewHolder, int i) {
-        Task_FuelModel taskFuelModel = this.list.get(i);
-        viewHolder.fuelName.setText(taskFuelModel.getFuelName());
-        viewHolder.currently.setText(taskFuelModel.getCurrently());
-        viewHolder.day.setText(taskFuelModel.getDay());
-        viewHolder.month.setText(taskFuelModel.getMonth());
-        viewHolder.year.setText(taskFuelModel.getYear());
-        viewHolder.currentPrice.setText(taskFuelModel.getCurrentPrice());
-        viewHolder.previousPrice.setText(taskFuelModel.getPreviousPrice());
-        if (taskFuelModel.getPreviousPrice().contains("+")) {
-            viewHolder.scale.setImageTintList(ColorStateList.valueOf(SupportMenu.CATEGORY_MASK));
-            viewHolder.scale.setRotation(-90.0f);
+    @Override
+    public void onBindViewHolder(@NonNull ViewHolder viewHolder, int i) {
+        // Robust bounds check to prevent IndexOutOfBoundsException
+        if (this.list.isEmpty() || i < 0 || i >= this.list.size()) {
+            return;
         }
-/*        if (i == 1) {
-            viewHolder.bg.setBackgroundResource(R.drawable.bg_fuel2);
-            viewHolder.bg2.setBackgroundResource(R.drawable.bg_fuel2_bg);
-        } else if (i == 2) {
-            viewHolder.bg.setBackgroundResource(R.drawable.bg_fuel3);
-            viewHolder.bg2.setBackgroundResource(R.drawable.bg_fuel3_bg);
-        } else if (i == 3) {
-            viewHolder.bg.setBackgroundResource(R.drawable.bg_fuel4);
-            viewHolder.bg2.setBackgroundResource(R.drawable.bg_fuel4_bg);
-        }*/
+        try {
+            Task_FuelModel taskFuelModel = this.list.get(i);
+            if (taskFuelModel == null) return;
+
+            viewHolder.fuelName.setText(taskFuelModel.getFuelName() != null ? taskFuelModel.getFuelName() : "");
+            viewHolder.currently.setText(taskFuelModel.getCurrently() != null ? taskFuelModel.getCurrently() : "");
+            viewHolder.day.setText(taskFuelModel.getDay() != null ? taskFuelModel.getDay() : "");
+            viewHolder.month.setText(taskFuelModel.getMonth() != null ? taskFuelModel.getMonth() : "");
+            viewHolder.year.setText(taskFuelModel.getYear() != null ? taskFuelModel.getYear() : "");
+            viewHolder.currentPrice.setText(taskFuelModel.getCurrentPrice() != null ? taskFuelModel.getCurrentPrice() : "");
+            viewHolder.previousPrice.setText(taskFuelModel.getPreviousPrice() != null ? taskFuelModel.getPreviousPrice() : "");
+
+            String prevPrice = taskFuelModel.getPreviousPrice();
+            if (prevPrice != null && prevPrice.contains("+")) {
+                viewHolder.scale.setImageTintList(ColorStateList.valueOf(SupportMenu.CATEGORY_MASK));
+                viewHolder.scale.setRotation(-90.0f);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     @Override 

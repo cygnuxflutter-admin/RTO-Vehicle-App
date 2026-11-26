@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>All Document Reader (Neev) - Complete AdMob Architecture & Master Implementation Guide</title>
+<style>
+    @page {
+        size: A4;
+        margin: 18mm 16mm 18mm 16mm;
+        @bottom-right {
+            content: "Page " counter(page) " of " counter(pages);
+            font-size: 8pt;
+            color: #64748b;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+    }
+    
+    * {
+        box-sizing: border-box;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-size: 9.5pt;
+        line-height: 1.5;
+        color: #1e293b;
+        background-color: #ffffff;
+        margin: 0;
+        padding: 0;
+    }
+    
+    .cover {
+        background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%);
+        color: white;
+        padding: 32px 28px;
+        border-radius: 12px;
+        margin-bottom: 24px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    .cover h1 {
+        font-size: 20pt;
+        font-weight: 800;
+        margin: 0 0 8px 0;
+        letter-spacing: -0.5px;
+        line-height: 1.2;
+    }
+    
+    .cover .subtitle {
+        font-size: 11pt;
+        font-weight: 400;
+        color: #93c5fd;
+        margin: 0 0 16px 0;
+        line-height: 1.4;
+    }
+    
+    .cover-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+    }
+    
+    .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 8pt;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .badge-blue { background: rgba(255,255,255,0.2); color: #ffffff; border: 1px solid rgba(255,255,255,0.3); }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-purple { background: #f3e8ff; color: #6b21a8; }
+    
+    h2 {
+        font-size: 13pt;
+        font-weight: 700;
+        color: #0f172a;
+        border-bottom: 2px solid #2563eb;
+        padding-bottom: 5px;
+        margin-top: 24px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        page-break-after: avoid;
+    }
+    
+    h3 {
+        font-size: 11pt;
+        font-weight: 700;
+        color: #1e3a8a;
+        margin-top: 16px;
+        margin-bottom: 8px;
+        page-break-after: avoid;
+    }
+    
+    p {
+        margin: 0 0 10px 0;
+        color: #334155;
+    }
+    
+    .gujarati-note {
+        background-color: #f0fdf4;
+        border-left: 4px solid #16a34a;
+        padding: 10px 14px;
+        border-radius: 0 8px 8px 0;
+        margin: 14px 0;
+        font-size: 9pt;
+        color: #14532d;
+    }
+    
+    .callout-info {
+        background-color: #eff6ff;
+        border-left: 4px solid #2563eb;
+        padding: 10px 14px;
+        border-radius: 0 8px 8px 0;
+        margin: 14px 0;
+        font-size: 9pt;
+        color: #1e40af;
+    }
+    
+    .callout-warning {
+        background-color: #fffbeb;
+        border-left: 4px solid #f59e0b;
+        padding: 10px 14px;
+        border-radius: 0 8px 8px 0;
+        margin: 14px 0;
+        font-size: 9pt;
+        color: #92400e;
+    }
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 12px 0 18px 0;
+        font-size: 8.5pt;
+        page-break-inside: auto;
+    }
+    
+    tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+    }
+    
+    th {
+        background-color: #0f172a;
+        color: #ffffff;
+        font-weight: 600;
+        text-align: left;
+        padding: 8px 10px;
+        border: 1px solid #1e293b;
+    }
+    
+    td {
+        padding: 6px 10px;
+        border: 1px solid #e2e8f0;
+        color: #334155;
+        vertical-align: top;
+    }
+    
+    tr:nth-child(even) td {
+        background-color: #f8fafc;
+    }
+    
+    pre, code {
+        font-family: 'Consolas', 'Courier New', Courier, monospace;
+        font-size: 8pt;
+    }
+    
+    pre {
+        background-color: #0f172a;
+        color: #e2e8f0;
+        padding: 12px;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin: 10px 0;
+        line-height: 1.4;
+        border: 1px solid #334155;
+        page-break-inside: avoid;
+    }
+    
+    code.inline {
+        background-color: #f1f5f9;
+        color: #0f172a;
+        padding: 2px 5px;
+        border-radius: 4px;
+        border: 1px solid #cbd5e1;
+        font-size: 8pt;
+    }
+    
+    ul, ol {
+        margin: 0 0 12px 0;
+        padding-left: 20px;
+        color: #334155;
+    }
+    
+    li {
+        margin-bottom: 4px;
+    }
+    
+    .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin: 12px 0;
+    }
+    
+    .card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 12px 14px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    
+    .card h4 {
+        margin: 0 0 6px 0;
+        font-size: 9.5pt;
+        color: #1e3a8a;
+    }
+    
+    .page-break {
+        page-break-before: always;
+    }
+</style>
+</head>
+<body>
+
+<!-- COVER SECTION -->
+<div class="cover">
+    <h1>All Document Reader (Neev)</h1>
+    <div class="subtitle">Enterprise Zero-Waste AdMob Monetization Architecture & Implementation Blueprint</div>
+    <div style="font-size: 9pt; opacity: 0.9;">
+        Porting Proven High-eCPM Infrastructure from RTO Vehicle App to All Document Reader (44 Core Screens + 6 Modals)
+    </div>
+    <div class="cover-tags">
+        <span class="badge badge-blue">Production Ready</span>
+        <span class="badge badge-blue">Firebase Remote Config</span>
+        <span class="badge badge-blue">Multi-Tier System</span>
+        <span class="badge badge-blue">Zero Redundant Requests</span>
+        <span class="badge badge-blue">100% Policy Compliant</span>
+    </div>
+</div>
+
+<div class="gujarati-note">
+    <strong>ગુજરાતી સારાંશ (Gujarati Overview):</strong><br>
+    આ દસ્તાવેજમાં એન્ડ્રોઇડ એપ <strong>All Document Reader (Neev)</strong> ની તમામ ૪૪ સ્ક્રીન્સ માટે એક અત્યાધુનિક AdMob એડ સિસ્ટમનું બ્લૂપ્રિન્ટ આપવામાં આવ્યું છે. જેમ આપણી RTO એપમાં <strong>Remote Config JSON, 3 User Tiers, Smart Preload, Zero Duplicate Requests, Shimmer Skeleton, Fallback Lottie Loader, અને Smart Touch Gating</strong> સેટ કરેલું છે, તે જ સચોટ લોજિક અહીં તમામ પીડીએફ વ્યુઅર્સ, લિસ્ટ્સ, અને ટૂલ્સ માટે ડિઝાઇન કરવામાં આવ્યું છે.
+</div>
+
+<!-- SECTION 1: ARCHITECTURE OVERVIEW -->
+<h2>1. 🏛️ Core Architectural Tenets (શૂન્ય વેસ્ટેજ સિદ્ધાંતો)</h2>
+<p>This architecture is designed around high show-rates, maximum eCPM, and zero redundant ad requests. Every format adheres strictly to these seven core rules:</p>
+
+<div class="grid-2">
+    <div class="card">
+        <h4>1. Zero Redundant Requests</h4>
+        <p>Before any network call, guards verify if an ad is in-flight (<code>isLoading</code>) or valid in RAM cache (<code>isAdAvailable()</code>). Duplicate requests are 100% prevented.</p>
+    </div>
+    <div class="card">
+        <h4>2. 3-Tier User Segmentation</h4>
+        <p>Adapts frequency by user loyalty: Tier 1 (Launch 1-3: relaxed, high retention), Tier 2 (Launch 4-10: balanced), Tier 3 (Launch 11+: aggressive monetization).</p>
+    </div>
+    <div class="card">
+        <h4>3. Smart JIT Interstitial Preload</h4>
+        <p>Silently preloads at exactly <code>(targetInterval - 1)</code> clicks. On target click, presents from RAM cache with <strong>0ms latency</strong>, eliminating user wait times.</p>
+    </div>
+    <div class="card">
+        <h4>4. Fallback Lottie Loader</h4>
+        <p>If network latency causes a cache miss upon target click, displays an elegant 4-second Lottie dialog, ensuring the app never freezes.</p>
+    </div>
+    <div class="card">
+        <h4>5. Banner Smart Touch Gating</h4>
+        <p>Pauses screen touches for 2-3s (configurable) on screen entry until the adaptive banner loads, preventing accidental taps and policy strikes.</p>
+    </div>
+    <div class="card">
+        <h4>6. Native Anti-Flicker & Shimmer</h4>
+        <p>Prevents ad re-fetching on scroll via <code>hasLoadedNativeAdView()</code>. Displays smooth shimmer skeletons instead of blank spaces.</p>
+    </div>
+    <div class="card">
+        <h4>7. 100% On-Demand Rewarded Ads</h4>
+        <p>Zero preloading. Triggered strictly on-demand when users unlock premium PDF tools (Compress, Merge, Convert) with an animated cancellable loader.</p>
+    </div>
+    <div class="card">
+        <h4>8. 5-Day Rating Dialog Cooldown</h4>
+        <p>When user taps "Maybe Later" or dismisses the Rate Us prompt, an unbreakable 5-day cooldown is enforced in SharedPreferences.</p>
+    </div>
+</div>
+
+<!-- SECTION 2: AD MANAGERS BLUEPRINT -->
+<div class="page-break"></div>
+<h2>2. 📦 Core Ad Managers (Package: com.reader.document.admanager)</h2>
+<p>Implement the following seven foundational classes in the All Document Reader codebase:</p>
+
+<table>
+    <thead>
+        <tr>
+            <th style="width: 28%;">Manager Class</th>
+            <th style="width: 32%;">Primary Responsibilities</th>
+            <th style="width: 40%;">Key Implementation Highlights</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong><code>Reader_RemoteConfigManager</code></strong></td>
+            <td>Central configuration singleton; parses live JSON and handles user tiers.</td>
+            <td>Loads global toggles, tier intervals, <code>ad_units</code>, <code>screens</code>, and <code>reward_modules</code>. Provides local safety defaults if offline.</td>
+        </tr>
+        <tr>
+            <td><strong><code>Reader_AppOpenManager</code></strong></td>
+            <td>Controls Cold Start (Splash) and Foreground (ProcessLifecycle) App Open ads.</td>
+            <td>4-hour TTL validity check, 400ms window focus buffer for Samsung One UI/Android 14, suppression on external file picker intents and ad clicks.</td>
+        </tr>
+        <tr>
+            <td><strong><code>Reader_InterstitialAdManager</code></strong></td>
+            <td>Click counter, JIT preloading, RAM caching, and full-screen presentations.</td>
+            <td>Tracks clicks to target; preloads at <code>target - 1</code>; presents cached ad instantly; dispatches 4s Lottie dialog on cache miss; enforces 2000ms cooldown.</td>
+        </tr>
+        <tr>
+            <td><strong><code>Reader_NativeAdUtil</code></strong></td>
+            <td>Handles Native Ads in lists, grids, and bottom card placeholders.</td>
+            <td>Anti-flicker container check, shimmer loading skeleton, recycler adapter position injection (interval: 4), 30s circuit breaker on error.</td>
+        </tr>
+        <tr>
+            <td><strong><code>Reader_LoadAds</code></strong></td>
+            <td>Manages Google Adaptive Banners with Smart Touch Gating.</td>
+            <td>Dynamic <code>WRAP_CONTENT</code> container styling, touch gating via <code>FLAG_NOT_TOUCHABLE</code> with lifecycle observer auto-release.</td>
+        </tr>
+        <tr>
+            <td><strong><code>Reader_RewardVideoManager</code></strong></td>
+            <td>100% On-Demand Rewarded Ads for premium PDF conversion tools.</td>
+            <td>Zero preloading; custom animated loading dialog with cancel button; 8s safety fallback timeout to ensure uninterrupted user workflow.</td>
+        </tr>
+        <tr>
+            <td><strong><code>Reader_RatingManager</code></strong></td>
+            <td>In-app rating dialog with strict cooldowns.</td>
+            <td>Checks minimum visit threshold; records decline timestamp; locks out prompt for 5 full days (<code>432,000,000 ms</code>).</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Code Structure Reference: Smart Interstitial Preloading Logic</h3>
+<pre>
+// Reader_InterstitialAdManager.java (Core Click & JIT Logic)
+public void showInterstitialAd(Activity activity, OnAdLoadInterface callback) {
+    if (activity == null || activity.isFinishing() || isFastAdClick()) {
+        if (callback != null) callback.onAdClose();
+        return;
+    }
+    Reader_RemoteConfigManager rc = Reader_RemoteConfigManager.getInstance(activity);
+    if (!rc.isInterstitialAdEnabled(activity)) {
+        if (callback != null) callback.onAdClose();
+        return;
+    }
+    int target = rc.getInterstitialClickCount(activity);
+    int current = pref.getInt("click_count", 0) + 1;
+    
+    // Smart Preload Trigger: exactly at target - 1
+    int preloadTrigger = Math.max(1, target - 1);
+    if (current == preloadTrigger && !isAdAvailable() && !isLoading) {
+        fetchAdMobAd(activity.getClass().getSimpleName()); // Silent Background Request
+    }
+    
+    if (current < target) {
+        pref.setInt("click_count", current);
+        if (callback != null) callback.onAdClose();
+        return;
+    }
+    
+    // Target Met: Reset and Show
+    pref.setInt("click_count", 0);
+    loadAndShowAdmob(activity, activity.getClass().getSimpleName(), callback);
+}
+</pre>
+
+<!-- SECTION 3: SCREEN MAPPING -->
+<div class="page-break"></div>
+<h2>3. 📱 All Document Reader - Complete 44-Screen Integration Map</h2>
+
+<p>Every screen from the architectural audit report is categorized and mapped to its ideal ad configuration below:</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Screen ID & Activity / Fragment</th>
+            <th>Screen Role & Category</th>
+            <th>Ad Format Configured</th>
+            <th>Trigger Event & Placement Logic</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Launch & Onboarding -->
+        <tr>
+            <td><code>SCR-01: Reader_SplashActivity</code></td>
+            <td>App Launch (Cold Start)</td>
+            <td><span class="badge badge-purple">App Open Ad</span></td>
+            <td>Fetches App Open Ad with 5s timeout. Fallback to Interstitial if enabled.</td>
+        </tr>
+        <tr>
+            <td><code>SCR-02: Reader_IntroductionActivity</code></td>
+            <td>Onboarding Carousel</td>
+            <td><span class="badge badge-green">Native</span> + <span class="badge badge-amber">Interstitial</span></td>
+            <td>Native ad in bottom container. On "Next" click: <code>showOnboardingInterstitialAd(step 1)</code>.</td>
+        </tr>
+        <tr>
+            <td><code>SCR-03: Reader_PermissionActivity</code></td>
+            <td>Storage Permission Gate</td>
+            <td><span class="badge badge-green">Native</span> + <span class="badge badge-amber">Interstitial</span></td>
+            <td>Native ad below permission info. On "Allow" click: <code>showOnboardingInterstitialAd(step 2)</code>.</td>
+        </tr>
+        <!-- Core Dashboards -->
+        <tr>
+            <td><code>SCR-04: Reader_HomeActivity</code></td>
+            <td>Main App Shell</td>
+            <td><span class="badge badge-blue">Banner</span> + <span class="badge badge-amber">Interstitial</span></td>
+            <td>Adaptive Banner at bottom with 3s touch gating. Interstitial on category selection.</td>
+        </tr>
+        <tr>
+            <td><code>SCR-05: Reader_HomeFragment</code></td>
+            <td>Dashboard Tab (Tab 1)</td>
+            <td><span class="badge badge-green">Native Ad</span></td>
+            <td>Medium Native Ad card placed in middle of tool grid.</td>
+        </tr>
+        <tr>
+            <td><code>SCR-06 to SCR-08: Files, Recent, Bookmark</code></td>
+            <td>Core Navigation Tabs</td>
+            <td><span class="badge badge-blue">Banner</span> + <span class="badge badge-green">Native</span></td>
+            <td>Bottom banner. When list is empty, native ad fills empty whitespace.</td>
+        </tr>
+        <!-- File Lists & Browsers -->
+        <tr>
+            <td><code>SCR-09: Reader_AllFileActivity</code></td>
+            <td>All Documents Explorer</td>
+            <td><span class="badge badge-blue">Banner</span> + <span class="badge badge-green">Native</span> + <span class="badge badge-amber">Exit Ad</span></td>
+            <td>Adaptive Banner at bottom. Injected Native Ad every 4 files. Back-press Interstitial.</td>
+        </tr>
+        <tr>
+            <td><code>SCR-10: Reader_FilesListActivity</code></td>
+            <td>Categorized Files List</td>
+            <td><span class="badge badge-blue">Banner</span> + <span class="badge badge-green">Native</span> + <span class="badge badge-amber">Exit Ad</span></td>
+            <td>Recycler Native Ad injection (interval: 4). Click count increment on file open & back press.</td>
+        </tr>
+        <tr>
+            <td><code>SCR-11: Reader_SearchableFileListActivity</code></td>
+            <td>Search Engine</td>
+            <td><span class="badge badge-blue">Banner</span> + <span class="badge badge-amber">Interstitial</span></td>
+            <td>Banner at bottom. Search submit/back click counts towards Interstitial target.</td>
+        </tr>
+        <!-- Document Viewers -->
+        <tr>
+            <td><code>SCR-13: Reader_FilesViewActivity (Office)</code></td>
+            <td>DOC / XLS / PPT Viewer</td>
+            <td><span class="badge badge-blue">Banner</span> + <span class="badge badge-amber">Back Interstitial</span></td>
+            <td>Bottom 50dp banner. On back press: displays cached interstitial ad.</td>
+        </tr>
+        <tr>
+            <td><code>SCR-14: Reader_PDFViewActivity</code></td>
+            <td>PDF Reader Engine</td>
+            <td><span class="badge badge-blue">Banner</span> + <span class="badge badge-amber">Back Interstitial</span></td>
+            <td>High-density view with sticky bottom banner. Interstitial triggers upon document exit.</td>
+        </tr>
+        <tr>
+            <td><code>SCR-15 to SCR-18: CSV, RTF, EPUB, Text</code></td>
+            <td>Specialized Document Viewers</td>
+            <td><span class="badge badge-blue">Banner</span> + <span class="badge badge-amber">Exit Ad</span></td>
+            <td>Sticky bottom banner with touch gating. Increments click counter on document close.</td>
+        </tr>
+        <!-- PDF Tools (Rewarded Conversion Gating) -->
+        <tr>
+            <td><code>SCR-20: Reader_CompressPDFActivity</code></td>
+            <td>PDF Compression Tool</td>
+            <td><span class="badge badge-purple">Rewarded Ad</span> + <span class="badge badge-blue">Banner</span></td>
+            <td>"Compress PDF" action triggers <code>showRewardVideoAd</code> to unlock 24h unlimited access.</td>
+        </tr>
+        <tr>
+            <td><code>SCR-21: Reader_MergePDFActivity</code></td>
+            <td>PDF Merge Tool</td>
+            <td><span class="badge badge-purple">Rewarded Ad</span> + <span class="badge badge-blue">Banner</span></td>
+            <td>"Merge Documents" action requires rewarded video ad unlock.</td>
+        </tr>
+        <tr>
+            <td><code>SCR-22: Reader_SplitPDFActivity</code></td>
+            <td>PDF Splitter Tool</td>
+            <td><span class="badge badge-purple">Rewarded Ad</span> + <span class="badge badge-amber">Interstitial</span></td>
+            <td>Rewarded Ad unlocks page extraction. Interstitial displayed on completion screen.</td>
+        </tr>
+        <tr>
+            <td><code>SCR-23 & 25: PDF to Image, Excel to PDF</code></td>
+            <td>Document Converters</td>
+            <td><span class="badge badge-purple">Rewarded Ad</span> + <span class="badge badge-amber">Interstitial</span></td>
+            <td>Rewarded Ad unlocks batch conversion. Interstitial ad shown on result save.</td>
+        </tr>
+        <!-- Scanner & Image to PDF -->
+        <tr>
+            <td><code>SCR-30: Reader_CameraActivity</code></td>
+            <td>Document Scanner Viewfinder</td>
+            <td><em>Clean Canvas</em></td>
+            <td>Zero ads inside viewfinder to prevent capture lag or obstruction.</td>
+        </tr>
+        <tr>
+            <td><code>SCR-31 to SCR-34: Image Preview & Creation</code></td>
+            <td>Image-to-PDF Pipeline</td>
+            <td><span class="badge badge-green">Native</span> + <span class="badge badge-amber">Interstitial</span></td>
+            <td>Native Ad on preview screen. "Save & Export PDF" triggers cached Interstitial Ad.</td>
+        </tr>
+        <!-- Settings & Modals -->
+        <tr>
+            <td><code>SCR-35: Reader_DuplicateFinderActivity</code></td>
+            <td>Storage Cleaner Utility</td>
+            <td><span class="badge badge-blue">Banner</span> + <span class="badge badge-amber">Interstitial</span></td>
+            <td>Banner at bottom. "Clean Selected Duplicates" triggers Interstitial Ad upon completion.</td>
+        </tr>
+        <tr>
+            <td><code>SCR-38 & 39: Settings & App Language</code></td>
+            <td>App Preferences</td>
+            <td><span class="badge badge-blue">Banner</span> + <span class="badge badge-green">Native</span></td>
+            <td>Standard banner and native card.</td>
+        </tr>
+        <tr>
+            <td><code>Modal: Exit Confirmation Dialog</code></td>
+            <td>App Exit Sheet</td>
+            <td><span class="badge badge-green">Native Ad</span></td>
+            <td>Displays medium native ad card inside exit dialog ("Are you sure you want to exit?").</td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- SECTION 4: REMOTE CONFIG JSON -->
+<div class="page-break"></div>
+<h2>4. 🌐 Master Firebase Remote Config JSON (3 User Tiers)</h2>
+<p>Deploy this exact schema into Firebase Remote Config for instant server-driven control over all 44 screens:</p>
+
+<div class="callout-info">
+    <strong>Tier Deployment Strategy:</strong><br>
+    • <strong>Tier 1 (New User, 1-3 Launches):</strong> Click count = 5, Splash ad active, banner gate = 3s.<br>
+    • <strong>Tier 2 (Regular User, 4-10 Launches):</strong> Click count = 4, Balanced interstitials, banner gate = 3s.<br>
+    • <strong>Tier 3 (Power User, 11+ Launches):</strong> Click count = 3, High-eCPM frequency, banner gate = 2s.
+</div>
+
+<pre>
+{
+  "ads_enabled": true,
+  "ad_click_enabled": true,
+  "interstitial_click_count": 4,
+  "banner_ad_show": true,
+  "banner_gate_enabled": true,
+  "banner_gate_timeout_seconds": 3,
+  "native_ad_show": true,
+  "native_ad_loader_enabled": false,
+  "native_ad_loader_seconds": 2,
+  "rate_dialog_enabled": true,
+  "rate_dialog_min_visit_count": 3,
+  "app_open_ad_show": true,
+  "reward_ad_show": true,
+  "splash_screen_ads_manage": 1,
+  "splash_timeout_seconds": 5,
+  "foreground_app_open_ad": 1,
+  "foreground_app_open": {
+    "enabled": true,
+    "cooldown_seconds": 1,
+    "suppress_on_ad_click": false,
+    "suppress_on_intent": false
+  },
+  "app_open_fallback_interstitial": 1,
+  "adblock_detection_enabled": true,
+  "NativeAdIntervalCount": 4,
+  "ad_units": {
+    "interstitial_ad": "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY",
+    "app_open_ad": "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY",
+    "GoogleBannerAd": "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY",
+    "GoogleNativeAd": "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY",
+    "GoogleRewardedAd": "ca-app-pub-XXXXXXXXXXXXXXXX/YYYYYYYYYY"
+  },
+  "reward_modules": {
+    "compress_pdf": true,
+    "merge_pdf": true,
+    "split_pdf": true,
+    "excel_to_pdf": true,
+    "pdf_to_image": true,
+    "image_to_pdf": true,
+    "duplicate_finder": true
+  },
+  "screens": {
+    "reader_splashactivity": { "app_open_ad": true },
+    "reader_introductionactivity": { "native_ad": true, "interstitial_ad": true },
+    "reader_permissionactivity": { "native_ad": true, "interstitial_ad": true },
+    "reader_homeactivity": { "banner_ad": true, "native_ad": true, "interstitial_ad": true },
+    "reader_fileslistactivity": { "banner_ad": true, "native_ad": true, "interstitial_ad": true },
+    "reader_allfileactivity": { "banner_ad": true, "native_ad": true, "interstitial_ad": true },
+    "reader_searchablefilelistactivity": { "banner_ad": true, "interstitial_ad": true },
+    "reader_pdfviewactivity": { "banner_ad": true, "interstitial_ad": true },
+    "reader_filesviewactivity": { "banner_ad": true, "interstitial_ad": true },
+    "reader_csvfilevieweractivity": { "banner_ad": true, "interstitial_ad": true },
+    "reader_texteditoractivity": { "banner_ad": true, "interstitial_ad": true },
+    "reader_compresspdfactivity": { "banner_ad": true, "rewarded_ad": true },
+    "reader_mergepdfactivity": { "banner_ad": true, "rewarded_ad": true },
+    "reader_splitpdfactivity": { "banner_ad": true, "rewarded_ad": true },
+    "reader_exceltopdfactivity": { "banner_ad": true, "rewarded_ad": true },
+    "reader_imagetopdf": { "native_ad": true, "interstitial_ad": true },
+    "reader_duplicatefinderactivity": { "banner_ad": true, "interstitial_ad": true },
+    "reader_settingactivity": { "banner_ad": true, "native_ad": true }
+  }
+}
+</pre>
+
+<!-- SECTION 5: VERIFICATION CHECKLIST -->
+<h2>5. ✅ Production QA & Verification Checklist</h2>
+<ul>
+    <li><strong>Request Verification:</strong> Run <code>git grep -n "InterstitialAd.load"</code>. Verify that exactly TWO calls exist (both encapsulated inside <code>Reader_InterstitialAdManager.java</code> for JIT preload and on-demand fallback).</li>
+    <li><strong>App Open Verification:</strong> Run <code>git grep -n "AppOpenAd.load"</code>. Verify that exactly ONE call exists (encapsulated in <code>Reader_AppOpenManager.java</code>).</li>
+    <li><strong>Back-Event Interstitials:</strong> Verify that pressing back on document viewers (<code>Reader_PDFViewActivity</code>, <code>Reader_FilesViewActivity</code>) increments the click counter and shows the preloaded ad strictly at the target count.</li>
+    <li><strong>Rating Cooldown:</strong> Open Rate Us dialog, tap "Maybe Later", restart the app 5 times. Ensure the dialog is completely suppressed for 5 full days.</li>
+    <li><strong>Zero Memory Leaks:</strong> Ensure all callbacks (<code>OnAdLoadInterface</code>, <code>OnShowAdCompleteListener</code>) clear references upon activity <code>onDestroy()</code>.</li>
+</ul>
+
+<div class="callout-warning" style="margin-top: 20px;">
+    <strong>Architecture Hand-off Note:</strong><br>
+    This master blueprint provides 100% feature and architectural parity with the proven RTO Vehicle App monetization framework. When executing this prompt, ensure that all layout IDs match the XML layouts defined in the All Document Reader project.
+</div>
+
+</body>
+</html>

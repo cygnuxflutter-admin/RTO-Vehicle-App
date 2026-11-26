@@ -16,9 +16,11 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.vehicle.information.trending.rtoexam.rto.MyApplication;
 import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_Model.Task_CitiesModel;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_LoadAds;
+import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_NetworkUtils;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
 
@@ -54,16 +56,7 @@ public class Task_OfficeDetailsActivity extends AllBaseActivity {
         getWindow().setStatusBarColor(Color.parseColor("#1E40AF"));
         setContentView(R.layout.task_activity_office_detail);
 
-        RelativeLayout rl_ad = this.findViewById(R.id.rl_ad);
-        if (Task_NetworkUtils.isNetworkAvailable(this)) {
-            Task_PreferenceClass taskPreferenceClass = new Task_PreferenceClass(this);
-            if (taskPreferenceClass.getInt("BannerAdShow") == 1) {
-                Task_LoadAds.loadAdmobBannerAd(this, rl_ad);
-            } else {
-                rl_ad.setVisibility(View.GONE);
-                findViewById(R.id.rlBanner).setVisibility(View.GONE);
-            }
-        }
+        loadBannerAd();
 
         findViewById(R.id.iv_back).setOnClickListener(new View.OnClickListener() {
             @Override
@@ -204,6 +197,27 @@ public class Task_OfficeDetailsActivity extends AllBaseActivity {
         });
     }
 
+    private void loadBannerAd() {
+        RelativeLayout rl_ad = findViewById(R.id.rl_ad);
+        View rlBanner = findViewById(R.id.rlBanner);
+        if (rl_ad == null) return;
+
+        Task_RemoteConfigManager rc = Task_RemoteConfigManager.getInstance(this);
+        if (!rc.isBannerAdEnabled(this)) {
+            rl_ad.removeAllViews();
+            rl_ad.setVisibility(View.GONE);
+            if (rlBanner != null) rlBanner.setVisibility(View.GONE);
+        } else if (rc.isCollapsibleBannerEnabled(this)) {
+            if (rlBanner != null) rlBanner.setVisibility(View.VISIBLE);
+            rl_ad.setVisibility(View.VISIBLE);
+            Task_LoadAds.loadCollapsibleBanner(this, "bottom", rl_ad);
+        } else {
+            if (rlBanner != null) rlBanner.setVisibility(View.VISIBLE);
+            rl_ad.setVisibility(View.VISIBLE);
+            Task_LoadAds.loadAdmobBannerAd(this, rl_ad);
+        }
+    }
+
     @Override
     public void onDestroy() {
         super.onDestroy();
@@ -211,6 +225,6 @@ public class Task_OfficeDetailsActivity extends AllBaseActivity {
 
     @Override
     public void onBackPressed() {
-        super.onBackPressed();
+        MyApplication.showInterstitialAd(this, () -> super.onBackPressed());
     }
 }

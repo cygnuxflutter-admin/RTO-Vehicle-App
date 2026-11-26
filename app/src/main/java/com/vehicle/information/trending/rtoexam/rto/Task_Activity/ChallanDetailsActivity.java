@@ -15,6 +15,7 @@ import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.vehicle.information.trending.rtoexam.rto.MyApplication;
 import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_Adapter.ChallanDetailsRecyclerViewAdapter;
 import com.vehicle.information.trending.rtoexam.rto.Task_Model.ChallanDetails;
@@ -191,8 +192,7 @@ public class ChallanDetailsActivity extends AllBaseActivity {
 
     @Override // androidx.activity.ComponentActivity, android.app.Activity
     public void onBackPressed() {
-        super.onBackPressed();
-        finish();
+        MyApplication.showInterstitialAd(this, this::finish);
     }
 
 //    @Override // android.app.Activity

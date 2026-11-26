@@ -718,17 +718,17 @@
     <RelativeLayout
         android:id="@+id/rlBanner"
         android:layout_width="match_parent"
-        android:layout_height="75dp"
+        android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="@color/black">
+        android:background="@android:color/transparent">
 
         <RelativeLayout
             android:id="@+id/rl_ad"
             android:layout_width="match_parent"
-            android:layout_height="55dp"
+            android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:gravity="center"
-            android:visibility="visible" />
+            android:visibility="gone" />
 
     </RelativeLayout>
 </RelativeLayout>

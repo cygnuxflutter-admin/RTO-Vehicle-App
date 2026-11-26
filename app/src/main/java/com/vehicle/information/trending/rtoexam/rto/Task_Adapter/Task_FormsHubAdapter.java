@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.vehicle.information.trending.rtoexam.rto.R;
+import com.vehicle.information.trending.rtoexam.rto.MyApplication;
 import com.vehicle.information.trending.rtoexam.rto.Task_Model.Task_FormModel;
 
 import java.util.ArrayList;
@@ -75,6 +76,7 @@ public class Task_FormsHubAdapter extends RecyclerView.Adapter<Task_FormsHubAdap
         holder.iv_form_icon.setImageResource(item.getIconResId());
 
         holder.itemView.setOnClickListener(v -> {
+            if (MyApplication.isFastDoubleClick(600)) return;
             if (listener != null) {
                 listener.onFormClick(item);
             }

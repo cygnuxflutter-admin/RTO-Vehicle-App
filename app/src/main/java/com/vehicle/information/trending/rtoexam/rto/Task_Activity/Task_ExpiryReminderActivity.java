@@ -97,7 +97,14 @@ public class Task_ExpiryReminderActivity extends AllBaseActivity {
         }
     }
 
+    private Dialog activeAddVehicleDialog;
+
     private void showAddVehicleDialog() {
+        if (isFinishing() || isDestroyed()) return;
+        if (MyApplication.isFastDoubleClick(600)) return;
+        if (activeAddVehicleDialog != null && activeAddVehicleDialog.isShowing()) {
+            return;
+        }
         Dialog dialog = new Dialog(this);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setContentView(R.layout.dialog_add_vehicle_document);
@@ -150,6 +157,12 @@ public class Task_ExpiryReminderActivity extends AllBaseActivity {
             loadVehicles();
         });
 
+        dialog.setOnDismissListener(d -> {
+            if (activeAddVehicleDialog == dialog) {
+                activeAddVehicleDialog = null;
+            }
+        });
+        activeAddVehicleDialog = dialog;
         dialog.show();
     }
 

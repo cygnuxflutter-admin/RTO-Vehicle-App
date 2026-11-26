@@ -92,6 +92,13 @@ public class Task_AnalyticsManager {
     public static final String EVENT_TRAFFIC_RULES_OPENED = "traffic_rules_opened";
     public static final String EVENT_NOTIFICATION_OPENED = "notification_opened";
 
+    // Rating & In-App Review Events
+    public static final String EVENT_RATE_DIALOG_SHOWN = "rate_dialog_shown";
+    public static final String EVENT_RATE_STAR_SELECTED = "rate_star_selected";
+    public static final String EVENT_RATE_PLAYSTORE_REDIRECT = "rate_playstore_redirect";
+    public static final String EVENT_RATE_INTERNAL_THANKS = "rate_internal_thanks";
+    public static final String EVENT_RATE_DIALOG_DISMISSED = "rate_dialog_dismissed";
+
     private static volatile Task_AnalyticsManager sInstance;
     private final FirebaseAnalytics mFirebaseAnalytics;
     private final Context mAppContext;
@@ -365,17 +372,53 @@ public class Task_AnalyticsManager {
      * Logs when a full-screen ad (Interstitial, Rewarded, App Open) is dismissed.
      */
     public void trackAdDismissed(String adFormat, String adUnitId, String placement, String screenName) {
+        trackAdDismissed(adFormat, adUnitId, placement, screenName, 0, false);
+    }
+
+    /**
+     * Logs when a full-screen ad is dismissed with detailed watch duration, half-watched detection, and user tier.
+     */
+    public void trackAdDismissed(String adFormat, String adUnitId, String placement, String screenName, long durationMs, boolean isHalfWatched) {
         try {
             Bundle bundle = new Bundle();
             bundle.putString(PARAM_AD_FORMAT, adFormat);
             bundle.putString(PARAM_AD_UNIT_ID, sanitizeAdUnit(adUnitId));
             bundle.putString(PARAM_AD_PLACEMENT, placement);
             bundle.putString(PARAM_SCREEN_NAME, screenName);
+            long seconds = Math.max(0, durationMs / 1000);
+            bundle.putLong("duration_seconds", seconds);
+            bundle.putLong("watch_duration_ms", durationMs);
+            bundle.putBoolean("is_half_watched", isHalfWatched);
+            bundle.putString("dismiss_type", isHalfWatched ? "half_watched_or_skipped" : "full_watched");
+
+            int userTier = new Task_PreferenceClass(mAppContext).getUserVisitTier();
+            bundle.putInt("user_tier", userTier);
 
             logEventInternal(EVENT_AD_DISMISSED, bundle);
-            logDebug("👋 [AD_DISMISSED] format=" + adFormat + " placement=" + placement);
+            logDebug("👋 [AD_DISMISSED] format=" + adFormat + " placement=" + placement + " screen=" + screenName
+                    + " duration=" + seconds + "s isHalfWatched=" + isHalfWatched + " userTier=" + userTier);
         } catch (Exception e) {
             Log.e(TAG, "Error in trackAdDismissed: " + e.getMessage());
+        }
+    }
+
+    /**
+     * Logs when an interstitial ad request / show is blocked because hourly or daily capping limit was reached.
+     */
+    public void trackInterstitialLimitReached(String screenName, String limitReason, int hourlyCount, int dailyCount, int hourlyLimit, int dailyLimit) {
+        try {
+            Bundle bundle = new Bundle();
+            bundle.putString(PARAM_SCREEN_NAME, screenName);
+            bundle.putString("limit_reason", limitReason);
+            bundle.putInt("hourly_count", hourlyCount);
+            bundle.putInt("daily_count", dailyCount);
+            bundle.putInt("hourly_limit", hourlyLimit);
+            bundle.putInt("daily_limit", dailyLimit);
+            bundle.putInt("user_tier", new Task_PreferenceClass(mAppContext).getUserVisitTier());
+            logEventInternal("interstitial_limit_reached", bundle);
+            logDebug("🛑 [LIMIT_REACHED] screen=" + screenName + " reason=" + limitReason + " hourly=" + hourlyCount + "/" + hourlyLimit + " daily=" + dailyCount + "/" + dailyLimit);
+        } catch (Exception e) {
+            Log.e(TAG, "Error in trackInterstitialLimitReached: " + e.getMessage());
         }
     }
 
@@ -478,6 +521,9 @@ public class Task_AnalyticsManager {
             standardBundle.putString(FirebaseAnalytics.Param.AD_PLATFORM, "AdMob");
             standardBundle.putString(FirebaseAnalytics.Param.AD_FORMAT, adFormat);
             standardBundle.putString(FirebaseAnalytics.Param.AD_UNIT_NAME, sanitizeAdUnit(adUnitId));
+            standardBundle.putString("ad_unit_id", sanitizeAdUnit(adUnitId));
+            standardBundle.putInt("precision", precisionType);
+            standardBundle.putString("formatted_revenue", String.format(java.util.Locale.US, "%.6f", valueNormalized));
             if (network != null && !network.isEmpty()) {
                 standardBundle.putString(FirebaseAnalytics.Param.AD_SOURCE, network);
             }
@@ -659,6 +705,44 @@ public class Task_AnalyticsManager {
         logDebug("🔔 [ACTION] Notification opened: " + templateId);
     }
 
+    /**
+     * Tracks First-time vs Repeat user app launches and sets User Properties in Firebase Analytics.
+     * User Properties:
+     * - user_type: "first_time" or "repeat_user"
+     * - user_tier: "tier_1", "tier_2", or "tier_3_plus"
+     * - app_open_count: open count number
+     * Events:
+     * - app_launch_first_time (when openCount <= 1)
+     * - app_launch_repeat (when openCount > 1)
+     */
+    public void trackUserLaunch(int openCount, int userTier) {
+        try {
+            String userType = (openCount <= 1) ? "first_time" : "repeat_user";
+            String tierStr = (userTier == 1) ? "tier_1" : (userTier == 2 ? "tier_2" : "tier_3_plus");
+
+            if (mFirebaseAnalytics != null) {
+                mFirebaseAnalytics.setUserProperty("user_type", userType);
+                mFirebaseAnalytics.setUserProperty("user_tier", tierStr);
+                mFirebaseAnalytics.setUserProperty("app_open_count", String.valueOf(openCount));
+            }
+
+            Bundle bundle = new Bundle();
+            bundle.putInt("open_count", openCount);
+            bundle.putInt("user_tier", userTier);
+            bundle.putString("user_type", userType);
+
+            if (openCount <= 1) {
+                logEventInternal("app_launch_first_time", bundle);
+                logDebug("[ANALYTICS] First-Time User Launch logged (Tier: " + tierStr + ")");
+            } else {
+                logEventInternal("app_launch_repeat", bundle);
+                logDebug("[ANALYTICS] Repeat User Launch logged (Open Count: " + openCount + ", Tier: " + tierStr + ")");
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error tracking user launch: " + e.getMessage());
+        }
+    }
+
     public void trackCustomEvent(@NonNull String eventName, @Nullable Bundle bundle) {
         logEventInternal(eventName, bundle != null ? bundle : new Bundle());
     }
@@ -693,6 +777,46 @@ public class Task_AnalyticsManager {
             return message.substring(0, 96);
         }
         return message;
+    }
+
+    public void trackRateDialogShown(int examCount, @Nullable String screen) {
+        Bundle bundle = new Bundle();
+        bundle.putInt("exam_count", examCount);
+        if (screen != null) bundle.putString("screen", screen);
+        logEventInternal(EVENT_RATE_DIALOG_SHOWN, bundle);
+        logDebug("⭐ [RATING] Dialog shown on exam #" + examCount + " (Screen: " + screen + ")");
+    }
+
+    public void trackRateStarSelected(int stars, @NonNull String sentiment) {
+        Bundle bundle = new Bundle();
+        bundle.putInt("stars", stars);
+        bundle.putString("sentiment", sentiment);
+        logEventInternal(EVENT_RATE_STAR_SELECTED, bundle);
+        logDebug("⭐ [RATING] Star selected: " + stars + " (" + sentiment + ")");
+    }
+
+    public void trackRatePlayStoreRedirect(int stars) {
+        Bundle bundle = new Bundle();
+        bundle.putInt("stars", stars);
+        bundle.putString("destination", "GooglePlayStore");
+        logEventInternal(EVENT_RATE_PLAYSTORE_REDIRECT, bundle);
+        logDebug("🚀 [RATING] User redirected to Play Store with " + stars + " stars!");
+    }
+
+    public void trackRateInternalThanks(int stars, @Nullable String feedback) {
+        Bundle bundle = new Bundle();
+        bundle.putInt("stars", stars);
+        bundle.putString("has_feedback", (feedback != null && !feedback.trim().isEmpty()) ? "true" : "false");
+        logEventInternal(EVENT_RATE_INTERNAL_THANKS, bundle);
+        logDebug("🙏 [RATING] Internal thanks recorded for " + stars + " stars");
+    }
+
+    public void trackRateDialogDismissed(@NonNull String action, int examCount) {
+        Bundle bundle = new Bundle();
+        bundle.putString("action", action);
+        bundle.putInt("exam_count", examCount);
+        logEventInternal(EVENT_RATE_DIALOG_DISMISSED, bundle);
+        logDebug("👋 [RATING] Dialog dismissed: " + action + " (Exam #" + examCount + ")");
     }
 
     private void logDebug(String message) {

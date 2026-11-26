@@ -20,6 +20,7 @@
 
         <!-- Top Header Mini Badge -->
         <TextView
+            android:id="@+id/tvRewardLoadingBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_badge_reward_pill"
@@ -28,7 +29,7 @@
             android:paddingTop="4dp"
             android:paddingEnd="12dp"
             android:paddingBottom="4dp"
-            android:text="🎬 રિવોર્ડ વિડિયો લોડિંગ..."
+            android:text="🎬 Loading Reward Video..."
             android:textColor="#2563EB"
             android:textSize="11sp" />
 

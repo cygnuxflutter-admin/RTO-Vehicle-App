@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/layout_footer_loader"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:paddingTop="14dp"
+    android:paddingBottom="26dp">
+
+    <ProgressBar
+        android:id="@+id/pb_footer_loader"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:indeterminate="true"
+        android:indeterminateTint="#2563EB" />
+
+    <TextView
+        android:id="@+id/tv_footer_loading_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:text="Loading more questions..."
+        android:textColor="#475569"
+        android:textSize="13.5sp"
+        android:fontFamily="sans-serif-medium" />
+
+</LinearLayout>

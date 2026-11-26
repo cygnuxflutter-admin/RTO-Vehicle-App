@@ -110,19 +110,213 @@
             android:paddingStart="14dp"
             android:paddingEnd="14dp">
 
-            <!-- SECTION 1: HERO FEATURE CARDS -->
+            <!-- HERO WIDGET 1: RTO EXAM READINESS METER (SCORE DISPLAY) -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_exam_readiness"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="14dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="3dp"
+                app:cardMaxElevation="6dp"
+                app:cardPreventCornerOverlap="false"
+                app:cardUseCompatPadding="false"
+                app:strokeColor="#CBD5E1"
+                app:strokeWidth="1.2dp">
+
+                <LinearLayout
+                    android:id="@+id/ll_readiness_bg"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@color/white"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <!-- Top Row: Badge & Test Attempts / Score info -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tv_readiness_badge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_milestone_active"
+                            android:backgroundTint="#EFF6FF"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:paddingStart="10dp"
+                            android:paddingTop="3.5dp"
+                            android:paddingEnd="10dp"
+                            android:paddingBottom="3.5dp"
+                            android:text="🎯 RTO READINESS METER"
+                            android:textColor="#1E40AF"
+                            android:textSize="11sp" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="1dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            android:id="@+id/tv_readiness_attempts"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_milestone_active"
+                            android:backgroundTint="#F8FAFC"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:paddingStart="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="3dp"
+                            android:text="BASED ON MOCK TEST"
+                            android:textColor="#64748B"
+                            android:textSize="10.5sp" />
+                    </LinearLayout>
+
+                    <!-- Middle Score & Status Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <!-- Circular Speedometer Ring Gauge -->
+                        <FrameLayout
+                            android:id="@+id/fl_gauge_container"
+                            android:layout_width="72dp"
+                            android:layout_height="72dp">
+
+                            <com.google.android.material.progressindicator.CircularProgressIndicator
+                                android:id="@+id/cpi_readiness_ring"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_gravity="center"
+                                app:indicatorSize="72dp"
+                                app:trackThickness="6.5dp"
+                                app:trackCornerRadius="4dp"
+                                app:trackColor="#F1F5F9"
+                                app:indicatorColor="#1E40AF"
+                                android:max="100"
+                                android:progress="0" />
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tv_readiness_percent_num"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:includeFontPadding="false"
+                                    android:text="--%"
+                                    android:textColor="#1E40AF"
+                                    android:textSize="17sp" />
+
+                                <TextView
+                                    android:id="@+id/tv_readiness_percent_label"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/task_roboto_bold"
+                                    android:includeFontPadding="false"
+                                    android:text="SCORE"
+                                    android:textColor="#64748B"
+                                    android:textSize="8.5sp" />
+                            </LinearLayout>
+                        </FrameLayout>
+
+                        <!-- Texts Column -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tv_readiness_headline"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:text="RTO Pass Probability %"
+                                android:textColor="#0F172A"
+                                android:textSize="15.5sp" />
+
+                            <TextView
+                                android:id="@+id/tv_readiness_subtext"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="3dp"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:lineSpacingExtra="2dp"
+                                android:text="Take a mock test below to see your pass probability!"
+                                android:textColor="#475569"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Horizontal Progress Bar Track -->
+                    <ProgressBar
+                        android:id="@+id/pb_readiness_bar"
+                        style="@android:style/Widget.ProgressBar.Horizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="6dp"
+                        android:layout_marginTop="14dp"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/bg_readiness_progress_blue" />
+
+                    <!-- Bottom Info Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tv_readiness_tip"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/task_roboto_regular"
+                            android:text="Passing Score: 60% (9/15) • Based on Mock Test"
+                            android:textColor="#64748B"
+                            android:textSize="11.5sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="Test Now ➔"
+                            android:textColor="#2563EB"
+                            android:textSize="11.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- SECTION 1: HERO FEATURE CARDS (Positioned below Readiness Score) -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="2dp"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="4dp"
                 android:layout_marginBottom="12dp"
                 android:fontFamily="@font/task_roboto_bold"
                 android:text="Learning &amp; Mock Exam"
                 android:textColor="@color/theme_text_primary"
                 android:textSize="16sp" />
 
-            <!-- HERO CARD 1: RTO MOCK EXAM -->
+            <!-- HERO CARD 2: RTO MOCK EXAM (LIVE TEST) -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_rto_exam"
                 android:layout_width="match_parent"
@@ -139,8 +333,8 @@
                 app:cardPreventCornerOverlap="false"
                 app:cardUseCompatPadding="false"
                 app:rippleColor="#151E40AF"
-                app:strokeColor="#E2E8F0"
-                app:strokeWidth="1dp">
+                app:strokeColor="#CBD5E1"
+                app:strokeWidth="1.2dp">
 
                 <RelativeLayout
                     android:layout_width="match_parent"
@@ -163,7 +357,7 @@
                             android:paddingTop="3dp"
                             android:paddingEnd="8dp"
                             android:paddingBottom="3dp"
-                            android:text="•  LIVE PRACTICE TEST"
+                            android:text="•   LIVE PRACTICE TEST"
                             android:textColor="@color/theme_primary"
                             android:textSize="10sp" />
 
@@ -226,6 +420,112 @@
                 </RelativeLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- HERO CARD 3: RTO PREPARATION & PRACTICE HUB -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card_rto_prep_hub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:layout_marginBottom="14dp"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="3dp"
+                app:cardMaxElevation="6dp"
+                app:cardPreventCornerOverlap="false"
+                app:cardUseCompatPadding="false"
+                app:rippleColor="#151E40AF"
+                app:strokeColor="#CBD5E1"
+                app:strokeWidth="1.2dp">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_centerVertical="true"
+                        android:layout_toStartOf="@+id/iv_prep_hub_hero_icon"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_badge_single_theme"
+                            android:backgroundTint="#EFF6FF"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:paddingStart="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="3dp"
+                            android:text="•   COMPLETE LEARNING HUB"
+                            android:textColor="#1D4ED8"
+                            android:textSize="10sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:text="Preparation &amp; Practice"
+                            android:textColor="@color/theme_text_primary"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:fontFamily="@font/task_roboto_regular"
+                            android:text="Practice quiz, question bank, traffic signs &amp; review mistakes"
+                            android:textColor="@color/theme_text_secondary"
+                            android:textSize="12sp" />
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_button_primary_pill"
+                            android:backgroundTint="#1E40AF"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="14dp"
+                            android:paddingTop="6dp"
+                            android:paddingEnd="14dp"
+                            android:paddingBottom="6dp">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:text="EXPLORE PREPARATION"
+                                android:textColor="@color/white"
+                                android:textSize="11sp" />
+
+                            <ImageView
+                                android:layout_width="12dp"
+                                android:layout_height="12dp"
+                                android:layout_marginStart="4dp"
+                                android:src="@drawable/ic_chevron_right_modern"
+                                app:tint="@color/white" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <ImageView
+                        android:id="@+id/iv_prep_hub_hero_icon"
+                        android:layout_width="95dp"
+                        android:layout_height="95dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="8dp"
+                        android:adjustViewBounds="true"
+                        android:src="@drawable/img_3d_exam_prep" />
+                </RelativeLayout>
+            </com.google.android.material.card.MaterialCardView>
+
             <!-- Native Ad Container (Google AdMob Policy Compliant) -->
             <RelativeLayout
                 android:id="@+id/ads"
@@ -245,110 +545,6 @@
                     <include layout="@layout/task_native_ad_layout_loading" />
                 </RelativeLayout>
             </RelativeLayout>
-
-            <!-- HERO CARD 2: EXAM PREPARATION / QUESTION BANK -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/card_rto_exam_prep"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="2dp"
-                android:layout_marginEnd="2dp"
-                android:layout_marginBottom="16dp"
-                android:clickable="true"
-                android:focusable="true"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="3dp"
-                app:cardMaxElevation="6dp"
-                app:cardPreventCornerOverlap="false"
-                app:cardUseCompatPadding="false"
-                app:rippleColor="#151E40AF"
-                app:strokeColor="#E2E8F0"
-                app:strokeWidth="1dp">
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="16dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_toStartOf="@+id/iv_study_hero_icon"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_badge_single_theme"
-                            android:fontFamily="@font/task_roboto_bold"
-                            android:paddingStart="8dp"
-                            android:paddingTop="3dp"
-                            android:paddingEnd="8dp"
-                            android:paddingBottom="3dp"
-                            android:text=" OFFICIAL QUESTION BANK"
-                            android:textColor="@color/theme_primary"
-                            android:textSize="10sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:fontFamily="@font/task_roboto_bold"
-                            android:text="Exam Preparation"
-                            android:textColor="@color/theme_text_primary"
-                            android:textSize="18sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:fontFamily="@font/task_roboto_regular"
-                            android:text="Questions, answers &amp; complete traffic sign handbook"
-                            android:textColor="@color/theme_text_secondary"
-                            android:textSize="12sp" />
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
-                            android:background="@drawable/bg_button_primary_pill"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal"
-                            android:paddingStart="14dp"
-                            android:paddingTop="6dp"
-                            android:paddingEnd="14dp"
-                            android:paddingBottom="6dp">
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/task_roboto_bold"
-                                android:text="STUDY NOW"
-                                android:textColor="@color/white"
-                                android:textSize="11sp" />
-
-                            <ImageView
-                                android:layout_width="12dp"
-                                android:layout_height="12dp"
-                                android:layout_marginStart="4dp"
-                                android:src="@drawable/ic_chevron_right_modern"
-                                app:tint="@color/white" />
-                        </LinearLayout>
-                    </LinearLayout>
-
-                    <ImageView
-                        android:id="@+id/iv_study_hero_icon"
-                        android:layout_width="95dp"
-                        android:layout_height="95dp"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="8dp"
-                        android:adjustViewBounds="true"
-                        android:src="@drawable/img_3d_exam_prep" />
-                </RelativeLayout>
-            </com.google.android.material.card.MaterialCardView>
 
             <!-- SECTION 2: RTO INFORMATION & GUIDES (2x2 GRID) -->
             <TextView
@@ -868,7 +1064,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="6dp"
                                     android:fontFamily="@font/task_roboto_bold"
-                                    android:text="🔒 Special Tool"
+                                    android:text="🔒 Loan &amp; EMI"
                                     android:textColor="#0F172A"
                                     android:textSize="12sp" />
 
@@ -1001,7 +1197,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="6dp"
                                     android:fontFamily="@font/task_roboto_bold"
-                                    android:text="🔒 Special Tool"
+                                    android:text="🔒 Mileage &amp; Fuel"
                                     android:textColor="#0F172A"
                                     android:textSize="12sp" />
 
@@ -1147,7 +1343,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="6dp"
                                     android:fontFamily="@font/task_roboto_bold"
-                                    android:text="🔒 Special Tool"
+                                    android:text="🔒 Resale Value"
                                     android:textColor="#0F172A"
                                     android:textSize="12sp" />
 
@@ -1280,7 +1476,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="6dp"
                                     android:fontFamily="@font/task_roboto_bold"
-                                    android:text="🔒 Special Tool"
+                                    android:text="🔒 RTO Forms Hub"
                                     android:textColor="#0F172A"
                                     android:textSize="12sp" />
 
@@ -1452,7 +1648,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="@font/task_roboto_bold"
-                                    android:text="🔒 Special Vault Locked"
+                                    android:text="🔒 Vehicle Document Vault"
                                     android:textColor="#0F172A"
                                     android:textSize="13sp" />
 
@@ -1461,7 +1657,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="1dp"
                                     android:fontFamily="@font/task_roboto_regular"
-                                    android:text="Watch video ad to access vault"
+                                    android:text="RC, DL &amp; PUC Renewal Reminder"
                                     android:textColor="#64748B"
                                     android:textSize="10.5sp" />
                             </LinearLayout>
