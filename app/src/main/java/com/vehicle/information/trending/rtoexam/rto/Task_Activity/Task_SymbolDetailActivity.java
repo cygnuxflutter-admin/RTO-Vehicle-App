@@ -68,10 +68,10 @@ public class Task_SymbolDetailActivity extends AllBaseActivity {
 
     // 5. Road & Signals (12 items)
     int[] roadsignals_img_ary = {
-            R.drawable.ic_road_1, R.drawable.ic_road_2, R.drawable.ic_road_3,
-            R.drawable.ic_road_4, R.drawable.ic_road_5, R.drawable.ic_road_6,
-            R.drawable.ic_road_7, R.drawable.ic_road_8, R.drawable.ic_road_9,
-            R.drawable.ic_road_10, R.drawable.ic_road_11, R.drawable.ic_road_12
+            R.drawable.ic_road_3, R.drawable.ic_road_8, R.drawable.ic_road_4,
+            R.drawable.ic_road_2, R.drawable.ic_road_6, R.drawable.ic_road_5,
+            R.drawable.ic_road_10, R.drawable.ic_road_7, R.drawable.ic_road_1,
+            R.drawable.ic_road_9, R.drawable.ic_road_12, R.drawable.ic_road_11
     };
 
     // 6. Traffic Police Signals (9 items)

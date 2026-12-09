@@ -204,11 +204,11 @@ public class Task_SymbolDataProvider {
     // 4. DRIVING RULES (5 ITEMS)
     // ==========================================
     private static final String[] DRIVING_RULES_EN = {
-            "I intend to move in to the left or turn left.",
-            "I intend to move out of the right or changing the lane or turn right.",
+            "I intend to move into the left lane or turn left.",
+            "I intend to move out to the right, change lanes, or turn right.",
             "I intend to stop.",
             "I intend to slow down.",
-            "Indicating the car following you to over take."
+            "Indicating to the vehicle following behind that it is safe to overtake."
     };
 
     private static final String[] DRIVING_RULES_GU = {
@@ -271,7 +271,7 @@ public class Task_SymbolDataProvider {
             "To stop vehicles coming from front",
             "To stop vehicles approaching from behind",
             "To stop vehicles approaching from right to allow vehicles from the left to turn right",
-            "Warning signal closing all vehicles"
+            "Warning signal stopping all vehicles"
     };
 
     private static final String[] POLICE_SIGNALS_GU = {
@@ -354,14 +354,14 @@ public class Task_SymbolDataProvider {
             "Lane Line And Broken Centre Line",
             "Centre Barrier Line Marking For A Four Lane Road",
             "Centre Barrier Line Marking For A Six Lane Road",
-            "Double White/Yellow Lines:\nUsed where visibility is restricted in both directions.",
-            "Combination Of Solid And Broken Lines:\nIf the line on your side is broken, you may cross or straddle it. OverTake - but only if it is safe to do so.\nIf the line on your side is continious you must not cross or straddle it.",
-            "Stop Line:\nA stop line is a single solid transverse line painted before the intersecting edge of the road junction/ intersection.",
+            "Double White/Yellow Lines:\nDouble continuous white/yellow centre lines indicate that crossing or straddling the lines is prohibited. Follow the applicable road markings and traffic signs.",
+            "Combination Of Solid And Broken Lines:\nIf the line on your side is broken, you may cross or straddle it to overtake, but only if it is safe to do so.\nIf the line on your side is continuous, you must not cross or straddle it.",
+            "Stop Line:\nA stop line is a single solid transverse line painted before the intersecting edge of the road junction/intersection.",
             "Give Way Line:\nThe give way line is usually a double dotted line marked transversely at junctions.",
-            "Border or Edge Lines:\nThese are continuous lines at the edge of the carriageway and mark the limits of the main carriageway upto which a driver can safely venture.",
+            "Border or Edge Lines:\nThese are continuous lines at the edge of the carriageway and mark the limits of the main carriageway up to which a driver can safely venture.",
             "Parking Prohibited Lines:\nA solid continuous yellow line painted on the kerb or edge of the carriageway along with a \"No-parking\" sign indicates the extent of no-parking area.",
-            "Yellow Box Junctions or Keep Clear:\nThese are yellow crossed diagonal lines within the box. The vehicles should cross it only if they have a clear space available ahead of the yellow box. In this marked area vehicles must not stop even briefly.",
-            "Pedestrian Crossings\nThese are alternate black and white stripes painted parallel to the road generally known as zebra crossing. Pedestrians must cross only at the point where these lines are provided and when the signal is in their favour at controlled crossings. You must stop and give way to pedestrians at these crossings."
+            "Yellow Box Junctions or Keep Clear:\nThese are yellow crossed diagonal lines within the box. Vehicles should enter it only if they have a clear exit space available ahead of the yellow box. In this marked area vehicles must not stop even briefly.",
+            "Pedestrian Crossings:\nThese are alternate black and white stripes painted across the road, generally known as a zebra crossing. Pedestrians should cross at these lines (following signals at controlled crossings). Drivers must stop and give way to pedestrians at unsignalled crossings."
     };
 
     private static final String[] ROAD_SIGNALS_GU = {
@@ -369,7 +369,7 @@ public class Task_SymbolDataProvider {
             "લેન લાઇન અને તૂટક મધ્ય રેખા (બ્રોકન સેન્ટર લાઇન)",
             "ચાર લેન વાળા રસ્તા માટે મધ્ય બેરિયર રેખા માર્કિંગ",
             "છ લેન વાળા રસ્તા માટે મધ્ય બેરિયર રેખા માર્કિંગ",
-            "બેવડી સફેદ / પીળી રેખાઓ:\nજ્યાં બંને દિશામાં વિઝિબિલિટી (જોવાનું) મર્યાદિત હોય ત્યાં વપરાય છે.",
+            "બેવડી સફેદ / પીળી રેખાઓ:\nબેવડી સળંગ સફેદ કે પીળી મધ્ય રેખાઓ દર્શાવે છે કે તેને ઓળંગવી કે તેના પર વાહન ચલાવવું મનાઈ છે. લાગુ પડતા રોડ માર્કિંગ્સ અને ટ્રાફિક ચિહ્નોનું પાલન કરો.",
             "સળંગ અને તૂટક રેખાઓનું સંયોજન:\nજો તમારી બાજુની રેખા તૂટક હોય તો તમે સુરક્ષિત રીતે ઓવરટેક કરી શકો છો.\nજો તમારી તરફ સળંગ રેખા હોય તો તેને ક્રોસ કરવાની મનાઈ છે.",
             "સ્ટોપ લાઇન:\nજંક્શન કે ચાર રસ્તા પહેલા દોરેલી સળંગ રેખા જ્યાં વાહન થોભાવવું ફરજિયાત છે.",
             "ગિવ વે (રસ્તો આપો) લાઇન:\nજંક્શન પર દોરેલી બેવડી ટપકાંવાળી રેખા જે અન્ય વાહનોને પ્રાથમિકતા આપવાનો સંકેત આપે છે.",
@@ -384,7 +384,7 @@ public class Task_SymbolDataProvider {
             "लेन लाइन और टूटी हुई मध्य रेखा",
             "चार लेन वाली सड़क के लिए मध्य बैरियर लाइन मार्किंग",
             "छह लेन वाली सड़क के लिए मध्य बैरियर लाइन मार्किंग",
-            "डबल सफेद / पीली लाइनें:\nजहाँ दोनों दिशाओं में दृश्यता सीमित हो वहाँ उपयोग की जाती हैं।",
+            "डबल सफेद / पीली लाइनें:\nदोहरी लगातार सफेद या पीली मध्य रेखाएं दर्शाती हैं कि इन्हें पार करना या इनके ऊपर चलाना निषिद्ध है। लागू सड़क चिह्नों और यातायात संकेतों का पालन करें।",
             "ठोस और टूटी हुई लाइनों का संयोजन:\nयदि आपकी तरफ की लाइन टूटी हुई है, तो आप सुरक्षित होने पर ओवरटेक कर सकते हैं।\nयदि आपकी तरफ सीधी ठोस लाइन है, तो उसे पार न करें।",
             "स्टॉप लाइन:\nचौराहे या जंक्शन से पहले खींची गई ठोस रेखा जहाँ वाहन रोकना अनिवार्य होता है।",
             "रास्ता दें लाइन:\nजंक्शनों पर बनी डबल डॉटेड लाइन जो मुख्य सड़क के वाहनों को पहले जाने का रास्ता देने का संकेत देती है।",
@@ -399,7 +399,7 @@ public class Task_SymbolDataProvider {
             "लेन रेषा आणि तुटक मध्य रेषा",
             "चार पदरी रस्त्यासाठी मध्य अडथळा (बॅरियर) रेषा मार्किंग",
             "सहा पदरी रस्त्यासाठी मध्य अडथळा (बॅरियर) रेषा मार्किंग",
-            "डबल पांढऱ्या / पिवळ्या रेषा:\nदोन्ही बाजूंनी दृश्यमानता मर्यादित असलेल्या ठिकाणी वापरली जाते.",
+            "डबल पांढऱ्या / पिवळ्या रेषा:\nदोन सलग पांढऱ्या किंवा पिवळ्या मध्य रेषा ओलांडणे किंवा त्यावरून वाहन चालवणे निषिद्ध आहे. लागू असलेले रस्ते चिन्हे आणि वाहतूक संकेतांचे पालन करा.",
             "सलग आणि तुटक रेषांचे संयोजन:\nजर तुमच्या बाजूची रेषा तुटक असेल, तर तुम्ही सुरक्षित असल्यास ओव्हरटेक करू शकता.\nजर तुमच्या बाजूची रेषा सलग असेल, तर ती ओलांडू नका.",
             "स्टॉप लाइन:\nचौक किंवा जंक्शनच्या आधी काढलेली पांढरी रेषा जिथे वाहन थांबवणे बंधनकारक आहे.",
             "गिव्ह वे (रस्ता द्या) लाइन:\nजंक्शनवर मुख्य रस्त्यावरील वाहनांना मार्ग देण्यासाठी काढलेली दुहेरी ठिपके असलेली रेषा.",
@@ -414,7 +414,7 @@ public class Task_SymbolDataProvider {
             "ಲೇನ್ ಲೈನ್ ಮತ್ತು ಮುರಿದ ಮಧ್ಯದ ರೇಖೆ",
             "ನಾಲ್ಕು ಪಥಗಳ ರಸ್ತೆಗಾಗಿ ಮಧ್ಯ ತಡೆಗೋಡೆ ರೇಖೆ",
             "ಆರು ಪಥಗಳ ರಸ್ತೆಗಾಗಿ ಮಧ್ಯ ತಡೆಗೋಡೆ ರೇಖೆ",
-            "ಡಬಲ್ ಬಿಳಿ/ಹಳದಿ ರೇಖೆಗಳು:\nಎರಡೂ ದಿಕ್ಕುಗಳಲ್ಲಿ ಗೋಚರತೆ ಸೀಮಿತವಾಗಿರುವ ಸ್ಥಳಗಳಲ್ಲಿ ಬಳಸಲಾಗುತ್ತದೆ.",
+            "ಡಬಲ್ ಬಿಳಿ/ಹಳದಿ ರೇಖೆಗಳು:\nಎರಡು ನಿರಂತರ ಬಿಳಿ ಅಥವಾ ಹಳದಿ ಮಧ್ಯ ರೇಖೆಗಳನ್ನು ದಾಟುವುದು ಅಥವಾ ಅವುಗಳ ಮೇಲೆ ಚಲಿಸುವುದು ನಿಷೇಧಿಸಲಾಗಿದೆ. ಅನ್ವಯವಾಗುವ ರಸ್ತೆ ಗುರುತುಗಳು ಮತ್ತು ಸಂಚಾರ ಚಿಹ್ನೆಗಳನ್ನು ಪಾಲಿಸಿ.",
             "ಘನ ಮತ್ತು ಮುರಿದ ರೇಖೆಗಳ ಸಂಯೋಜನೆ:\nನಿಮ್ಮ ಕಡೆಯ ರೇಖೆ ಮುರಿದಿದ್ದರೆ, ಸುರಕ್ಷಿತವಾಗಿದ್ದರೆ ನೀವು ಓವರ್ಟೇಕ್ ಮಾಡಬಹುದು.\nನಿಮ್ಮ ಕಡೆಯ ರೇಖೆ ಘನವಾಗಿದ್ದರೆ, ಅದನ್ನು ದಾಟಬೇಡಿ.",
             "ಸ್ಟಾಪ್ ಲೈನ್:\nಜಂಕ್ಷನ್‌ಗಿಂತ ಮೊದಲು ಬಿಡಿಸಲಾದ ನೇರ ರೇಖೆ, ಇಲ್ಲಿ ವಾಹನ ನಿಲ್ಲಿಸುವುದು ಕಡ್ಡಾಯ.",
             "ದಾರಿ ಕೊಡಿ (Give Way) ಲೈನ್:\nಜಂಕ್ಷನ್‌ಗಳಲ್ಲಿ ಮುಖ್ಯ ರಸ್ತೆಯ ವಾಹನಗಳಿಗೆ ದಾರಿ ನೀಡಲು ಗುರುತಿಸಲಾದ ಡಬಲ್ ಚುಕ್ಕಿ ರೇಖೆ.",
@@ -429,7 +429,7 @@ public class Task_SymbolDataProvider {
             "లేన్ లైన్ మరియు విరిగిన సెంటర్ లైన్",
             "నాలుగు లేన్ల రోడ్డు కోసం సెంటర్ బారియర్ లైన్",
             "ఆరు లేన్ల రోడ్డు కోసం సెంటర్ బారియర్ లైన్",
-            "డబుల్ తెలుపు/పసుపు గీతలు:\nరెండు దిశలలో దృశ్యమానత పరిమితంగా ఉన్నప్పుడు ఉపయోగిస్తారు.",
+            "డబుల్ తెలుపు/పసుపు గీతలు:\nరెండు నిరంతర తెలుపు లేదా పసుపు మధ్య గీతలను దాటడం లేదా వాటిపై నడపడం నిషేధించబడింది. వర్తించే రోడ్డు గుర్తులు మరియు ట్రాఫిక్ సంకేతాలను అనుసరించండి.",
             "ఘన మరియు విరిగిన గీతల కలయిక:\nమీ వైపు గీత విరిగి ఉంటే, సురక్షితంగా ఉన్నప్పుడు ఓవర్‌టేక్ చేయవచ్చు.\nమీ వైపు నిరంతర గీత ఉంటే, దాటకూడదు.",
             "స్టాప్ లైన్:\nకూడలికి ముందు గీసిన తెల్లటి గీత, ఇక్కడ వాహనాన్ని ఆపడం తప్పనిసరి.",
             "దారి ఇవ్వండి (Give Way) లైన్:\nకూడళ్ల వద్ద ప్రధాన రహదారి వాహనాలకు దారి ఇవ్వడానికి చుక్కల గీత.",
@@ -444,7 +444,7 @@ public class Task_SymbolDataProvider {
             "லேன் கோடு மற்றும் உடைந்த மத்திய கோடு",
             "நான்கு வழிச் சாலைக்கான மத்திய தடுப்புக் கோடு",
             "ஆறு வழிச் சாலைக்கான மத்திய தடுப்புக் கோடு",
-            "இரட்டை வெள்ளை/மஞ்சள் கோடுகள்:\nஇரு திசைகளிலும் பார்வை குறைவாக உள்ள இடங்களில் பயன்படுத்தப்படுகிறது.",
+            "இரட்டை வெள்ளை/மஞ்சள் கோடுகள்:\nஇரட்டை தொடர்ச்சியான வெள்ளை அல்லது மஞ்சள் நடுக்கோடுகளைக் கடக்கவோ அதன் மீது ஓட்டவோ தடை செய்யப்பட்டுள்ளது. பொருந்தக்கூடிய சாலைக் குறிகள் மற்றும் போக்குவரத்து சின்னங்களைப் பின்பற்றவும்.",
             "தொடர்ச்சியான மற்றும் உடைந்த கோடுகளின் சேர்க்கை:\nஉங்கள் பக்கமுள்ள கோடு உடைந்திருந்தால், பாதுகாப்பாக இருந்தால் முந்திச் செல்லலாம்.\nஉங்கள் பக்கமுள்ள கோடு தொடர்ச்சியாக இருந்தால் கடக்கக் கூடாது.",
             "ஸ்டாப் கோடு (Stop Line):\nசந்திப்புக்கு முன்னால் போடப்பட்ட நேரான கோடு, இங்கு வாகனத்தை நிறுத்துவது கட்டாயம்.",
             "வழி விடுங்கள் கோடு (Give Way Line):\nசந்திப்புகளில் முக்கிய சாலை வாகனங்களுக்கு முன்னுரிமை அளிக்க வரையப்பட்ட இரட்டைப் புள்ளி கோடு.",

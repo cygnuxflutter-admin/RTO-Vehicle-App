@@ -111,7 +111,7 @@ public class Task_RulesActivity extends AllBaseActivity {
 
     private void setupRulesData() {
         rulesList = new ArrayList<>();
-        rulesList.add(new Task_RuleModel("temp_reg", "Temporary Registration", "1 Month validity & required documents", "REGISTRATION", "FORM 20 • REGISTRATION", R.drawable.icon_3d_temp_reg, "file:///android_asset/temporaryRegistration.html", "#EFF6FF", "#1D4ED8"));
+        rulesList.add(new Task_RuleModel("temp_reg", "Temporary Registration", "Up to 6 Months validity & required documents", "REGISTRATION", "FORM 20 • REGISTRATION", R.drawable.icon_3d_temp_reg, "file:///android_asset/temporaryRegistration.html", "#EFF6FF", "#1D4ED8"));
         rulesList.add(new Task_RuleModel("perm_reg", "Permanent Registration", "Road tax, chassis verification & smart card RC", "REGISTRATION", "FORM 20/21 • REGISTRATION", R.drawable.icon_3d_perm_reg, "file:///android_asset/permanentRegistration.html", "#F0FDF4", "#15803D"));
         rulesList.add(new Task_RuleModel("renewal_reg", "Renewal of Registration", "15-Year vehicle fitness renewal procedure", "RC SERVICES", "FORM 25 • RC SERVICES", R.drawable.icon_3d_renewal, "file:///android_asset/rcRenewal.html", "#FEFCE8", "#A16207"));
         rulesList.add(new Task_RuleModel("duplicate_rc", "Duplicate RC Book", "Application for lost, torn or stolen RC", "RC SERVICES", "FORM 26 • RC SERVICES", R.drawable.icon_3d_duplicate_rc, "file:///android_asset/duplicateRC.html", "#FDF2F8", "#BE185D"));

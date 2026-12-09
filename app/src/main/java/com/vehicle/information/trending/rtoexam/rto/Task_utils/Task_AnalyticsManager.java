@@ -27,6 +27,7 @@ import com.vehicle.information.trending.rtoexam.rto.BuildConfig;
 public class Task_AnalyticsManager {
 
     private static final String TAG = "FIREBASE_ANALYTICS";
+    private static final String REVENUE_TAG = "REVENUE_TRACKER";
 
     // Ad Format Constants
     public static final String FORMAT_BANNER = "banner";
@@ -44,6 +45,7 @@ public class Task_AnalyticsManager {
     public static final String EVENT_AD_LOAD_FAILED = "ad_load_failed";
     public static final String EVENT_AD_SHOW_ATTEMPT = "ad_show_attempt";
     public static final String EVENT_AD_SHOW_FAILED = "ad_show_failed";
+    public static final String EVENT_AD_SHOWN = "ad_shown";
     public static final String EVENT_AD_IMPRESSION = "ad_impression";
     public static final String EVENT_AD_CLICKED = "ad_clicked";
     public static final String EVENT_AD_DISMISSED = "ad_dismissed";
@@ -107,6 +109,7 @@ public class Task_AnalyticsManager {
     private String mLastTrackedScreen = null;
     private long mLastScreenTime = 0;
     private static final long SCREEN_DEDUPLICATION_WINDOW_MS = 600;
+    private volatile String mCachedTrafficType = "";
 
     private Task_AnalyticsManager(@NonNull Context context) {
         this.mAppContext = context.getApplicationContext();
@@ -333,7 +336,7 @@ public class Task_AnalyticsManager {
     }
 
     /**
-     * Logs an actual SDK-verified ad impression callback.
+     * Logs when an ad becomes visible on screen (separated from paid ad_impression revenue event).
      */
     public void trackAdImpression(String adFormat, String adUnitId, String placement, String screenName) {
         try {
@@ -343,8 +346,12 @@ public class Task_AnalyticsManager {
             bundle.putString(PARAM_AD_PLACEMENT, placement);
             bundle.putString(PARAM_SCREEN_NAME, screenName);
 
-            logEventInternal(EVENT_AD_IMPRESSION, bundle);
-            logDebug("👀 [AD_IMPRESSION] format=" + adFormat + " placement=" + placement + " screen=" + screenName);
+            logEventInternal(EVENT_AD_SHOWN, bundle);
+            Log.i(REVENUE_TAG, "👀 [AD_SHOWN] format=" + (adFormat != null ? adFormat.toUpperCase(java.util.Locale.US) : "UNKNOWN")
+                    + " | screen=" + screenName + " | placement=" + placement
+                    + " | unit=" + sanitizeAdUnit(adUnitId)
+                    + " | firebase=" + (mFirebaseAnalytics != null ? "SENT" : "NULL"));
+            logDebug("👀 [AD_SHOWN] format=" + adFormat + " placement=" + placement + " screen=" + screenName);
         } catch (Exception e) {
             Log.e(TAG, "Error in trackAdImpression: " + e.getMessage());
         }
@@ -511,19 +518,25 @@ public class Task_AnalyticsManager {
         try {
             long valueMicros = adValue.getValueMicros();
             double valueNormalized = valueMicros / 1000000.0;
-            String currency = adValue.getCurrencyCode();
+            String rawCurrency = adValue.getCurrencyCode();
+            String currency = (rawCurrency != null && !rawCurrency.trim().isEmpty()) ? rawCurrency.trim() : "USD";
             int precisionType = adValue.getPrecisionType();
 
             // 1. Firebase Standard Ad Revenue Event (AD_IMPRESSION)
             Bundle standardBundle = new Bundle();
             standardBundle.putDouble(FirebaseAnalytics.Param.VALUE, valueNormalized);
-            standardBundle.putString(FirebaseAnalytics.Param.CURRENCY, currency != null ? currency : "USD");
+            standardBundle.putString(FirebaseAnalytics.Param.CURRENCY, currency);
             standardBundle.putString(FirebaseAnalytics.Param.AD_PLATFORM, "AdMob");
             standardBundle.putString(FirebaseAnalytics.Param.AD_FORMAT, adFormat);
             standardBundle.putString(FirebaseAnalytics.Param.AD_UNIT_NAME, sanitizeAdUnit(adUnitId));
             standardBundle.putString("ad_unit_id", sanitizeAdUnit(adUnitId));
             standardBundle.putInt("precision", precisionType);
             standardBundle.putString("formatted_revenue", String.format(java.util.Locale.US, "%.6f", valueNormalized));
+            standardBundle.putString(PARAM_SCREEN_NAME, screenName);
+            standardBundle.putString(PARAM_AD_PLACEMENT, placement);
+            if (mCachedTrafficType != null && !mCachedTrafficType.isEmpty()) {
+                standardBundle.putString("traffic_type", mCachedTrafficType);
+            }
             if (network != null && !network.isEmpty()) {
                 standardBundle.putString(FirebaseAnalytics.Param.AD_SOURCE, network);
             }
@@ -539,14 +552,33 @@ public class Task_AnalyticsManager {
             customBundle.putString(PARAM_AD_PLACEMENT, placement);
             customBundle.putString(PARAM_SCREEN_NAME, screenName);
             customBundle.putLong(PARAM_VALUE_MICROS, valueMicros);
-            customBundle.putString(FirebaseAnalytics.Param.CURRENCY, currency != null ? currency : "USD");
+            customBundle.putString(FirebaseAnalytics.Param.CURRENCY, currency);
             customBundle.putInt(PARAM_PRECISION_TYPE, precisionType);
             customBundle.putString(PARAM_AD_NETWORK, network != null ? network : "AdMob");
 
             logEventInternal(EVENT_AD_PAID_REVENUE, customBundle);
 
+            String formattedRev = String.format(java.util.Locale.US, "%.6f", valueNormalized);
+            String cleanAdUnit = sanitizeAdUnit(adUnitId);
+            String statusMsg = (mFirebaseAnalytics != null)
+                    ? "SUCCESSFULLY SENT TO FIREBASE (ad_impression + ad_paid_revenue)"
+                    : "SKIPPED (mFirebaseAnalytics is null)";
+
+            Log.e(REVENUE_TAG, "=================================================");
+            Log.e(REVENUE_TAG, "💰💰💰 [AD REVENUE RECEIVED AND LOGGED TO FIREBASE] 💰💰💰");
+            Log.e(REVENUE_TAG, ">>> AD FORMAT    : " + (adFormat != null ? adFormat.toUpperCase(java.util.Locale.US) : "UNKNOWN"));
+            Log.e(REVENUE_TAG, ">>> SCREEN NAME  : " + screenName);
+            Log.e(REVENUE_TAG, ">>> PLACEMENT    : " + placement);
+            Log.e(REVENUE_TAG, ">>> REVENUE VALUE: $" + formattedRev + " " + currency);
+            Log.e(REVENUE_TAG, ">>> VALUE MICROS : " + valueMicros);
+            Log.e(REVENUE_TAG, ">>> PRECISION    : " + precisionType);
+            Log.e(REVENUE_TAG, ">>> AD UNIT ID   : " + cleanAdUnit);
+            Log.e(REVENUE_TAG, ">>> STATUS       : " + statusMsg);
+            Log.e(REVENUE_TAG, "=================================================");
+
             logDebug("💰 [AD_REVENUE] format=" + adFormat + " placement=" + placement + " revenue=" + valueNormalized + " " + currency + " (micros=" + valueMicros + ")");
         } catch (Exception e) {
+            Log.e(REVENUE_TAG, "Error in trackAdRevenue: " + e.getMessage());
             Log.e(TAG, "Error in trackAdRevenue: " + e.getMessage());
         }
     }
@@ -743,6 +775,66 @@ public class Task_AnalyticsManager {
         }
     }
 
+    public void applySavedTrafficProperties(@Nullable String trafficType, @Nullable String installSource, @Nullable String installMedium) {
+        try {
+            String safeTraffic = sanitizeUserProp(trafficType, "organic");
+            String safeSource = sanitizeUserProp(installSource, "direct_or_unknown");
+            String safeMedium = sanitizeUserProp(installMedium, "none");
+            mCachedTrafficType = safeTraffic;
+            if (mFirebaseAnalytics != null) {
+                mFirebaseAnalytics.setUserProperty("traffic_type", safeTraffic);
+                mFirebaseAnalytics.setUserProperty("install_source", safeSource);
+                mFirebaseAnalytics.setUserProperty("install_medium", safeMedium);
+            }
+        } catch (Exception e) {
+            Log.e(TAG, "Error applying saved traffic properties: " + e.getMessage());
+        }
+    }
+
+    public void trackInstallAttribution(@NonNull String trafficType,
+                                        boolean isPaid,
+                                        @Nullable String utmSource,
+                                        @Nullable String utmMedium,
+                                        @Nullable String utmCampaign,
+                                        boolean hasGclid,
+                                        long clickTimestampSec,
+                                        long installTimestampSec) {
+        try {
+            String safeTraffic = sanitizeUserProp(trafficType, "organic");
+            String safeSource = sanitizeUserProp(utmSource, "direct_or_unknown");
+            String safeMedium = sanitizeUserProp(utmMedium, "none");
+            String safeCampaign = sanitizeErrorMessage(utmCampaign != null ? utmCampaign : "none");
+            mCachedTrafficType = safeTraffic;
+
+            if (mFirebaseAnalytics != null) {
+                mFirebaseAnalytics.setUserProperty("traffic_type", safeTraffic);
+                mFirebaseAnalytics.setUserProperty("install_source", safeSource);
+                mFirebaseAnalytics.setUserProperty("install_medium", safeMedium);
+            }
+
+            Bundle bundle = new Bundle();
+            bundle.putString("traffic_type", safeTraffic);
+            bundle.putInt("is_paid", isPaid ? 1 : 0);
+            bundle.putString("utm_source", safeSource);
+            bundle.putString("utm_medium", safeMedium);
+            bundle.putString("utm_campaign", safeCampaign);
+            bundle.putInt("has_gclid", hasGclid ? 1 : 0);
+            bundle.putLong("click_timestamp", Math.max(0L, clickTimestampSec));
+            bundle.putLong("install_timestamp", Math.max(0L, installTimestampSec));
+
+            logEventInternal("install_attribution", bundle);
+            logDebug("🎯 [ATTRIBUTION] traffic_type=" + safeTraffic + ", source=" + safeSource + ", medium=" + safeMedium + ", paid=" + isPaid);
+        } catch (Exception e) {
+            Log.e(TAG, "Error tracking install attribution: " + e.getMessage());
+        }
+    }
+
+    private String sanitizeUserProp(@Nullable String val, @NonNull String fallback) {
+        if (val == null || val.trim().isEmpty()) return fallback;
+        String trimmed = val.trim();
+        return trimmed.length() > 36 ? trimmed.substring(0, 36) : trimmed;
+    }
+
     public void trackCustomEvent(@NonNull String eventName, @Nullable Bundle bundle) {
         logEventInternal(eventName, bundle != null ? bundle : new Bundle());
     }
@@ -753,6 +845,9 @@ public class Task_AnalyticsManager {
 
     private void logEventInternal(@NonNull String eventName, @NonNull Bundle bundle) {
         try {
+            if (mCachedTrafficType != null && !mCachedTrafficType.isEmpty() && !bundle.containsKey("traffic_type")) {
+                bundle.putString("traffic_type", mCachedTrafficType);
+            }
             if (mFirebaseAnalytics != null) {
                 mFirebaseAnalytics.logEvent(eventName, bundle);
             }

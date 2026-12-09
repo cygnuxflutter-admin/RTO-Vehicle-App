@@ -52,11 +52,12 @@ public class Task_NativeAdUtil {
         STANDARD, MEDIUM, COMPACT, DIALOG
     }
 
-    // RecyclerView Position Caching & Fast-scroll Guards
-    private static final Map<Integer, NativeAd> nativeAdCache = new ConcurrentHashMap<>();
-    private static final Map<Integer, NativeAdView> nativeAdViewCache = new ConcurrentHashMap<>();
-    private static final Set<Integer> loadingPositions = ConcurrentHashMap.newKeySet();
-    private static final Set<Integer> failedPositions = ConcurrentHashMap.newKeySet();
+    // RecyclerView Position Caching & Fast-scroll Guards (Scoped per Activity instance)
+    private static final Map<String, NativeAd> nativeAdCache = new ConcurrentHashMap<>();
+    private static final Map<String, NativeAdView> nativeAdViewCache = new ConcurrentHashMap<>();
+    private static final Set<String> loadingPositions = ConcurrentHashMap.newKeySet();
+    private static final Set<String> failedPositions = ConcurrentHashMap.newKeySet();
+    private static final Set<String> observedActivityPrefixes = ConcurrentHashMap.newKeySet();
 
     // Circuit Breaker & Throttling
     private static long lastGlobalNativeRequestTime = 0;
@@ -252,8 +253,66 @@ public class Task_NativeAdUtil {
         void onAdFailed(int position);
     }
 
+    private static String getActivityCachePrefix(Activity activity) {
+        return activity.getClass().getSimpleName() + "_" + System.identityHashCode(activity) + "_";
+    }
+
+    private static String getListCacheKey(Activity activity, int position) {
+        return getActivityCachePrefix(activity) + position;
+    }
+
+    private static void registerListCleanupObserver(Activity activity) {
+        if (!(activity instanceof androidx.lifecycle.LifecycleOwner)) return;
+        final String prefix = getActivityCachePrefix(activity);
+        if (!observedActivityPrefixes.add(prefix)) return;
+        ((androidx.lifecycle.LifecycleOwner) activity).getLifecycle().addObserver(new androidx.lifecycle.DefaultLifecycleObserver() {
+            @Override
+            public void onDestroy(@NonNull androidx.lifecycle.LifecycleOwner owner) {
+                observedActivityPrefixes.remove(prefix);
+                clearActivityCache(prefix);
+                owner.getLifecycle().removeObserver(this);
+            }
+        });
+    }
+
+    private static void clearActivityCache(String prefix) {
+        if (prefix == null) return;
+        for (String key : new java.util.ArrayList<>(nativeAdCache.keySet())) {
+            if (key.startsWith(prefix)) {
+                NativeAd ad = nativeAdCache.remove(key);
+                if (ad != null) {
+                    try { ad.destroy(); } catch (Exception ignored) {}
+                }
+            }
+        }
+        for (String key : new java.util.ArrayList<>(nativeAdViewCache.keySet())) {
+            if (key.startsWith(prefix)) {
+                nativeAdViewCache.remove(key);
+            }
+        }
+        for (String key : new java.util.ArrayList<>(loadingPositions)) {
+            if (key.startsWith(prefix)) loadingPositions.remove(key);
+        }
+        for (String key : new java.util.ArrayList<>(failedPositions)) {
+            if (key.startsWith(prefix)) failedPositions.remove(key);
+        }
+    }
+
     public static boolean isAdCachedForPosition(int position) {
-        return nativeAdViewCache.containsKey(position) || nativeAdCache.containsKey(position);
+        String suffix = "_" + position;
+        for (String key : nativeAdViewCache.keySet()) {
+            if (key.endsWith(suffix)) return true;
+        }
+        for (String key : nativeAdCache.keySet()) {
+            if (key.endsWith(suffix)) return true;
+        }
+        return false;
+    }
+
+    public static boolean isAdCachedForPosition(Activity activity, int position) {
+        if (activity == null) return false;
+        String key = getListCacheKey(activity, position);
+        return nativeAdViewCache.containsKey(key) || nativeAdCache.containsKey(key);
     }
 
     public static void loadNativeAdForPosition(final RelativeLayout container, final Activity activity, final int position, final LayoutType layoutType) {
@@ -267,6 +326,8 @@ public class Task_NativeAdUtil {
         }
 
         final String screenName = activity.getClass().getSimpleName();
+        final String cacheKey = getListCacheKey(activity, position);
+        registerListCleanupObserver(activity);
 
         Task_RemoteConfigManager rcManager = Task_RemoteConfigManager.getInstance(activity);
         if (!rcManager.isNativeAdEnabled(activity) || !Task_NetworkUtils.isNetworkAvailable(activity)) {
@@ -275,17 +336,22 @@ public class Task_NativeAdUtil {
             return;
         }
 
-        // 1. If this position has already failed in this session, DO NOT retry!
-        if (failedPositions.contains(position)) {
+        // 1. If this position has already failed on this screen session, DO NOT retry!
+        if (failedPositions.contains(cacheKey)) {
             collapseContainer(container);
             if (callback != null) callback.onAdFailed(position);
             return;
         }
 
-        if (nativeAdViewCache.containsKey(position)) {
-            NativeAdView cachedView = nativeAdViewCache.get(position);
+        if (nativeAdViewCache.containsKey(cacheKey)) {
+            NativeAdView cachedView = nativeAdViewCache.get(cacheKey);
             if (cachedView != null && cachedView.getParent() == null) {
+                final String cachedPlacement = "native_list_pos_" + position;
                 recordLog("🚀 [" + getFormattedTime() + "] [CACHE_VIEW_HIT] Screen: '" + screenName + "' | Position: " + position + " -> Instant View re-attachment (0ms)");
+                Task_AnalyticsManager.getInstance(activity).trackAdCacheHit(
+                        Task_AnalyticsManager.FORMAT_NATIVE_LIST, cachedPlacement, screenName);
+                Task_AnalyticsManager.getInstance(activity).trackAdShowAttempt(
+                        Task_AnalyticsManager.FORMAT_NATIVE_LIST, getNativeAdUnitId(activity), cachedPlacement, screenName, true);
                 container.removeAllViews();
                 container.addView(cachedView);
                 container.setVisibility(View.VISIBLE);
@@ -294,17 +360,22 @@ public class Task_NativeAdUtil {
             }
         }
 
-        if (nativeAdCache.containsKey(position)) {
-            NativeAd cachedAd = nativeAdCache.get(position);
+        if (nativeAdCache.containsKey(cacheKey)) {
+            NativeAd cachedAd = nativeAdCache.get(cacheKey);
             if (cachedAd != null) {
+                final String cachedPlacement = "native_list_pos_" + position;
                 recordLog("🚀 [" + getFormattedTime() + "] [CACHE_AD_HIT] Screen: '" + screenName + "' | Position: " + position + " -> Instant inflate from cached Ad (0ms)");
+                Task_AnalyticsManager.getInstance(activity).trackAdCacheHit(
+                        Task_AnalyticsManager.FORMAT_NATIVE_LIST, cachedPlacement, screenName);
+                Task_AnalyticsManager.getInstance(activity).trackAdShowAttempt(
+                        Task_AnalyticsManager.FORMAT_NATIVE_LIST, getNativeAdUnitId(activity), cachedPlacement, screenName, true);
                 showNativeAdInContainer(cachedAd, container, activity, layoutType);
                 if (callback != null) callback.onAdLoaded(position);
                 return;
             }
         }
 
-        if (loadingPositions.contains(position)) {
+        if (loadingPositions.contains(cacheKey)) {
             recordLog("⏳ [" + getFormattedTime() + "] [FAST_SCROLL_GUARD] Position " + position + " request already in flight. Skipping duplicate.");
             return;
         }
@@ -332,11 +403,14 @@ public class Task_NativeAdUtil {
             return;
         }
 
-        loadingPositions.add(position);
+        loadingPositions.add(cacheKey);
 
+        final String placement = "native_list_pos_" + position;
         final String adUnitId = getNativeAdUnitId(activity);
         if (adUnitId.isEmpty()) {
-            loadingPositions.remove(position);
+            loadingPositions.remove(cacheKey);
+            Task_AnalyticsManager.getInstance(activity).trackAdMissingConfig(
+                    Task_AnalyticsManager.FORMAT_NATIVE_LIST, placement, screenName, "GoogleNativeAd ID empty");
             collapseContainer(container);
             if (callback != null) callback.onAdFailed(position);
             return;
@@ -346,30 +420,38 @@ public class Task_NativeAdUtil {
 
         final long positionStartTime = System.currentTimeMillis();
         lastGlobalNativeRequestTime = positionStartTime;
-        final String placement = "native_list_pos_" + position;
         recordLog("📡 [" + getFormattedTime() + "] [LIST_AD_REQUEST] Screen: '" + screenName + "' | Position: " + position + " | ID: " + adUnitId);
+        final Task_AnalyticsManager.AdRequestTracker tracker = Task_AnalyticsManager.getInstance(activity)
+                .trackAdRequest(Task_AnalyticsManager.FORMAT_NATIVE_LIST, adUnitId, placement, screenName);
 
         AdLoader.Builder builder = new AdLoader.Builder(activity, adUnitId);
         builder.forNativeAd(nativeAd -> {
             lastAdMobNativeFailureTime = 0; // Reset circuit breaker
             final long duration = System.currentTimeMillis() - positionStartTime;
-            loadingPositions.remove(position);
-            failedPositions.remove(position);
-            nativeAdCache.put(position, nativeAd);
-
-            recordLog("✅ [" + getFormattedTime() + "] [LIST_AD_LOADED] Screen: '" + screenName + "' | Position: " + position + " in " + duration + "ms! (Cached in memory)");
+            loadingPositions.remove(cacheKey);
+            failedPositions.remove(cacheKey);
 
             if (activity.isFinishing() || activity.isDestroyed()) {
                 nativeAd.destroy();
                 return;
             }
 
+            NativeAd oldCached = nativeAdCache.put(cacheKey, nativeAd);
+            if (oldCached != null && oldCached != nativeAd) {
+                try { oldCached.destroy(); } catch (Exception ignored) {}
+            }
+
+            recordLog("✅ [" + getFormattedTime() + "] [LIST_AD_LOADED] Screen: '" + screenName + "' | Position: " + position + " in " + duration + "ms! (Cached in memory)");
+            Task_AnalyticsManager.getInstance(activity).trackAdLoaded(tracker, false);
+
             nativeAd.setOnPaidEventListener(adValue -> {
                 recordLog("💰 [" + getFormattedTime() + "] [REVENUE_ILRD] List Position " + position + " | Value: " + adValue.getValueMicros() + " micros");
                 Task_AnalyticsManager.getInstance(activity).trackAdRevenue(
-                        Task_AnalyticsManager.FORMAT_NATIVE, adUnitId, placement, screenName, adValue, "AdMob");
+                        Task_AnalyticsManager.FORMAT_NATIVE_LIST, adUnitId, placement, screenName, adValue, "AdMob");
             });
 
+            Task_AnalyticsManager.getInstance(activity).trackAdShowAttempt(
+                    Task_AnalyticsManager.FORMAT_NATIVE_LIST, adUnitId, placement, screenName, false);
             showNativeAdInContainer(nativeAd, container, activity, layoutType);
             if (callback != null) callback.onAdLoaded(position);
         });
@@ -378,12 +460,29 @@ public class Task_NativeAdUtil {
             @Override
             public void onAdFailedToLoad(@NonNull LoadAdError loadAdError) {
                 final long duration = System.currentTimeMillis() - positionStartTime;
-                loadingPositions.remove(position);
-                failedPositions.add(position); // Permanently blacklist this position for this list session
+                loadingPositions.remove(cacheKey);
+                failedPositions.add(cacheKey); // Permanently blacklist this position for this screen session
                 lastAdMobNativeFailureTime = System.currentTimeMillis(); // Activate circuit breaker
                 recordLog("❌ [" + getFormattedTime() + "] [LIST_AD_FAILED] Position " + position + " after " + duration + "ms | Reason: " + loadAdError.getMessage() + " -> [Blacklisted for session]");
+                Task_AnalyticsManager.getInstance(activity).trackAdLoadFailed(
+                        tracker, loadAdError.getCode(), loadAdError.getMessage());
                 collapseContainer(container);
                 if (callback != null) callback.onAdFailed(position);
+            }
+
+            @Override
+            public void onAdImpression() {
+                recordLog("👀 [" + getFormattedTime() + "] [LIST_AD_IMPRESSION] Screen: '" + screenName + "' | Position: " + position);
+                Task_AnalyticsManager.getInstance(activity).trackAdImpression(
+                        Task_AnalyticsManager.FORMAT_NATIVE_LIST, adUnitId, placement, screenName);
+            }
+
+            @Override
+            public void onAdClicked() {
+                recordLog("👆 [" + getFormattedTime() + "] [LIST_AD_CLICKED] Screen: '" + screenName + "' | Position: " + position);
+                Task_AppOpenManager.onUserClickedAd();
+                Task_AnalyticsManager.getInstance(activity).trackAdClicked(
+                        Task_AnalyticsManager.FORMAT_NATIVE_LIST, adUnitId, placement, screenName);
             }
         });
 
@@ -577,6 +676,8 @@ public class Task_NativeAdUtil {
         nativeAdCache.clear();
         nativeAdViewCache.clear();
         loadingPositions.clear();
+        failedPositions.clear();
+        observedActivityPrefixes.clear();
         recordLog("🧹 [" + getFormattedTime() + "] [CLEANUP] Cleared " + count + " cached native ads from memory.");
     }
 }

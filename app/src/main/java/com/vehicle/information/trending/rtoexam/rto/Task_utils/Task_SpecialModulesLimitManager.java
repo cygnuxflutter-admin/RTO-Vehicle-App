@@ -231,6 +231,38 @@ public class Task_SpecialModulesLimitManager {
             if (tvBenefit2 != null) tvBenefit2.setText("✓ " + benefitHin);
             if (btnWatchAd != null) btnWatchAd.setText("वीडियो विज्ञापन देखें 🎬");
             if (btnCancel != null) btnCancel.setText("रद्द करें");
+        } else if ("marathi".equalsIgnoreCase(language)) {
+            if (tvBadge != null) tvBadge.setText("🔒 २४ तासांचा लॉक");
+            if (tvTitle != null) tvTitle.setText(modNameEng + " अनलॉक करा 🎬");
+            if (tvMessage != null) tvMessage.setText(modNameEng + " २४ तासांसाठी अनलॉक करण्यासाठी एक छोटा व्हिडिओ पहा.\n२४ तासांनंतर ते पुन्हा लॉक होईल.");
+            if (tvBenefit1 != null) tvBenefit1.setText("✓ २४ तासांसाठी पूर्ण प्रवेश");
+            if (tvBenefit2 != null) tvBenefit2.setText("✓ " + benefitEng);
+            if (btnWatchAd != null) btnWatchAd.setText("व्हिडिओ पहा 🎬");
+            if (btnCancel != null) btnCancel.setText("रद्द करा");
+        } else if ("kannada".equalsIgnoreCase(language)) {
+            if (tvBadge != null) tvBadge.setText("🔒 24 ಗಂಟೆಗಳ ಲಾಕ್");
+            if (tvTitle != null) tvTitle.setText(modNameEng + " ಅನ್‌ಲಾಕ್ ಮಾಡಿ 🎬");
+            if (tvMessage != null) tvMessage.setText(modNameEng + " 24 ಗಂಟೆಗಳ ಕಾಲ ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಒಂದು ಸಣ್ಣ ವೀಡಿಯೊ ನೋಡಿ.\n24 ಗಂಟೆಗಳ ನಂತರ ಅದು ಮತ್ತೆ ಲಾಕ್ ಆಗುತ್ತದೆ.");
+            if (tvBenefit1 != null) tvBenefit1.setText("✓ 24 ಗಂಟೆಗಳವರೆಗೆ ಪೂರ್ಣ ಪ್ರವೇಶ");
+            if (tvBenefit2 != null) tvBenefit2.setText("✓ " + benefitEng);
+            if (btnWatchAd != null) btnWatchAd.setText("ವೀಡಿಯೊ ನೋಡಿ 🎬");
+            if (btnCancel != null) btnCancel.setText("ರದ್ದುಮಾಡಿ");
+        } else if ("telugu".equalsIgnoreCase(language)) {
+            if (tvBadge != null) tvBadge.setText("🔒 24 గంటల లాక్");
+            if (tvTitle != null) tvTitle.setText(modNameEng + " అన్‌లాక్ చేయండి 🎬");
+            if (tvMessage != null) tvMessage.setText(modNameEng + " 24 గంటల పాటు అన్‌లాక్ చేయడానికి ఒక చిన్న వీడియో చూడండి.\n24 గంటల తర్వాత మళ్లీ లాక్ అవుతుంది.");
+            if (tvBenefit1 != null) tvBenefit1.setText("✓ 24 గంటల పాటు పూర్తి యాక్సెస్");
+            if (tvBenefit2 != null) tvBenefit2.setText("✓ " + benefitEng);
+            if (btnWatchAd != null) btnWatchAd.setText("వీడియో చూడండి 🎬");
+            if (btnCancel != null) btnCancel.setText("రద్దు చేయండి");
+        } else if ("tamil".equalsIgnoreCase(language)) {
+            if (tvBadge != null) tvBadge.setText("🔒 24 மணிநேர பூட்டு");
+            if (tvTitle != null) tvTitle.setText(modNameEng + " திறக்கவும் 🎬");
+            if (tvMessage != null) tvMessage.setText(modNameEng + " 24 மணிநேரத்திற்கு திறக்க ஒரு சிறிய வீடியோவைப் பார்க்கவும்.\n24 மணிநேரத்திற்குப் பிறகு மீண்டும் பூட்டப்படும்.");
+            if (tvBenefit1 != null) tvBenefit1.setText("✓ 24 மணிநேரத்திற்கு முழு அணுகல்");
+            if (tvBenefit2 != null) tvBenefit2.setText("✓ " + benefitEng);
+            if (btnWatchAd != null) btnWatchAd.setText("வீடியோவைப் பார்க்கவும் 🎬");
+            if (btnCancel != null) btnCancel.setText("ரத்து செய்");
         } else {
             if (tvBadge != null) tvBadge.setText("🔒 24 HOURS LOCK");
             if (tvTitle != null) tvTitle.setText("Unlock " + modNameEng + " 🎬");
@@ -264,6 +296,14 @@ public class Task_SpecialModulesLimitManager {
                                 successMsg = "🎉 " + finalModNameGuj + " ૨૪ કલાક માટે અનલૉક થઈ ગયું!";
                             } else if ("hindi".equalsIgnoreCase(language)) {
                                 successMsg = "🎉 " + finalModNameHin + " २४ घंटे के लिए अनलॉक हो गया!";
+                            } else if ("marathi".equalsIgnoreCase(language)) {
+                                successMsg = "🎉 " + finalModNameEng + " २४ तासांसाठी अनलॉक झाले!";
+                            } else if ("kannada".equalsIgnoreCase(language)) {
+                                successMsg = "🎉 " + finalModNameEng + " 24 ಗಂಟೆಗಳ ಕಾಲ ಅನ್‌ಲಾಕ್ ಆಗಿದೆ!";
+                            } else if ("telugu".equalsIgnoreCase(language)) {
+                                successMsg = "🎉 " + finalModNameEng + " 24 గంటల పాటు అన్‌లాక్ చేయబడింది!";
+                            } else if ("tamil".equalsIgnoreCase(language)) {
+                                successMsg = "🎉 " + finalModNameEng + " 24 மணிநேரத்திற்கு திறக்கப்பட்டது!";
                             } else {
                                 successMsg = "🎉 " + finalModNameEng + " unlocked for 24 hours!";
                             }
@@ -279,6 +319,14 @@ public class Task_SpecialModulesLimitManager {
                                 cancelMsg = "⚠️ મોડ્યુલ અનલૉક કરવા માટે વિડિઓ પૂરો જોવો જરૂરી છે.";
                             } else if ("hindi".equalsIgnoreCase(language)) {
                                 cancelMsg = "⚠️ मॉड्यूल अनलॉक करने के लिए पूरा वीडियो देखना आवश्यक है।";
+                            } else if ("marathi".equalsIgnoreCase(language)) {
+                                cancelMsg = "⚠️ मॉड्यूल अनलॉक करण्यासाठी पूर्ण व्हिडिओ पाहणे आवश्यक आहे.";
+                            } else if ("kannada".equalsIgnoreCase(language)) {
+                                cancelMsg = "⚠️ ಮಾಡ್ಯೂಲ್ ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಪೂರ್ಣ ವೀಡಿಯೊ ನೋಡುವುದು ಕಡ್ಡಾಯವಾಗಿದೆ.";
+                            } else if ("telugu".equalsIgnoreCase(language)) {
+                                cancelMsg = "⚠️ మాడ్యూల్ అన్‌లాక్ చేయడానికి పూర్తి వీడియో చూడడం తప్పనిసరి.";
+                            } else if ("tamil".equalsIgnoreCase(language)) {
+                                cancelMsg = "⚠️ தொகுதியைத் திறக்க முழு வீடியோவையும் பார்க்க வேண்டும்.";
                             } else {
                                 cancelMsg = "⚠️ You must watch the complete video ad to unlock this module.";
                             }
@@ -295,6 +343,14 @@ public class Task_SpecialModulesLimitManager {
                             failMsg = "વિડિયો લોડ થઈ શક્યો નથી. કૃપા કરીને થોડીવાર પછી પ્રયત્ન કરો.";
                         } else if ("hindi".equalsIgnoreCase(language)) {
                             failMsg = "वीडियो लोड नहीं हो सका। कृपया थोड़ी देर बाद पुनः प्रयास करें।";
+                        } else if ("marathi".equalsIgnoreCase(language)) {
+                            failMsg = "व्हिडिओ लोड होऊ शकला नाही. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.";
+                        } else if ("kannada".equalsIgnoreCase(language)) {
+                            failMsg = "ವೀಡಿಯೊ ಲೋಡ್ ಆಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.";
+                        } else if ("telugu".equalsIgnoreCase(language)) {
+                            failMsg = "వీడియో లోడ్ కాలేదు. దయచేసి కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.";
+                        } else if ("tamil".equalsIgnoreCase(language)) {
+                            failMsg = "வீடியோவை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயற்சிக்கவும்.";
                         } else {
                             failMsg = "Video ad could not be loaded. Please try again later.";
                         }

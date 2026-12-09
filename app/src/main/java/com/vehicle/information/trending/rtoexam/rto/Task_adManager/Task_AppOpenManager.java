@@ -866,6 +866,14 @@ public class Task_AppOpenManager implements DefaultLifecycleObserver, Applicatio
 
                 Task_AnalyticsManager.FORMAT_APP_OPEN, adUnitId, placement, screenName, true);
 
+        appOpenAd.setOnPaidEventListener(adValue -> {
+
+            Task_AnalyticsManager.getInstance(myApplication).trackAdRevenue(
+
+                    Task_AnalyticsManager.FORMAT_APP_OPEN, adUnitId, placement, screenName, adValue, "AdMob");
+
+        });
+
 
 
         appOpenAd.setFullScreenContentCallback(new FullScreenContentCallback() {

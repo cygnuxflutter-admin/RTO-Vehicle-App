@@ -16,6 +16,7 @@ import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_AppOpenM
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_InterstitialAdManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.GlobalContext;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AdLogRecorder;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_InstallAttributionManager;
 
 public class MyApplication extends android.app.Application {
 
@@ -162,6 +163,7 @@ public class MyApplication extends android.app.Application {
         // Note: Do not fetch ads in Application.onCreate() to avoid blind requests when waking from background services/receivers.
         // App Open ad will be requested by foreground Activity (Task_SplashScreenActivity / onStart).
         GlobalContext.initialize(this);
+        Task_InstallAttributionManager.init(this);
 
         // Preload anticipation crash & tow animation in cache for instant display
         com.airbnb.lottie.LottieCompositionFactory.fromRawRes(this, R.raw.task_anim_funny_crash);

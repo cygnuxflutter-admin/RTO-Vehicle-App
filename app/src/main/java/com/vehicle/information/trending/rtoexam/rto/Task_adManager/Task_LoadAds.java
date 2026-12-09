@@ -40,7 +40,41 @@ public class Task_LoadAds {
     private static final String LOG_PREFIX = "[BANNER] ";
 
     private static final Map<Activity, Runnable> activeGateTimeouts = new WeakHashMap<>();
+    private static final Map<View, Runnable> pendingCollapsibleRunnables = new WeakHashMap<>();
     private static final Handler gateHandler = new Handler(Looper.getMainLooper());
+
+    private static void destroyExistingAdViews(ViewGroup container) {
+        if (container == null) return;
+        for (int i = 0; i < container.getChildCount(); i++) {
+            View child = container.getChildAt(i);
+            if (child instanceof AdView) {
+                try {
+                    ((AdView) child).destroy();
+                } catch (Exception ignored) {}
+            }
+        }
+    }
+
+    private static void attachAdViewLifecycle(final Activity activity, final AdView adView) {
+        if (adView == null || !(activity instanceof LifecycleOwner)) return;
+        ((LifecycleOwner) activity).getLifecycle().addObserver(new DefaultLifecycleObserver() {
+            @Override
+            public void onPause(@NonNull LifecycleOwner owner) {
+                try { adView.pause(); } catch (Exception ignored) {}
+            }
+
+            @Override
+            public void onResume(@NonNull LifecycleOwner owner) {
+                try { adView.resume(); } catch (Exception ignored) {}
+            }
+
+            @Override
+            public void onDestroy(@NonNull LifecycleOwner owner) {
+                try { adView.destroy(); } catch (Exception ignored) {}
+                owner.getLifecycle().removeObserver(this);
+            }
+        });
+    }
 
     public static void lockScreenTouches(Activity activity) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
@@ -97,11 +131,15 @@ public class Task_LoadAds {
         if (bannerAdunitID == null || bannerAdunitID.trim().isEmpty()) {
             Task_AnalyticsManager.getInstance(activity).trackAdMissingConfig(
                     Task_AnalyticsManager.FORMAT_BANNER, placement, screenName, "GoogleBannerAd ID empty");
-            // loadADXBannerAd(activity, mainLayout);
+            destroyExistingAdViews(mainLayout);
+            mainLayout.removeAllViews();
+            mainLayout.setVisibility(View.GONE);
+            unlockScreenTouches(activity);
             return;
         }
 
         mainLayout.setVisibility(View.VISIBLE);
+        destroyExistingAdViews(mainLayout);
         mainLayout.removeAllViews();
         final View loadingView = getBannerLoadingView(activity, mainLayout);
         mainLayout.addView(loadingView);
@@ -110,6 +148,7 @@ public class Task_LoadAds {
         AdSize adSize = getAdSize(activity);
         adView.setAdSize(adSize);
         adView.setAdUnitId(bannerAdunitID);
+        attachAdViewLifecycle(activity, adView);
 
         final RelativeLayout.LayoutParams bannerParameters =
                 new RelativeLayout.LayoutParams(
@@ -404,20 +443,28 @@ public class Task_LoadAds {
         final String finalPosition = (position != null) ? position : "bottom";
 
         mainLayout.setVisibility(View.VISIBLE);
+        destroyExistingAdViews(mainLayout);
         mainLayout.removeAllViews();
         final View loadingView = getBannerLoadingView(activity, mainLayout);
         mainLayout.addView(loadingView);
 
+        Runnable previousRunnable = pendingCollapsibleRunnables.remove(mainLayout);
+        if (previousRunnable != null) {
+            mainLayout.removeCallbacks(previousRunnable);
+        }
+
         // 350ms settle debounce: prevents wasted matched ads if the user immediately navigates away
-        mainLayout.postDelayed(new Runnable() {
+        Runnable loadRunnable = new Runnable() {
             @Override
             public void run() {
+                pendingCollapsibleRunnables.remove(mainLayout);
                 if (activity.isFinishing() || activity.isDestroyed()) return;
 
                 final AdView adView = new AdView(activity);
                 AdSize adSize = getAdSize(activity);
                 adView.setAdSize(adSize);
                 adView.setAdUnitId(finalCollapsibleId);
+                attachAdViewLifecycle(activity, adView);
 
                 final RelativeLayout.LayoutParams bannerParameters =
                         new RelativeLayout.LayoutParams(
@@ -488,7 +535,9 @@ public class Task_LoadAds {
 
                 adView.loadAd(adRequest);
             }
-        }, 350);
+        };
+        pendingCollapsibleRunnables.put(mainLayout, loadRunnable);
+        mainLayout.postDelayed(loadRunnable, 350);
     }
 
     public static void loadCollapsibleBanner(final Activity activity, String str, final FrameLayout mainLayout, final RelativeLayout relativeLayout, final ShimmerFrameLayout shimmer_view_container) {
@@ -565,10 +614,12 @@ public class Task_LoadAds {
         }
 
         final String finalCollapsibleId = collapsibleBannerID;
+        destroyExistingAdViews(mainLayout);
         final AdView adView = new AdView(activity);
         AdSize adSize = getAdSize(activity, mainLayout);
         adView.setAdSize(adSize);
         adView.setAdUnitId(finalCollapsibleId);
+        attachAdViewLifecycle(activity, adView);
 
         Bundle extras = new Bundle();
         extras.putString("collapsible", str != null ? str : "top");

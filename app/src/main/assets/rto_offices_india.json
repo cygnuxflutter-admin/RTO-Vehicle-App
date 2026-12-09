@@ -1,691 +1,10 @@
 {
-  "Gujarat": [
-    {
-      "code": "GJ01",
-      "district": "Ahmedabad (West)",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Subhash Bridge, Sabarmati, Ahmedabad, Gujarat - 380027",
-      "phone": "079-27559696"
-    },
-    {
-      "code": "GJ02",
-      "district": "Mehsana",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Near Khari Nadi, Palavasna Highway, Mehsana, Gujarat - 384002",
-      "phone": "02762-224422"
-    },
-    {
-      "code": "GJ03",
-      "district": "Rajkot",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Near Marketing Yard, Rajkot, Gujarat - 360001",
-      "phone": "0281-2703366"
-    },
-    {
-      "code": "GJ04",
-      "district": "Bhavnagar",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Gadhechi Vadla, Bhavnagar, Gujarat - 364003",
-      "phone": "0278-2424004"
-    },
-    {
-      "code": "GJ05",
-      "district": "Surat (City - Pal)",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Pal-Hazira Road, Pal Bhatha, Surat, Gujarat - 395009",
-      "phone": "0261-2977191"
-    },
-    {
-      "code": "GJ06",
-      "district": "Vadodara (City)",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Sant Kanwar Colony, Warasiya, Vadodara, Gujarat - 390006",
-      "phone": "0265-2562497"
-    },
-    {
-      "code": "GJ07",
-      "district": "Nadiad (Kheda)",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Near Collectorate, Mile Road, Nadiad, Kheda, Gujarat - 387001",
-      "phone": "0268-2568103"
-    },
-    {
-      "code": "GJ08",
-      "district": "Palanpur (Banaskantha)",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Balaram Road, Highway, Palanpur, Banaskantha, Gujarat - 385001",
-      "phone": "02742-252370"
-    },
-    {
-      "code": "GJ09",
-      "district": "Himmatnagar (Sabarkantha)",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Savgadh, Vijapur Road, Himmatnagar, Sabarkantha, Gujarat - 383001",
-      "phone": "02772-222597"
-    },
-    {
-      "code": "GJ10",
-      "district": "Jamnagar",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Lal Bangla Compound, Jamnagar, Gujarat - 361001",
-      "phone": "0288-2550360"
-    },
-    {
-      "code": "GJ11",
-      "district": "Junagadh",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Majevadi Darwaja, Junagadh, Gujarat - 362001",
-      "phone": "0285-2650691"
-    },
-    {
-      "code": "GJ12",
-      "district": "Bhuj (Kutch)",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Madhapar Road, Near Military Hospital, Bhuj-Kutch, Gujarat - 370001",
-      "phone": "02832-221950"
-    },
-    {
-      "code": "GJ13",
-      "district": "Surendranagar",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, C Block, MS Building, Kherali Road, Surendranagar, Gujarat - 363001",
-      "phone": "02752-283152"
-    },
-    {
-      "code": "GJ14",
-      "district": "Amreli",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, 2nd Floor Bahumali Building, Rajmahal Campus, Amreli, Gujarat - 365001",
-      "phone": "02792-223313"
-    },
-    {
-      "code": "GJ15",
-      "district": "Valsad",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Atakpardi, Dharampur Road, Valsad, Gujarat - 396001",
-      "phone": "02632-226622"
-    },
-    {
-      "code": "GJ16",
-      "district": "Bharuch",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Nandelav Chokdi, Near Flyover, Bharuch, Gujarat - 392001",
-      "phone": "02642-240653"
-    },
-    {
-      "code": "GJ17",
-      "district": "Godhra (Panchmahal)",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Near Commerce College, Godhra, Panchmahal, Gujarat - 389001",
-      "phone": "02672-242724"
-    },
-    {
-      "code": "GJ18",
-      "district": "Gandhinagar",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Sector 30, Near G-0 Circle, Gandhinagar, Gujarat - 382421",
-      "phone": "079-23261122"
-    },
-    {
-      "code": "GJ19",
-      "district": "Bardoli (Surat Rural)",
-      "state": "Gujarat",
-      "address": "Assistant RTO Office, Near Dhamdod Jakat Naka, Bardoli, Surat, Gujarat - 394601",
-      "phone": "02622-220015"
-    },
-    {
-      "code": "GJ20",
-      "district": "Dahod",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Garbada Chokdi, Highway Bypass, Dahod, Gujarat - 389151",
-      "phone": "02673-243200"
-    },
-    {
-      "code": "GJ21",
-      "district": "Navsari",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Gandevi-Navsari Road, Italva, Navsari, Gujarat - 396445",
-      "phone": "02637-250525"
-    },
-    {
-      "code": "GJ22",
-      "district": "Rajpipla (Narmada)",
-      "state": "Gujarat",
-      "address": "Assistant RTO Office, Jilla Seva Sadan Ground Floor, Rajpipla, Narmada, Gujarat - 393145",
-      "phone": "02640-224948"
-    },
-    {
-      "code": "GJ23",
-      "district": "Anand",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Jilla Seva Sadan, Borsad Chokdi, Anand, Gujarat - 388001",
-      "phone": "02692-264800"
-    },
-    {
-      "code": "GJ24",
-      "district": "Patan",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, GIDC Estate, Sidhpur Cross Road, Patan, Gujarat - 384265",
-      "phone": "02766-223100"
-    },
-    {
-      "code": "GJ25",
-      "district": "Porbandar",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Jilla Seva Sadan-2, Sandipani Road, Chhaya, Porbandar, Gujarat - 360575",
-      "phone": "0286-2222215"
-    },
-    {
-      "code": "GJ26",
-      "district": "Vyara (Tapi)",
-      "state": "Gujarat",
-      "address": "Assistant RTO Office, Panvadi, Bhenskatri Road, Vyara, Tapi, Gujarat - 394650",
-      "phone": "02626-220044"
-    },
-    {
-      "code": "GJ27",
-      "district": "Ahmedabad (East - Vastral)",
-      "state": "Gujarat",
-      "address": "Regional Transport Office, Mahadev Nagar Tekra, Vastral, Ahmedabad, Gujarat - 380026",
-      "phone": "079-22971100"
-    },
-    {
-      "code": "GJ28",
-      "district": "Surat (Rural)",
-      "state": "Gujarat",
-      "address": "Assistant RTO Office, Surat Rural, Gujarat - 395006",
-      "phone": "0261-2465353"
-    },
-    {
-      "code": "GJ29",
-      "district": "Vadodara (Rural)",
-      "state": "Gujarat",
-      "address": "Assistant RTO Office, Waghodia Road, Vadodara Rural, Gujarat - 391110",
-      "phone": "0265-2562497"
-    },
-    {
-      "code": "GJ30",
-      "district": "Ahwa (Dang)",
-      "state": "Gujarat",
-      "address": "Assistant RTO Office, Jilla Seva Sadan, Ahwa, Dang, Gujarat - 394710",
-      "phone": "02631-220224"
-    },
-    {
-      "code": "GJ31",
-      "district": "Modasa (Aravalli)",
-      "state": "Gujarat",
-      "address": "Assistant RTO Office, Shamlaji-Modasa Highway, Modasa, Aravalli, Gujarat - 383315",
-      "phone": "02774-246220"
-    },
-    {
-      "code": "GJ32",
-      "district": "Veraval (Gir Somnath)",
-      "state": "Gujarat",
-      "address": "Assistant RTO Office, R&B Building, Veraval, Gir Somnath, Gujarat - 362265",
-      "phone": "02876-220114"
-    },
-    {
-      "code": "GJ33",
-      "district": "Botad",
-      "state": "Gujarat",
-      "address": "Assistant RTO Office, Old Province Office, Pura Road, Botad, Gujarat - 364710",
-      "phone": "02849-251200"
-    },
-    {
-      "code": "GJ34",
-      "district": "Chhota Udepur",
-      "state": "Gujarat",
-      "address": "Assistant RTO Office, Fatehpura Road, Chhota Udepur, Gujarat - 391165",
-      "phone": "02669-233193"
-    },
-    {
-      "code": "GJ35",
-      "district": "Lunawada (Mahisagar)",
-      "state": "Gujarat",
-      "address": "Assistant RTO Office, Near Collectorate, Lunawada, Mahisagar, Gujarat - 389230",
-      "phone": "02674-252119"
-    },
-    {
-      "code": "GJ36",
-      "district": "Morbi",
-      "state": "Gujarat",
-      "address": "Assistant RTO Office, Sanala Road, Morbi, Gujarat - 363641",
-      "phone": "02822-297410"
-    },
-    {
-      "code": "GJ37",
-      "district": "Khambhalia (Devbhoomi Dwarka)",
-      "state": "Gujarat",
-      "address": "Assistant RTO Office, Near ITI, Jamnagar Highway, Khambhalia, Devbhoomi Dwarka, Gujarat - 361305",
-      "phone": "02833-233300"
-    },
-    {
-      "code": "GJ38",
-      "district": "Bavla (Ahmedabad Rural)",
-      "state": "Gujarat",
-      "address": "Assistant RTO Office, Ahmedabad-Rajkot Highway, Bavla, Gujarat - 382220",
-      "phone": "02714-222110"
-    }
-  ],
-  "Maharashtra": [
-    {
-      "code": "MH01",
-      "district": "Mumbai (South - Tardeo)",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Old Bodyguard Lane, Tulsiwadi, Tardeo, Mumbai, Maharashtra - 400034",
-      "phone": "022-23532337"
-    },
-    {
-      "code": "MH02",
-      "district": "Mumbai (West - Andheri)",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, D/111, Ambivali Village, Versova Road, Andheri West, Mumbai, Maharashtra - 400053",
-      "phone": "022-26366952"
-    },
-    {
-      "code": "MH03",
-      "district": "Mumbai (East - Wadala)",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, B/2, 3rd Floor, Wadala Truck Terminal, Wadala, Mumbai, Maharashtra - 400037",
-      "phone": "022-24036172"
-    },
-    {
-      "code": "MH04",
-      "district": "Thane",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Opp Central Jail, Near Court Naka, Thane, Maharashtra - 400601",
-      "phone": "022-25343580"
-    },
-    {
-      "code": "MH05",
-      "district": "Kalyan",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Sahyadri Nagar, Rambaug, Kalyan, Maharashtra - 421301",
-      "phone": "0251-2200150"
-    },
-    {
-      "code": "MH06",
-      "district": "Raigad (Pen)",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Pen, Raigad, Maharashtra - 402107",
-      "phone": "02143-252444"
-    },
-    {
-      "code": "MH07",
-      "district": "Sindhudurg",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Oros, Sindhudurg, Maharashtra - 416812",
-      "phone": "02362-228844"
-    },
-    {
-      "code": "MH08",
-      "district": "Ratnagiri",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Kuwarbav, Ratnagiri, Maharashtra - 415639",
-      "phone": "02352-228588"
-    },
-    {
-      "code": "MH09",
-      "district": "Kolhapur",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Tarabai Park, Kolhapur, Maharashtra - 416003",
-      "phone": "0231-2652199"
-    },
-    {
-      "code": "MH10",
-      "district": "Sangli",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Madhavnagar Road, Sangli, Maharashtra - 416416",
-      "phone": "0233-2312277"
-    },
-    {
-      "code": "MH11",
-      "district": "Satara",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Camp, Satara, Maharashtra - 415001",
-      "phone": "02162-234150"
-    },
-    {
-      "code": "MH12",
-      "district": "Pune (City)",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, 38, Dr. Ambedkar Road, Near Sangam Bridge, Pune, Maharashtra - 411001",
-      "phone": "020-26058080"
-    },
-    {
-      "code": "MH13",
-      "district": "Solapur",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Vijapur Road, Solapur, Maharashtra - 413004",
-      "phone": "0217-2343300"
-    },
-    {
-      "code": "MH14",
-      "district": "Pimpri-Chinchwad (PCMC)",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Sector 6, Pradhikaran, Nigdi, Pimpri-Chinchwad, Maharashtra - 411044",
-      "phone": "020-27651000"
-    },
-    {
-      "code": "MH15",
-      "district": "Nashik",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Near Dindori Naka, Panchavati, Nashik, Maharashtra - 422003",
-      "phone": "0253-2512800"
-    },
-    {
-      "code": "MH16",
-      "district": "Ahmednagar",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Station Road, Ahmednagar, Maharashtra - 414001",
-      "phone": "0241-2415500"
-    },
-    {
-      "code": "MH17",
-      "district": "Shrirampur",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Newasa Road, Shrirampur, Ahmednagar, Maharashtra - 413709",
-      "phone": "02422-222300"
-    },
-    {
-      "code": "MH18",
-      "district": "Dhule",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Mumbai-Agra Road, Dhule, Maharashtra - 424001",
-      "phone": "02562-222400"
-    },
-    {
-      "code": "MH19",
-      "district": "Jalgaon",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Adarsh Nagar, Jalgaon, Maharashtra - 425001",
-      "phone": "0257-2235500"
-    },
-    {
-      "code": "MH20",
-      "district": "Chhatrapati Sambhajinagar",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Railway Station Road, Chhatrapati Sambhajinagar, Maharashtra - 431005",
-      "phone": "0240-2334800"
-    },
-    {
-      "code": "MH21",
-      "district": "Jalna",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Ambad Road, Jalna, Maharashtra - 431203",
-      "phone": "02482-220100"
-    },
-    {
-      "code": "MH22",
-      "district": "Parbhani",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Jintur Road, Parbhani, Maharashtra - 431401",
-      "phone": "02452-225300"
-    },
-    {
-      "code": "MH23",
-      "district": "Beed",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Jalna Road, Beed, Maharashtra - 431122",
-      "phone": "02442-222600"
-    },
-    {
-      "code": "MH24",
-      "district": "Latur",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Babhalgaon Road, Latur, Maharashtra - 413512",
-      "phone": "02382-221700"
-    },
-    {
-      "code": "MH25",
-      "district": "Dharashiv (Osmanabad)",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Solapur Road, Dharashiv, Maharashtra - 413501",
-      "phone": "02472-222800"
-    },
-    {
-      "code": "MH26",
-      "district": "Nanded",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Hingoli Road, Nanded, Maharashtra - 431602",
-      "phone": "02462-262200"
-    },
-    {
-      "code": "MH27",
-      "district": "Amravati",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Badnera Road, Amravati, Maharashtra - 444607",
-      "phone": "0721-2510200"
-    },
-    {
-      "code": "MH28",
-      "district": "Buldhana",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Chikhli Road, Buldhana, Maharashtra - 443001",
-      "phone": "07262-242300"
-    },
-    {
-      "code": "MH29",
-      "district": "Yavatmal",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Darwha Road, Yavatmal, Maharashtra - 445001",
-      "phone": "07232-244500"
-    },
-    {
-      "code": "MH30",
-      "district": "Akola",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Murtizapur Road, Akola, Maharashtra - 444001",
-      "phone": "0724-2434600"
-    },
-    {
-      "code": "MH31",
-      "district": "Nagpur (City)",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Bhole Petrol Pump Chowk, Civil Lines, Nagpur, Maharashtra - 440001",
-      "phone": "0712-2561680"
-    },
-    {
-      "code": "MH32",
-      "district": "Wardha",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Sewagram Road, Wardha, Maharashtra - 442001",
-      "phone": "07152-240500"
-    },
-    {
-      "code": "MH33",
-      "district": "Gadchiroli",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Chamorshi Road, Gadchiroli, Maharashtra - 442605",
-      "phone": "07132-222300"
-    },
-    {
-      "code": "MH34",
-      "district": "Chandrapur",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Padoli, Chandrapur, Maharashtra - 442401",
-      "phone": "07172-251400"
-    },
-    {
-      "code": "MH35",
-      "district": "Gondia",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Balaghat Road, Gondia, Maharashtra - 441601",
-      "phone": "07182-230600"
-    },
-    {
-      "code": "MH36",
-      "district": "Bhandara",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, National Highway 6, Bhandara, Maharashtra - 441904",
-      "phone": "07184-252500"
-    },
-    {
-      "code": "MH37",
-      "district": "Washim",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Akola Road, Washim, Maharashtra - 444505",
-      "phone": "07252-232400"
-    },
-    {
-      "code": "MH38",
-      "district": "Hingoli",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Nanded Road, Hingoli, Maharashtra - 431513",
-      "phone": "02456-221200"
-    },
-    {
-      "code": "MH39",
-      "district": "Nandurbar",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Dondaicha Road, Nandurbar, Maharashtra - 425412",
-      "phone": "02564-222100"
-    },
-    {
-      "code": "MH40",
-      "district": "Nagpur (Rural)",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Indora Chowk, Kamptee Road, Nagpur, Maharashtra - 440017",
-      "phone": "0712-2645800"
-    },
-    {
-      "code": "MH41",
-      "district": "Malegaon",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Camp, Malegaon, Nashik, Maharashtra - 423105",
-      "phone": "02554-251300"
-    },
-    {
-      "code": "MH42",
-      "district": "Baramati",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, MIDC, Baramati, Pune, Maharashtra - 413133",
-      "phone": "02112-243200"
-    },
-    {
-      "code": "MH43",
-      "district": "Navi Mumbai (Vashi)",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Sector 19B, APMC Market, Vashi, Navi Mumbai, Maharashtra - 400705",
-      "phone": "022-27889100"
-    },
-    {
-      "code": "MH44",
-      "district": "Ambejogai",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Morewadi Road, Ambejogai, Beed, Maharashtra - 431517",
-      "phone": "02446-247100"
-    },
-    {
-      "code": "MH45",
-      "district": "Akluj",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Sangramnagar, Akluj, Solapur, Maharashtra - 413118",
-      "phone": "02185-223400"
-    },
-    {
-      "code": "MH46",
-      "district": "Panvel (Navi Mumbai South)",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Kalamboli, Panvel, Navi Mumbai, Maharashtra - 410218",
-      "phone": "022-27420100"
-    },
-    {
-      "code": "MH47",
-      "district": "Mumbai (North - Borivali)",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Link Road, Dahisar West, Mumbai, Maharashtra - 400068",
-      "phone": "022-28926000"
-    },
-    {
-      "code": "MH48",
-      "district": "Vasai-Virar (Palghar)",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Chandansar Road, Virar East, Palghar, Maharashtra - 401305",
-      "phone": "0250-2520100"
-    },
-    {
-      "code": "MH49",
-      "district": "Nagpur (East)",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Chikhali Layout, Ring Road, Nagpur, Maharashtra - 440008",
-      "phone": "0712-2741100"
-    },
-    {
-      "code": "MH50",
-      "district": "Karad",
-      "state": "Maharashtra",
-      "address": "Deputy RTO Office, Ogalewadi, Karad, Satara, Maharashtra - 415105",
-      "phone": "02164-271200"
-    },
-    {
-      "code": "MH51",
-      "district": "Nashik",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Nashik, Maharashtra",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "MH52",
-      "district": "Nanded",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Nanded, Maharashtra",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "MH53",
-      "district": "Pune South",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Pune South, Maharashtra",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "MH54",
-      "district": "Pune North",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Pune North, Maharashtra",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "MH55",
-      "district": "Kinwat",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Kinwat, Maharashtra",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "MH56",
-      "district": "Parabhani",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Parabhani, Maharashtra",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "MH57",
-      "district": "Aurangabad",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Aurangabad, Maharashtra",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "MH58",
-      "district": "Pusad",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Pusad, Maharashtra",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "MH59",
-      "district": "Pandharpur",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Pandharpur, Maharashtra",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "MH60",
-      "district": "Udgir",
-      "state": "Maharashtra",
-      "address": "Regional Transport Office, Udgir, Maharashtra",
+  "Andaman and Nicobar Islands": [
+    {
+      "code": "AN01",
+      "district": "Port Blair",
+      "state": "Andaman and Nicobar Islands",
+      "address": "Regional Transport Office, Port Blair, Andaman and Nicobar Islands",
       "phone": "011-23931010"
     }
   ],
@@ -940,15 +259,6 @@
       "district": "Eluru",
       "state": "Andhra Pradesh",
       "address": "Regional Transport Office, Eluru, Andhra Pradesh",
-      "phone": "011-23931010"
-    }
-  ],
-  "Andaman and Nicobar Islands": [
-    {
-      "code": "AN01",
-      "district": "Port Blair",
-      "state": "Andaman and Nicobar Islands",
-      "address": "Regional Transport Office, Port Blair, Andaman and Nicobar Islands",
       "phone": "011-23931010"
     }
   ],
@@ -1651,6 +961,36 @@
       "phone": "011-23931010"
     }
   ],
+  "Chandigarh": [
+    {
+      "code": "CH01",
+      "district": "Chandigarh",
+      "state": "Chandigarh",
+      "address": "Regional Transport Office, Chandigarh, Chandigarh",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "CH02",
+      "district": "Chandigarh",
+      "state": "Chandigarh",
+      "address": "Regional Transport Office, Chandigarh, Chandigarh",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "CH03",
+      "district": "Chandigarh",
+      "state": "Chandigarh",
+      "address": "Regional Transport Office, Chandigarh, Chandigarh",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "CH04",
+      "district": "Chandigarh",
+      "state": "Chandigarh",
+      "address": "Regional Transport Office, Chandigarh, Chandigarh",
+      "phone": "011-23931010"
+    }
+  ],
   "Chhattisgarh": [
     {
       "code": "CG04",
@@ -2041,6 +1381,843 @@
       "district": "Dharbandora",
       "state": "Goa",
       "address": "Regional Transport Office, Dharbandora, Goa",
+      "phone": "011-23931010"
+    }
+  ],
+  "Gujarat": [
+    {
+      "code": "GJ01",
+      "district": "Ahmedabad (West)",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Subhash Bridge, Sabarmati, Ahmedabad, Gujarat - 380027",
+      "phone": "079-27559696"
+    },
+    {
+      "code": "GJ02",
+      "district": "Mehsana",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Near Khari Nadi, Palavasna Highway, Mehsana, Gujarat - 384002",
+      "phone": "02762-224422"
+    },
+    {
+      "code": "GJ03",
+      "district": "Rajkot",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Near Marketing Yard, Rajkot, Gujarat - 360001",
+      "phone": "0281-2703366"
+    },
+    {
+      "code": "GJ04",
+      "district": "Bhavnagar",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Gadhechi Vadla, Bhavnagar, Gujarat - 364003",
+      "phone": "0278-2424004"
+    },
+    {
+      "code": "GJ05",
+      "district": "Surat (City - Pal)",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Pal-Hazira Road, Pal Bhatha, Surat, Gujarat - 395009",
+      "phone": "0261-2977191"
+    },
+    {
+      "code": "GJ06",
+      "district": "Vadodara (City)",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Sant Kanwar Colony, Warasiya, Vadodara, Gujarat - 390006",
+      "phone": "0265-2562497"
+    },
+    {
+      "code": "GJ07",
+      "district": "Nadiad (Kheda)",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Near Collectorate, Mile Road, Nadiad, Kheda, Gujarat - 387001",
+      "phone": "0268-2568103"
+    },
+    {
+      "code": "GJ08",
+      "district": "Palanpur (Banaskantha)",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Balaram Road, Highway, Palanpur, Banaskantha, Gujarat - 385001",
+      "phone": "02742-252370"
+    },
+    {
+      "code": "GJ09",
+      "district": "Himmatnagar (Sabarkantha)",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Savgadh, Vijapur Road, Himmatnagar, Sabarkantha, Gujarat - 383001",
+      "phone": "02772-222597"
+    },
+    {
+      "code": "GJ10",
+      "district": "Jamnagar",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Lal Bangla Compound, Jamnagar, Gujarat - 361001",
+      "phone": "0288-2550360"
+    },
+    {
+      "code": "GJ11",
+      "district": "Junagadh",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Majevadi Darwaja, Junagadh, Gujarat - 362001",
+      "phone": "0285-2650691"
+    },
+    {
+      "code": "GJ12",
+      "district": "Bhuj (Kutch)",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Madhapar Road, Near Military Hospital, Bhuj-Kutch, Gujarat - 370001",
+      "phone": "02832-221950"
+    },
+    {
+      "code": "GJ13",
+      "district": "Surendranagar",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, C Block, MS Building, Kherali Road, Surendranagar, Gujarat - 363001",
+      "phone": "02752-283152"
+    },
+    {
+      "code": "GJ14",
+      "district": "Amreli",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, 2nd Floor Bahumali Building, Rajmahal Campus, Amreli, Gujarat - 365001",
+      "phone": "02792-223313"
+    },
+    {
+      "code": "GJ15",
+      "district": "Valsad",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Atakpardi, Dharampur Road, Valsad, Gujarat - 396001",
+      "phone": "02632-226622"
+    },
+    {
+      "code": "GJ16",
+      "district": "Bharuch",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Nandelav Chokdi, Near Flyover, Bharuch, Gujarat - 392001",
+      "phone": "02642-240653"
+    },
+    {
+      "code": "GJ17",
+      "district": "Godhra (Panchmahal)",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Near Commerce College, Godhra, Panchmahal, Gujarat - 389001",
+      "phone": "02672-242724"
+    },
+    {
+      "code": "GJ18",
+      "district": "Gandhinagar",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Sector 30, Near G-0 Circle, Gandhinagar, Gujarat - 382421",
+      "phone": "079-23261122"
+    },
+    {
+      "code": "GJ19",
+      "district": "Bardoli (Surat Rural)",
+      "state": "Gujarat",
+      "address": "Assistant RTO Office, Near Dhamdod Jakat Naka, Bardoli, Surat, Gujarat - 394601",
+      "phone": "02622-220015"
+    },
+    {
+      "code": "GJ20",
+      "district": "Dahod",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Garbada Chokdi, Highway Bypass, Dahod, Gujarat - 389151",
+      "phone": "02673-243200"
+    },
+    {
+      "code": "GJ21",
+      "district": "Navsari",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Gandevi-Navsari Road, Italva, Navsari, Gujarat - 396445",
+      "phone": "02637-250525"
+    },
+    {
+      "code": "GJ22",
+      "district": "Rajpipla (Narmada)",
+      "state": "Gujarat",
+      "address": "Assistant RTO Office, Jilla Seva Sadan Ground Floor, Rajpipla, Narmada, Gujarat - 393145",
+      "phone": "02640-224948"
+    },
+    {
+      "code": "GJ23",
+      "district": "Anand",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Jilla Seva Sadan, Borsad Chokdi, Anand, Gujarat - 388001",
+      "phone": "02692-264800"
+    },
+    {
+      "code": "GJ24",
+      "district": "Patan",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, GIDC Estate, Sidhpur Cross Road, Patan, Gujarat - 384265",
+      "phone": "02766-223100"
+    },
+    {
+      "code": "GJ25",
+      "district": "Porbandar",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Jilla Seva Sadan-2, Sandipani Road, Chhaya, Porbandar, Gujarat - 360575",
+      "phone": "0286-2222215"
+    },
+    {
+      "code": "GJ26",
+      "district": "Vyara (Tapi)",
+      "state": "Gujarat",
+      "address": "Assistant RTO Office, Panvadi, Bhenskatri Road, Vyara, Tapi, Gujarat - 394650",
+      "phone": "02626-220044"
+    },
+    {
+      "code": "GJ27",
+      "district": "Ahmedabad (East - Vastral)",
+      "state": "Gujarat",
+      "address": "Regional Transport Office, Mahadev Nagar Tekra, Vastral, Ahmedabad, Gujarat - 380026",
+      "phone": "079-22971100"
+    },
+    {
+      "code": "GJ28",
+      "district": "Surat (Rural)",
+      "state": "Gujarat",
+      "address": "Assistant RTO Office, Surat Rural, Gujarat - 395006",
+      "phone": "0261-2465353"
+    },
+    {
+      "code": "GJ29",
+      "district": "Vadodara (Rural)",
+      "state": "Gujarat",
+      "address": "Assistant RTO Office, Waghodia Road, Vadodara Rural, Gujarat - 391110",
+      "phone": "0265-2562497"
+    },
+    {
+      "code": "GJ30",
+      "district": "Ahwa (Dang)",
+      "state": "Gujarat",
+      "address": "Assistant RTO Office, Jilla Seva Sadan, Ahwa, Dang, Gujarat - 394710",
+      "phone": "02631-220224"
+    },
+    {
+      "code": "GJ31",
+      "district": "Modasa (Aravalli)",
+      "state": "Gujarat",
+      "address": "Assistant RTO Office, Shamlaji-Modasa Highway, Modasa, Aravalli, Gujarat - 383315",
+      "phone": "02774-246220"
+    },
+    {
+      "code": "GJ32",
+      "district": "Veraval (Gir Somnath)",
+      "state": "Gujarat",
+      "address": "Assistant RTO Office, R&B Building, Veraval, Gir Somnath, Gujarat - 362265",
+      "phone": "02876-220114"
+    },
+    {
+      "code": "GJ33",
+      "district": "Botad",
+      "state": "Gujarat",
+      "address": "Assistant RTO Office, Old Province Office, Pura Road, Botad, Gujarat - 364710",
+      "phone": "02849-251200"
+    },
+    {
+      "code": "GJ34",
+      "district": "Chhota Udepur",
+      "state": "Gujarat",
+      "address": "Assistant RTO Office, Fatehpura Road, Chhota Udepur, Gujarat - 391165",
+      "phone": "02669-233193"
+    },
+    {
+      "code": "GJ35",
+      "district": "Lunawada (Mahisagar)",
+      "state": "Gujarat",
+      "address": "Assistant RTO Office, Near Collectorate, Lunawada, Mahisagar, Gujarat - 389230",
+      "phone": "02674-252119"
+    },
+    {
+      "code": "GJ36",
+      "district": "Morbi",
+      "state": "Gujarat",
+      "address": "Assistant RTO Office, Sanala Road, Morbi, Gujarat - 363641",
+      "phone": "02822-297410"
+    },
+    {
+      "code": "GJ37",
+      "district": "Khambhalia (Devbhoomi Dwarka)",
+      "state": "Gujarat",
+      "address": "Assistant RTO Office, Near ITI, Jamnagar Highway, Khambhalia, Devbhoomi Dwarka, Gujarat - 361305",
+      "phone": "02833-233300"
+    },
+    {
+      "code": "GJ38",
+      "district": "Bavla (Ahmedabad Rural)",
+      "state": "Gujarat",
+      "address": "Assistant RTO Office, Ahmedabad-Rajkot Highway, Bavla, Gujarat - 382220",
+      "phone": "02714-222110"
+    }
+  ],
+  "Haryana": [
+    {
+      "code": "HR01",
+      "district": "Ambala",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Ambala, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR02",
+      "district": "Jagadhri",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Jagadhri, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR03",
+      "district": "Panchkula",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Panchkula, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR04",
+      "district": "Naraingarh",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Naraingarh, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR05",
+      "district": "Karnal",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Karnal, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR06",
+      "district": "Panipat",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Panipat, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR07",
+      "district": "Thanesar",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Thanesar, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR08",
+      "district": "Kaithal",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Kaithal, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR09",
+      "district": "Guhla",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Guhla, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR10",
+      "district": "Sonipat",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Sonipat, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR11",
+      "district": "Gohana",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Gohana, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR12",
+      "district": "Rohtak",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Rohtak, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR13",
+      "district": "Bahadurgarh",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Bahadurgarh, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR14",
+      "district": "Jhajjar",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Jhajjar, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR15",
+      "district": "Meham",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Meham, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR16",
+      "district": "Bhiwani",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Bhiwani, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR17",
+      "district": "Siwani",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Siwani, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR18",
+      "district": "Loharu",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Loharu, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR19",
+      "district": "Charkhi Dadri",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Charkhi Dadri, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR20",
+      "district": "Hisar",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Hisar, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR21",
+      "district": "Hansi",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Hansi, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR23",
+      "district": "Jakhal",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Jakhal, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR24",
+      "district": "Sirsa",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Sirsa, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR25",
+      "district": "Mandi Dabwali",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Mandi Dabwali, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR26",
+      "district": "Gurgaon",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Gurgaon, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR27",
+      "district": "Nuh",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Nuh, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR28",
+      "district": "Ferozepur",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Ferozepur, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR29",
+      "district": "Ballabgarh",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Ballabgarh, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR30",
+      "district": "Palwal",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Palwal, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR31",
+      "district": "Jind",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Jind, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR32",
+      "district": "Narwana",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Narwana, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR33",
+      "district": "Safidon",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Safidon, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR34",
+      "district": "Mahendragarh",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Mahendragarh, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR35",
+      "district": "Narnaul",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Narnaul, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR36",
+      "district": "Rewari",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Rewari, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR37",
+      "district": "Ambala",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Ambala, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR39",
+      "district": "Hisar",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Hisar, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR40",
+      "district": "Assandh",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Assandh, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR41",
+      "district": "Pehowa",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Pehowa, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR42",
+      "district": "Ganaur",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Ganaur, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR43",
+      "district": "Kosli",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Kosli, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR44",
+      "district": "Ellenabad",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Ellenabad, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR45",
+      "district": "Karnal",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Karnal, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR46",
+      "district": "Rohtak",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Rohtak, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR47",
+      "district": "Rewari",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Rewari, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR48",
+      "district": "Tosham",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Tosham, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR49",
+      "district": "Kalka",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Kalka, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR50",
+      "district": "Hodal",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Hodal, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR51",
+      "district": "Faridabad",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Faridabad, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR52",
+      "district": "Hathin",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Hathin, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR53",
+      "district": "Adampur",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Adampur, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR54",
+      "district": "Barara",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Barara, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR55",
+      "district": "Gurgaon",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Gurgaon, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR56",
+      "district": "Jind",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Jind, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR57",
+      "district": "Sirsa",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Sirsa, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR58",
+      "district": "Jagadhri",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Jagadhri, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR59",
+      "district": "Ratia",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Ratia, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR60",
+      "district": "Samalkha",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Samalkha, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR61",
+      "district": "Bhiwani",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Bhiwani, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR62",
+      "district": "Fatehabad",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Fatehabad, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR63",
+      "district": "Jhajjar",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Jhajjar, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR64",
+      "district": "Kaithal",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Kaithal, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR65",
+      "district": "Thanesar",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Thanesar, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR66",
+      "district": "Narnaul",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Narnaul, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR67",
+      "district": "Panipat",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Panipat, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR68",
+      "district": "Panchkula",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Panchkula, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR69",
+      "district": "Sonipat",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Sonipat, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR71",
+      "district": "Bilaspur",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Bilaspur, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR72",
+      "district": "Gurgaon",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Gurgaon, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR73",
+      "district": "Palwal",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Palwal, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR74",
+      "district": "Nuh",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Nuh, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR75",
+      "district": "Indri",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Indri, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR76",
+      "district": "Pataudi",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Pataudi, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR77",
+      "district": "Beri",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Beri, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR78",
+      "district": "Shahabad Markanda",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Shahabad Markanda, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR79",
+      "district": "Kharkhoda",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Kharkhoda, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR80",
+      "district": "Barwala",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Barwala, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR81",
+      "district": "Bawal",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Bawal, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR83",
+      "district": "Kalayat",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Kalayat, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR86",
+      "district": "Sonipat",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Sonipat, Haryana",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "HR88",
+      "district": "Kundli",
+      "state": "Haryana",
+      "address": "Regional Transport Office, Kundli, Haryana",
       "phone": "011-23931010"
     }
   ],
@@ -2641,586 +2818,152 @@
       "phone": "011-23931010"
     }
   ],
-  "Haryana": [
+  "Jammu and Kashmir": [
     {
-      "code": "HP25",
-      "district": "Reckong Peo",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Reckong Peo, Haryana",
+      "code": "JK01",
+      "district": "Srinagar",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Srinagar, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HP39",
-      "district": "Dharamshala",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Dharamshala, Haryana",
+      "code": "JK02",
+      "district": "Jammu",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Jammu, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR01",
-      "district": "Ambala",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Ambala, Haryana",
+      "code": "JK03",
+      "district": "Anantnag",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Anantnag, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR02",
-      "district": "Jagadhri",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Jagadhri, Haryana",
+      "code": "JK04",
+      "district": "Budgam",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Budgam, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR03",
-      "district": "Panchkula",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Panchkula, Haryana",
+      "code": "JK05",
+      "district": "Baramulla",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Baramulla, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR04",
-      "district": "Naraingarh",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Naraingarh, Haryana",
+      "code": "JK06",
+      "district": "Doda",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Doda, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR05",
-      "district": "Karnal",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Karnal, Haryana",
+      "code": "JK07",
+      "district": "Kargil",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Kargil, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR06",
-      "district": "Panipat",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Panipat, Haryana",
+      "code": "JK08",
+      "district": "Kathua",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Kathua, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR07",
-      "district": "Thanesar",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Thanesar, Haryana",
+      "code": "JK09",
+      "district": "Kupwara",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Kupwara, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR08",
-      "district": "Kaithal",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Kaithal, Haryana",
+      "code": "JK10",
+      "district": "Leh",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Leh, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR09",
-      "district": "Guhla",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Guhla, Haryana",
+      "code": "JK11",
+      "district": "Rajouri",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Rajouri, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR10",
-      "district": "Sonipat",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Sonipat, Haryana",
+      "code": "JK12",
+      "district": "Poonch",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Poonch, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR11",
-      "district": "Gohana",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Gohana, Haryana",
+      "code": "JK13",
+      "district": "Pulwama",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Pulwama, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR12",
-      "district": "Rohtak",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Rohtak, Haryana",
+      "code": "JK14",
+      "district": "Udhampur",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Udhampur, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR13",
-      "district": "Bahadurgarh",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Bahadurgarh, Haryana",
+      "code": "JK15",
+      "district": "Bandipora",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Bandipora, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR14",
-      "district": "Jhajjar",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Jhajjar, Haryana",
+      "code": "JK16",
+      "district": "Ganderbal",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Ganderbal, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR15",
-      "district": "Meham",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Meham, Haryana",
+      "code": "JK17",
+      "district": "Kishtwar",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Kishtwar, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR16",
-      "district": "Bhiwani",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Bhiwani, Haryana",
+      "code": "JK18",
+      "district": "Kulgam",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Kulgam, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR17",
-      "district": "Siwani",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Siwani, Haryana",
+      "code": "JK19",
+      "district": "Ramban",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Ramban, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR18",
-      "district": "Loharu",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Loharu, Haryana",
+      "code": "JK20",
+      "district": "Reasi",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, Reasi, Jammu and Kashmir",
       "phone": "011-23931010"
     },
     {
-      "code": "HR19",
-      "district": "Charkhi Dadri",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Charkhi Dadri, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR20",
-      "district": "Hisar",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Hisar, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR21",
-      "district": "Hansi",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Hansi, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR23",
-      "district": "Jakhal",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Jakhal, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR24",
-      "district": "Sirsa",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Sirsa, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR25",
-      "district": "Mandi Dabwali",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Mandi Dabwali, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR26",
-      "district": "Gurgaon",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Gurgaon, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR27",
-      "district": "Nuh",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Nuh, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR28",
-      "district": "Ferozepur",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Ferozepur, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR29",
-      "district": "Ballabgarh",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Ballabgarh, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR30",
-      "district": "Palwal",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Palwal, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR31",
-      "district": "Jind",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Jind, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR32",
-      "district": "Narwana",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Narwana, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR33",
-      "district": "Safidon",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Safidon, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR34",
-      "district": "Mahendragarh",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Mahendragarh, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR35",
-      "district": "Narnaul",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Narnaul, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR36",
-      "district": "Rewari",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Rewari, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR37",
-      "district": "Ambala",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Ambala, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR39",
-      "district": "Hisar",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Hisar, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR40",
-      "district": "Assandh",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Assandh, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR41",
-      "district": "Pehowa",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Pehowa, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR42",
-      "district": "Ganaur",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Ganaur, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR43",
-      "district": "Kosli",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Kosli, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR44",
-      "district": "Ellenabad",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Ellenabad, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR45",
-      "district": "Karnal",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Karnal, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR46",
-      "district": "Rohtak",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Rohtak, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR47",
-      "district": "Rewari",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Rewari, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR48",
-      "district": "Tosham",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Tosham, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR49",
-      "district": "Kalka",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Kalka, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR50",
-      "district": "Hodal",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Hodal, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR51",
-      "district": "Faridabad",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Faridabad, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR52",
-      "district": "Hathin",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Hathin, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR53",
-      "district": "Adampur",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Adampur, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR54",
-      "district": "Barara",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Barara, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR55",
-      "district": "Gurgaon",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Gurgaon, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR56",
-      "district": "Jind",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Jind, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR57",
-      "district": "Sirsa",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Sirsa, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR58",
-      "district": "Jagadhri",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Jagadhri, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR59",
-      "district": "Ratia",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Ratia, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR60",
-      "district": "Samalkha",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Samalkha, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR61",
-      "district": "Bhiwani",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Bhiwani, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR62",
-      "district": "Fatehabad",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Fatehabad, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR63",
-      "district": "Jhajjar",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Jhajjar, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR64",
-      "district": "Kaithal",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Kaithal, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR65",
-      "district": "Thanesar",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Thanesar, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR66",
-      "district": "Narnaul",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Narnaul, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR67",
-      "district": "Panipat",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Panipat, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR68",
-      "district": "Panchkula",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Panchkula, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR69",
-      "district": "Sonipat",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Sonipat, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR71",
-      "district": "Bilaspur",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Bilaspur, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR72",
-      "district": "Gurgaon",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Gurgaon, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR73",
-      "district": "Palwal",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Palwal, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR74",
-      "district": "Nuh",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Nuh, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR75",
-      "district": "Indri",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Indri, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR76",
-      "district": "Pataudi",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Pataudi, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR77",
-      "district": "Beri",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Beri, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR78",
-      "district": "Shahabad Markanda",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Shahabad Markanda, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR79",
-      "district": "Kharkhoda",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Kharkhoda, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR80",
-      "district": "Barwala",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Barwala, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR81",
-      "district": "Bawal",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Bawal, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR83",
-      "district": "Kalayat",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Kalayat, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR86",
-      "district": "Sonipat",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Sonipat, Haryana",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "HR88",
-      "district": "Kundli",
-      "state": "Haryana",
-      "address": "Regional Transport Office, Kundli, Haryana",
+      "code": "JK21",
+      "district": "SaDGQ431JK22 - Shopian",
+      "state": "Jammu and Kashmir",
+      "address": "Regional Transport Office, SaDGQ431JK22 - Shopian, Jammu and Kashmir",
       "phone": "011-23931010"
     }
   ],
@@ -3377,162 +3120,6 @@
       "district": "Saraikela-Kharsawan",
       "state": "Jharkhand",
       "address": "Regional Transport Office, Saraikela-Kharsawan, Jharkhand",
-      "phone": "011-23931010"
-    }
-  ],
-  "Jammu and Kashmir": [
-    {
-      "code": "JH22",
-      "district": "Saraikela-Kharsawan",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Saraikela-Kharsawan, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK01",
-      "district": "Srinagar",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Srinagar, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK02",
-      "district": "Jammu",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Jammu, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK03",
-      "district": "Anantnag",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Anantnag, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK04",
-      "district": "Budgam",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Budgam, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK05",
-      "district": "Baramulla",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Baramulla, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK06",
-      "district": "Doda",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Doda, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK07",
-      "district": "Kargil",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Kargil, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK08",
-      "district": "Kathua",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Kathua, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK09",
-      "district": "Kupwara",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Kupwara, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK10",
-      "district": "Leh",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Leh, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK11",
-      "district": "Rajouri",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Rajouri, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK12",
-      "district": "Poonch",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Poonch, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK13",
-      "district": "Pulwama",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Pulwama, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK14",
-      "district": "Udhampur",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Udhampur, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK15",
-      "district": "Bandipora",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Bandipora, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK16",
-      "district": "Ganderbal",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Ganderbal, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK17",
-      "district": "Kishtwar",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Kishtwar, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK18",
-      "district": "Kulgam",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Kulgam, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK19",
-      "district": "Ramban",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Ramban, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK20",
-      "district": "Reasi",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, Reasi, Jammu and Kashmir",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "JK21",
-      "district": "SaDGQ431JK22 - Shopian",
-      "state": "Jammu and Kashmir",
-      "address": "Regional Transport Office, SaDGQ431JK22 - Shopian, Jammu and Kashmir",
       "phone": "011-23931010"
     }
   ],
@@ -4520,6 +4107,80 @@
       "phone": "011-23931010"
     }
   ],
+  "Ladakh": [
+    {
+      "code": "LA01",
+      "district": "Kargil",
+      "state": "Ladakh",
+      "address": "Assistant Regional Transport Office (ARTO), Near Petrol Pump, Kargil, Ladakh - 194103",
+      "phone": ""
+    },
+    {
+      "code": "LA02",
+      "district": "Leh",
+      "state": "Ladakh",
+      "address": "Assistant Regional Transport Office (ARTO), Agling, Leh, Ladakh - 194101",
+      "phone": ""
+    }
+  ],
+  "Lakshadweep": [
+    {
+      "code": "LD01",
+      "district": "Kavaratti",
+      "state": "Lakshadweep",
+      "address": "Regional Transport Office, Kavaratti, Lakshadweep",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "LD02",
+      "district": "Agatti",
+      "state": "Lakshadweep",
+      "address": "Regional Transport Office, Agatti, Lakshadweep",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "LD03",
+      "district": "Amini",
+      "state": "Lakshadweep",
+      "address": "Regional Transport Office, Amini, Lakshadweep",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "LD04",
+      "district": "Androth",
+      "state": "Lakshadweep",
+      "address": "Regional Transport Office, Androth, Lakshadweep",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "LD05",
+      "district": "Kiltan",
+      "state": "Lakshadweep",
+      "address": "Regional Transport Office, Kiltan, Lakshadweep",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "LD07",
+      "district": "Chetlat",
+      "state": "Lakshadweep",
+      "address": "Regional Transport Office, Chetlat, Lakshadweep",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "LD08",
+      "district": "Kalpeni",
+      "state": "Lakshadweep",
+      "address": "Regional Transport Office, Kalpeni, Lakshadweep",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "LD09",
+      "district": "Minicoy",
+      "state": "Lakshadweep",
+      "address": "Regional Transport Office, Minicoy, Lakshadweep",
+      "phone": "011-23931010"
+    }
+  ],
   "Madhya Pradesh": [
     {
       "code": "MP04",
@@ -4914,61 +4575,425 @@
       "phone": "011-23931010"
     }
   ],
-  "Lakshadweep": [
+  "Maharashtra": [
     {
-      "code": "LD01",
-      "district": "Kavaratti",
-      "state": "Lakshadweep",
-      "address": "Regional Transport Office, Kavaratti, Lakshadweep",
+      "code": "MH01",
+      "district": "Mumbai (South - Tardeo)",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Old Bodyguard Lane, Tulsiwadi, Tardeo, Mumbai, Maharashtra - 400034",
+      "phone": "022-23532337"
+    },
+    {
+      "code": "MH02",
+      "district": "Mumbai (West - Andheri)",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, D/111, Ambivali Village, Versova Road, Andheri West, Mumbai, Maharashtra - 400053",
+      "phone": "022-26366952"
+    },
+    {
+      "code": "MH03",
+      "district": "Mumbai (East - Wadala)",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, B/2, 3rd Floor, Wadala Truck Terminal, Wadala, Mumbai, Maharashtra - 400037",
+      "phone": "022-24036172"
+    },
+    {
+      "code": "MH04",
+      "district": "Thane",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Opp Central Jail, Near Court Naka, Thane, Maharashtra - 400601",
+      "phone": "022-25343580"
+    },
+    {
+      "code": "MH05",
+      "district": "Kalyan",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Sahyadri Nagar, Rambaug, Kalyan, Maharashtra - 421301",
+      "phone": "0251-2200150"
+    },
+    {
+      "code": "MH06",
+      "district": "Raigad (Pen)",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Pen, Raigad, Maharashtra - 402107",
+      "phone": "02143-252444"
+    },
+    {
+      "code": "MH07",
+      "district": "Sindhudurg",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Oros, Sindhudurg, Maharashtra - 416812",
+      "phone": "02362-228844"
+    },
+    {
+      "code": "MH08",
+      "district": "Ratnagiri",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Kuwarbav, Ratnagiri, Maharashtra - 415639",
+      "phone": "02352-228588"
+    },
+    {
+      "code": "MH09",
+      "district": "Kolhapur",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Tarabai Park, Kolhapur, Maharashtra - 416003",
+      "phone": "0231-2652199"
+    },
+    {
+      "code": "MH10",
+      "district": "Sangli",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Madhavnagar Road, Sangli, Maharashtra - 416416",
+      "phone": "0233-2312277"
+    },
+    {
+      "code": "MH11",
+      "district": "Satara",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Camp, Satara, Maharashtra - 415001",
+      "phone": "02162-234150"
+    },
+    {
+      "code": "MH12",
+      "district": "Pune (City)",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, 38, Dr. Ambedkar Road, Near Sangam Bridge, Pune, Maharashtra - 411001",
+      "phone": "020-26058080"
+    },
+    {
+      "code": "MH13",
+      "district": "Solapur",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Vijapur Road, Solapur, Maharashtra - 413004",
+      "phone": "0217-2343300"
+    },
+    {
+      "code": "MH14",
+      "district": "Pimpri-Chinchwad (PCMC)",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Sector 6, Pradhikaran, Nigdi, Pimpri-Chinchwad, Maharashtra - 411044",
+      "phone": "020-27651000"
+    },
+    {
+      "code": "MH15",
+      "district": "Nashik",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Near Dindori Naka, Panchavati, Nashik, Maharashtra - 422003",
+      "phone": "0253-2512800"
+    },
+    {
+      "code": "MH16",
+      "district": "Ahmednagar",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Station Road, Ahmednagar, Maharashtra - 414001",
+      "phone": "0241-2415500"
+    },
+    {
+      "code": "MH17",
+      "district": "Shrirampur",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Newasa Road, Shrirampur, Ahmednagar, Maharashtra - 413709",
+      "phone": "02422-222300"
+    },
+    {
+      "code": "MH18",
+      "district": "Dhule",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Mumbai-Agra Road, Dhule, Maharashtra - 424001",
+      "phone": "02562-222400"
+    },
+    {
+      "code": "MH19",
+      "district": "Jalgaon",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Adarsh Nagar, Jalgaon, Maharashtra - 425001",
+      "phone": "0257-2235500"
+    },
+    {
+      "code": "MH20",
+      "district": "Chhatrapati Sambhajinagar",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Railway Station Road, Chhatrapati Sambhajinagar, Maharashtra - 431005",
+      "phone": "0240-2334800"
+    },
+    {
+      "code": "MH21",
+      "district": "Jalna",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Ambad Road, Jalna, Maharashtra - 431203",
+      "phone": "02482-220100"
+    },
+    {
+      "code": "MH22",
+      "district": "Parbhani",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Jintur Road, Parbhani, Maharashtra - 431401",
+      "phone": "02452-225300"
+    },
+    {
+      "code": "MH23",
+      "district": "Beed",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Jalna Road, Beed, Maharashtra - 431122",
+      "phone": "02442-222600"
+    },
+    {
+      "code": "MH24",
+      "district": "Latur",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Babhalgaon Road, Latur, Maharashtra - 413512",
+      "phone": "02382-221700"
+    },
+    {
+      "code": "MH25",
+      "district": "Dharashiv (Osmanabad)",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Solapur Road, Dharashiv, Maharashtra - 413501",
+      "phone": "02472-222800"
+    },
+    {
+      "code": "MH26",
+      "district": "Nanded",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Hingoli Road, Nanded, Maharashtra - 431602",
+      "phone": "02462-262200"
+    },
+    {
+      "code": "MH27",
+      "district": "Amravati",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Badnera Road, Amravati, Maharashtra - 444607",
+      "phone": "0721-2510200"
+    },
+    {
+      "code": "MH28",
+      "district": "Buldhana",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Chikhli Road, Buldhana, Maharashtra - 443001",
+      "phone": "07262-242300"
+    },
+    {
+      "code": "MH29",
+      "district": "Yavatmal",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Darwha Road, Yavatmal, Maharashtra - 445001",
+      "phone": "07232-244500"
+    },
+    {
+      "code": "MH30",
+      "district": "Akola",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Murtizapur Road, Akola, Maharashtra - 444001",
+      "phone": "0724-2434600"
+    },
+    {
+      "code": "MH31",
+      "district": "Nagpur (City)",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Bhole Petrol Pump Chowk, Civil Lines, Nagpur, Maharashtra - 440001",
+      "phone": "0712-2561680"
+    },
+    {
+      "code": "MH32",
+      "district": "Wardha",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Sewagram Road, Wardha, Maharashtra - 442001",
+      "phone": "07152-240500"
+    },
+    {
+      "code": "MH33",
+      "district": "Gadchiroli",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Chamorshi Road, Gadchiroli, Maharashtra - 442605",
+      "phone": "07132-222300"
+    },
+    {
+      "code": "MH34",
+      "district": "Chandrapur",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Padoli, Chandrapur, Maharashtra - 442401",
+      "phone": "07172-251400"
+    },
+    {
+      "code": "MH35",
+      "district": "Gondia",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Balaghat Road, Gondia, Maharashtra - 441601",
+      "phone": "07182-230600"
+    },
+    {
+      "code": "MH36",
+      "district": "Bhandara",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, National Highway 6, Bhandara, Maharashtra - 441904",
+      "phone": "07184-252500"
+    },
+    {
+      "code": "MH37",
+      "district": "Washim",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Akola Road, Washim, Maharashtra - 444505",
+      "phone": "07252-232400"
+    },
+    {
+      "code": "MH38",
+      "district": "Hingoli",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Nanded Road, Hingoli, Maharashtra - 431513",
+      "phone": "02456-221200"
+    },
+    {
+      "code": "MH39",
+      "district": "Nandurbar",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Dondaicha Road, Nandurbar, Maharashtra - 425412",
+      "phone": "02564-222100"
+    },
+    {
+      "code": "MH40",
+      "district": "Nagpur (Rural)",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Indora Chowk, Kamptee Road, Nagpur, Maharashtra - 440017",
+      "phone": "0712-2645800"
+    },
+    {
+      "code": "MH41",
+      "district": "Malegaon",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Camp, Malegaon, Nashik, Maharashtra - 423105",
+      "phone": "02554-251300"
+    },
+    {
+      "code": "MH42",
+      "district": "Baramati",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, MIDC, Baramati, Pune, Maharashtra - 413133",
+      "phone": "02112-243200"
+    },
+    {
+      "code": "MH43",
+      "district": "Navi Mumbai (Vashi)",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Sector 19B, APMC Market, Vashi, Navi Mumbai, Maharashtra - 400705",
+      "phone": "022-27889100"
+    },
+    {
+      "code": "MH44",
+      "district": "Ambejogai",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Morewadi Road, Ambejogai, Beed, Maharashtra - 431517",
+      "phone": "02446-247100"
+    },
+    {
+      "code": "MH45",
+      "district": "Akluj",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Sangramnagar, Akluj, Solapur, Maharashtra - 413118",
+      "phone": "02185-223400"
+    },
+    {
+      "code": "MH46",
+      "district": "Panvel (Navi Mumbai South)",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Kalamboli, Panvel, Navi Mumbai, Maharashtra - 410218",
+      "phone": "022-27420100"
+    },
+    {
+      "code": "MH47",
+      "district": "Mumbai (North - Borivali)",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Link Road, Dahisar West, Mumbai, Maharashtra - 400068",
+      "phone": "022-28926000"
+    },
+    {
+      "code": "MH48",
+      "district": "Vasai-Virar (Palghar)",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Chandansar Road, Virar East, Palghar, Maharashtra - 401305",
+      "phone": "0250-2520100"
+    },
+    {
+      "code": "MH49",
+      "district": "Nagpur (East)",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Chikhali Layout, Ring Road, Nagpur, Maharashtra - 440008",
+      "phone": "0712-2741100"
+    },
+    {
+      "code": "MH50",
+      "district": "Karad",
+      "state": "Maharashtra",
+      "address": "Deputy RTO Office, Ogalewadi, Karad, Satara, Maharashtra - 415105",
+      "phone": "02164-271200"
+    },
+    {
+      "code": "MH51",
+      "district": "Nashik",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Nashik, Maharashtra",
       "phone": "011-23931010"
     },
     {
-      "code": "LD02",
-      "district": "Agatti",
-      "state": "Lakshadweep",
-      "address": "Regional Transport Office, Agatti, Lakshadweep",
+      "code": "MH52",
+      "district": "Nanded",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Nanded, Maharashtra",
       "phone": "011-23931010"
     },
     {
-      "code": "LD03",
-      "district": "Amini",
-      "state": "Lakshadweep",
-      "address": "Regional Transport Office, Amini, Lakshadweep",
+      "code": "MH53",
+      "district": "Pune South",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Pune South, Maharashtra",
       "phone": "011-23931010"
     },
     {
-      "code": "LD04",
-      "district": "Androth",
-      "state": "Lakshadweep",
-      "address": "Regional Transport Office, Androth, Lakshadweep",
+      "code": "MH54",
+      "district": "Pune North",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Pune North, Maharashtra",
       "phone": "011-23931010"
     },
     {
-      "code": "LD05",
-      "district": "Kiltan",
-      "state": "Lakshadweep",
-      "address": "Regional Transport Office, Kiltan, Lakshadweep",
+      "code": "MH55",
+      "district": "Kinwat",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Kinwat, Maharashtra",
       "phone": "011-23931010"
     },
     {
-      "code": "LD07",
-      "district": "Chetlat",
-      "state": "Lakshadweep",
-      "address": "Regional Transport Office, Chetlat, Lakshadweep",
+      "code": "MH56",
+      "district": "Parabhani",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Parabhani, Maharashtra",
       "phone": "011-23931010"
     },
     {
-      "code": "LD08",
-      "district": "Kalpeni",
-      "state": "Lakshadweep",
-      "address": "Regional Transport Office, Kalpeni, Lakshadweep",
+      "code": "MH57",
+      "district": "Aurangabad",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Aurangabad, Maharashtra",
       "phone": "011-23931010"
     },
     {
-      "code": "LD09",
-      "district": "Minicoy",
-      "state": "Lakshadweep",
-      "address": "Regional Transport Office, Minicoy, Lakshadweep",
+      "code": "MH58",
+      "district": "Pusad",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Pusad, Maharashtra",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "MH59",
+      "district": "Pandharpur",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Pandharpur, Maharashtra",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "MH60",
+      "district": "Udgir",
+      "state": "Maharashtra",
+      "address": "Regional Transport Office, Udgir, Maharashtra",
       "phone": "011-23931010"
     }
   ],
@@ -5025,13 +5050,6 @@
   ],
   "Meghalaya": [
     {
-      "code": "LD09",
-      "district": "Minicoy",
-      "state": "Meghalaya",
-      "address": "Regional Transport Office, Minicoy, Meghalaya",
-      "phone": "011-23931010"
-    },
-    {
       "code": "ML03",
       "district": "Vehicles",
       "state": "Meghalaya",
@@ -5078,6 +5096,399 @@
       "district": "Ri-Bhoi",
       "state": "Meghalaya",
       "address": "Regional Transport Office, Ri-Bhoi, Meghalaya",
+      "phone": "011-23931010"
+    }
+  ],
+  "Mizoram": [
+    {
+      "code": "MZ01",
+      "district": "Aizawl",
+      "state": "Mizoram",
+      "address": "Regional Transport Office, Aizawl, Mizoram",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "MZ02",
+      "district": "Lunglei",
+      "state": "Mizoram",
+      "address": "Regional Transport Office, Lunglei, Mizoram",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "MZ03",
+      "district": "Saiha",
+      "state": "Mizoram",
+      "address": "Regional Transport Office, Saiha, Mizoram",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "MZ04",
+      "district": "Champhai",
+      "state": "Mizoram",
+      "address": "Regional Transport Office, Champhai, Mizoram",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "MZ05",
+      "district": "Kolasib",
+      "state": "Mizoram",
+      "address": "Regional Transport Office, Kolasib, Mizoram",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "MZ06",
+      "district": "Serchhip",
+      "state": "Mizoram",
+      "address": "Regional Transport Office, Serchhip, Mizoram",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "MZ07",
+      "district": "Lawngtlai",
+      "state": "Mizoram",
+      "address": "Regional Transport Office, Lawngtlai, Mizoram",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "MZ08",
+      "district": "Mamit",
+      "state": "Mizoram",
+      "address": "Regional Transport Office, Mamit, Mizoram",
+      "phone": "011-23931010"
+    }
+  ],
+  "Nagaland": [
+    {
+      "code": "NL01",
+      "district": "Kohima",
+      "state": "Nagaland",
+      "address": "Regional Transport Office, Kohima, Nagaland",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "NL02",
+      "district": "Mokokchung",
+      "state": "Nagaland",
+      "address": "Regional Transport Office, Mokokchung, Nagaland",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "NL03",
+      "district": "Tuensang",
+      "state": "Nagaland",
+      "address": "Regional Transport Office, Tuensang, Nagaland",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "NL04",
+      "district": "Mon",
+      "state": "Nagaland",
+      "address": "Regional Transport Office, Mon, Nagaland",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "NL05",
+      "district": "Wokha",
+      "state": "Nagaland",
+      "address": "Regional Transport Office, Wokha, Nagaland",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "NL06",
+      "district": "Zunheboto",
+      "state": "Nagaland",
+      "address": "Regional Transport Office, Zunheboto, Nagaland",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "NL07",
+      "district": "Dimapur",
+      "state": "Nagaland",
+      "address": "Regional Transport Office, Dimapur, Nagaland",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "NL08",
+      "district": "Phek",
+      "state": "Nagaland",
+      "address": "Regional Transport Office, Phek, Nagaland",
+      "phone": "011-23931010"
+    }
+  ],
+  "Odisha": [
+    {
+      "code": "OD01",
+      "district": "Balasore",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Balasore, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD02",
+      "district": "Kurdha",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Kurdha, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD03",
+      "district": "Bolangir",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Bolangir, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD04",
+      "district": "Chandikhol",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Chandikhol, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD05",
+      "district": "Cuttack",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Cuttack, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD07",
+      "district": "Ganjam",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Ganjam, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD08",
+      "district": "Kalahandi",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Kalahandi, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD09",
+      "district": "Keonjhar",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Keonjhar, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD10",
+      "district": "Koraput",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Koraput, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD11",
+      "district": "Mayurbhanj",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Mayurbhanj, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD12",
+      "district": "Phulabani Khandamal",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Phulabani Khandamal, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD13",
+      "district": "Puri",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Puri, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD14",
+      "district": "Rourkela",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Rourkela, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD15",
+      "district": "Sambalpur",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Sambalpur, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD16",
+      "district": "Sundergarh",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Sundergarh, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD17",
+      "district": "Baragarh",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Baragarh, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD18",
+      "district": "Rayagada",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Rayagada, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD19",
+      "district": "Angul",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Angul, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD20",
+      "district": "Gajapati",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Gajapati, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD21",
+      "district": "Jagatsinghpur",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Jagatsinghpur, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD22",
+      "district": "Bhadrak",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Bhadrak, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD23",
+      "district": "Jharsuguda",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Jharsuguda, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD24",
+      "district": "Nabarangpur",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Nabarangpur, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD25",
+      "district": "Nayagarh",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Nayagarh, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD26",
+      "district": "Nuapada",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Nuapada, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD27",
+      "district": "Boudh",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Boudh, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD28",
+      "district": "Debagarh",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Debagarh, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD29",
+      "district": "Kendrapara",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Kendrapara, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD30",
+      "district": "Malkangiri",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Malkangiri, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD31",
+      "district": "Sonepur",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Sonepur, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD32",
+      "district": "Bhanjanagar",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Bhanjanagar, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD33",
+      "district": "Bhubaneswar",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Bhubaneswar, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD34",
+      "district": "Jajpur",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Jajpur, Odisha",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "OD35",
+      "district": "Talcher",
+      "state": "Odisha",
+      "address": "Regional Transport Office, Talcher, Odisha",
+      "phone": "011-23931010"
+    }
+  ],
+  "Puducherry": [
+    {
+      "code": "PY01",
+      "district": "Puducherry",
+      "state": "Puducherry",
+      "address": "Regional Transport Office, Puducherry, Puducherry",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "PY02",
+      "district": "Karaikal",
+      "state": "Puducherry",
+      "address": "Regional Transport Office, Karaikal, Puducherry",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "PY03",
+      "district": "Mahe",
+      "state": "Puducherry",
+      "address": "Regional Transport Office, Mahe, Puducherry",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "PY04",
+      "district": "Yanam",
+      "state": "Puducherry",
+      "address": "Regional Transport Office, Yanam, Puducherry",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "PY05",
+      "district": "Oulgaret",
+      "state": "Puducherry",
+      "address": "Regional Transport Office, Oulgaret, Puducherry",
       "phone": "011-23931010"
     }
   ],
@@ -5622,369 +6033,6 @@
       "phone": "011-23931010"
     }
   ],
-  "Nagaland": [
-    {
-      "code": "NL01",
-      "district": "Kohima",
-      "state": "Nagaland",
-      "address": "Regional Transport Office, Kohima, Nagaland",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "NL02",
-      "district": "Mokokchung",
-      "state": "Nagaland",
-      "address": "Regional Transport Office, Mokokchung, Nagaland",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "NL03",
-      "district": "Tuensang",
-      "state": "Nagaland",
-      "address": "Regional Transport Office, Tuensang, Nagaland",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "NL04",
-      "district": "Mon",
-      "state": "Nagaland",
-      "address": "Regional Transport Office, Mon, Nagaland",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "NL05",
-      "district": "Wokha",
-      "state": "Nagaland",
-      "address": "Regional Transport Office, Wokha, Nagaland",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "NL06",
-      "district": "Zunheboto",
-      "state": "Nagaland",
-      "address": "Regional Transport Office, Zunheboto, Nagaland",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "NL07",
-      "district": "Dimapur",
-      "state": "Nagaland",
-      "address": "Regional Transport Office, Dimapur, Nagaland",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "NL08",
-      "district": "Phek",
-      "state": "Nagaland",
-      "address": "Regional Transport Office, Phek, Nagaland",
-      "phone": "011-23931010"
-    }
-  ],
-  "Mizoram": [
-    {
-      "code": "MZ01",
-      "district": "Aizawl",
-      "state": "Mizoram",
-      "address": "Regional Transport Office, Aizawl, Mizoram",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "MZ02",
-      "district": "Lunglei",
-      "state": "Mizoram",
-      "address": "Regional Transport Office, Lunglei, Mizoram",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "MZ03",
-      "district": "Saiha",
-      "state": "Mizoram",
-      "address": "Regional Transport Office, Saiha, Mizoram",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "MZ04",
-      "district": "Champhai",
-      "state": "Mizoram",
-      "address": "Regional Transport Office, Champhai, Mizoram",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "MZ05",
-      "district": "Kolasib",
-      "state": "Mizoram",
-      "address": "Regional Transport Office, Kolasib, Mizoram",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "MZ06",
-      "district": "Serchhip",
-      "state": "Mizoram",
-      "address": "Regional Transport Office, Serchhip, Mizoram",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "MZ07",
-      "district": "Lawngtlai",
-      "state": "Mizoram",
-      "address": "Regional Transport Office, Lawngtlai, Mizoram",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "MZ08",
-      "district": "Mamit",
-      "state": "Mizoram",
-      "address": "Regional Transport Office, Mamit, Mizoram",
-      "phone": "011-23931010"
-    }
-  ],
-  "Odisha": [
-    {
-      "code": "NL07",
-      "district": "Dimapur",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Dimapur, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD01",
-      "district": "Balasore",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Balasore, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD02",
-      "district": "Kurdha",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Kurdha, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD03",
-      "district": "Bolangir",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Bolangir, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD04",
-      "district": "Chandikhol",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Chandikhol, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD05",
-      "district": "Cuttack",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Cuttack, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD07",
-      "district": "Ganjam",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Ganjam, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD08",
-      "district": "Kalahandi",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Kalahandi, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD09",
-      "district": "Keonjhar",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Keonjhar, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD10",
-      "district": "Koraput",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Koraput, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD11",
-      "district": "Mayurbhanj",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Mayurbhanj, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD12",
-      "district": "Phulabani Khandamal",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Phulabani Khandamal, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD13",
-      "district": "Puri",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Puri, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD14",
-      "district": "Rourkela",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Rourkela, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD15",
-      "district": "Sambalpur",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Sambalpur, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD16",
-      "district": "Sundergarh",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Sundergarh, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD17",
-      "district": "Baragarh",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Baragarh, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD18",
-      "district": "Rayagada",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Rayagada, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD19",
-      "district": "Angul",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Angul, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD20",
-      "district": "Gajapati",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Gajapati, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD21",
-      "district": "Jagatsinghpur",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Jagatsinghpur, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD22",
-      "district": "Bhadrak",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Bhadrak, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD23",
-      "district": "Jharsuguda",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Jharsuguda, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD24",
-      "district": "Nabarangpur",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Nabarangpur, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD25",
-      "district": "Nayagarh",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Nayagarh, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD26",
-      "district": "Nuapada",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Nuapada, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD27",
-      "district": "Boudh",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Boudh, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD28",
-      "district": "Debagarh",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Debagarh, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD29",
-      "district": "Kendrapara",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Kendrapara, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD30",
-      "district": "Malkangiri",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Malkangiri, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD31",
-      "district": "Sonepur",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Sonepur, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD32",
-      "district": "Bhanjanagar",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Bhanjanagar, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD33",
-      "district": "Bhubaneswar",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Bhubaneswar, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD34",
-      "district": "Jajpur",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Jajpur, Odisha",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "OD35",
-      "district": "Talcher",
-      "state": "Odisha",
-      "address": "Regional Transport Office, Talcher, Odisha",
-      "phone": "011-23931010"
-    }
-  ],
   "Rajasthan": [
     {
       "code": "RJ01",
@@ -6351,41 +6399,62 @@
       "phone": "011-23931010"
     }
   ],
-  "Puducherry": [
+  "Sikkim": [
     {
-      "code": "PY01",
-      "district": "Puducherry",
-      "state": "Puducherry",
-      "address": "Regional Transport Office, Puducherry, Puducherry",
-      "phone": "011-23931010"
+      "code": "SK01",
+      "district": "Gangtok (East Sikkim)",
+      "state": "Sikkim",
+      "address": "Motor Vehicles Division, Transport Department, Yatayat Bhawan, Gangtok, Sikkim",
+      "phone": ""
     },
     {
-      "code": "PY02",
-      "district": "Karaikal",
-      "state": "Puducherry",
-      "address": "Regional Transport Office, Karaikal, Puducherry",
-      "phone": "011-23931010"
+      "code": "SK02",
+      "district": "Gyalshing (West Sikkim)",
+      "state": "Sikkim",
+      "address": "Regional Transport Office, Transport Department, Gyalshing, Sikkim",
+      "phone": ""
     },
     {
-      "code": "PY03",
-      "district": "Mahe",
-      "state": "Puducherry",
-      "address": "Regional Transport Office, Mahe, Puducherry",
-      "phone": "011-23931010"
+      "code": "SK03",
+      "district": "Mangan (North Sikkim)",
+      "state": "Sikkim",
+      "address": "Regional Transport Office, Transport Department, Mangan, Sikkim",
+      "phone": ""
     },
     {
-      "code": "PY04",
-      "district": "Yanam",
-      "state": "Puducherry",
-      "address": "Regional Transport Office, Yanam, Puducherry",
-      "phone": "011-23931010"
+      "code": "SK04",
+      "district": "Jorethang (South Sikkim)",
+      "state": "Sikkim",
+      "address": "Regional Transport Office, Transport Department, Jorethang / Nayabazar, Sikkim",
+      "phone": ""
     },
     {
-      "code": "PY05",
-      "district": "Oulgaret",
-      "state": "Puducherry",
-      "address": "Regional Transport Office, Oulgaret, Puducherry",
-      "phone": "011-23931010"
+      "code": "SK05",
+      "district": "Namchi (South Sikkim)",
+      "state": "Sikkim",
+      "address": "Regional Transport Office, Transport Department, Namchi, Sikkim",
+      "phone": ""
+    },
+    {
+      "code": "SK06",
+      "district": "Soreng",
+      "state": "Sikkim",
+      "address": "Regional Transport Office, Transport Department, Soreng, Sikkim",
+      "phone": ""
+    },
+    {
+      "code": "SK07",
+      "district": "Pakyong",
+      "state": "Sikkim",
+      "address": "Regional Transport Office, Transport Department, Pakyong, Sikkim",
+      "phone": ""
+    },
+    {
+      "code": "SK08",
+      "district": "Singtam",
+      "state": "Sikkim",
+      "address": "Regional Transport Office, Transport Department, Singtam, Sikkim",
+      "phone": ""
     }
   ],
   "Tamil Nadu": [
@@ -6964,43 +7033,6 @@
       "phone": "011-23931010"
     }
   ],
-  "Tripura": [
-    {
-      "code": "TR01",
-      "district": "Agartala",
-      "state": "Tripura",
-      "address": "Regional Transport Office, Agartala, Tripura",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "TR02",
-      "district": "Paloda",
-      "state": "Tripura",
-      "address": "Regional Transport Office, Paloda, Tripura",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "TR03",
-      "district": "Udaipur",
-      "state": "Tripura",
-      "address": "Regional Transport Office, Udaipur, Tripura",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "TR04",
-      "district": "Ambassa",
-      "state": "Tripura",
-      "address": "Regional Transport Office, Ambassa, Tripura",
-      "phone": "011-23931010"
-    },
-    {
-      "code": "TR05",
-      "district": "Dharmanagar",
-      "state": "Tripura",
-      "address": "Regional Transport Office, Dharmanagar, Tripura",
-      "phone": "011-23931010"
-    }
-  ],
   "Telangana": [
     {
       "code": "TS01",
@@ -7115,33 +7147,40 @@
       "phone": "011-23931010"
     }
   ],
-  "Chandigarh": [
+  "Tripura": [
     {
-      "code": "CH01",
-      "district": "Chandigarh",
-      "state": "Chandigarh",
-      "address": "Regional Transport Office, Chandigarh, Chandigarh",
+      "code": "TR01",
+      "district": "Agartala",
+      "state": "Tripura",
+      "address": "Regional Transport Office, Agartala, Tripura",
       "phone": "011-23931010"
     },
     {
-      "code": "CH02",
-      "district": "Chandigarh",
-      "state": "Chandigarh",
-      "address": "Regional Transport Office, Chandigarh, Chandigarh",
+      "code": "TR02",
+      "district": "Paloda",
+      "state": "Tripura",
+      "address": "Regional Transport Office, Paloda, Tripura",
       "phone": "011-23931010"
     },
     {
-      "code": "CH03",
-      "district": "Chandigarh",
-      "state": "Chandigarh",
-      "address": "Regional Transport Office, Chandigarh, Chandigarh",
+      "code": "TR03",
+      "district": "Udaipur",
+      "state": "Tripura",
+      "address": "Regional Transport Office, Udaipur, Tripura",
       "phone": "011-23931010"
     },
     {
-      "code": "CH04",
-      "district": "Chandigarh",
-      "state": "Chandigarh",
-      "address": "Regional Transport Office, Chandigarh, Chandigarh",
+      "code": "TR04",
+      "district": "Ambassa",
+      "state": "Tripura",
+      "address": "Regional Transport Office, Ambassa, Tripura",
+      "phone": "011-23931010"
+    },
+    {
+      "code": "TR05",
+      "district": "Dharmanagar",
+      "state": "Tripura",
+      "address": "Regional Transport Office, Dharmanagar, Tripura",
       "phone": "011-23931010"
     }
   ],

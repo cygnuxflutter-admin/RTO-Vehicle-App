@@ -36,6 +36,7 @@ public class Task_RewardVideoManager {
     private static RewardedAd googleRewardedAd = null;
     private static RewardedInterstitialAd mRewardedInterstitialAd = null;
     private static boolean isLoading = false;
+    private static long loadRequestTimestamp = 0;
     private static boolean isUserEarnReward = false;
     private static AlertDialog alertDialog;
     private static Handler animHandler = null;
@@ -148,6 +149,10 @@ public class Task_RewardVideoManager {
         }
 
         // Case 2: On-demand loading with animated dialog and safety timeout
+        if (isLoading && (System.currentTimeMillis() - loadRequestTimestamp) < 9000L) {
+            Log.d(TAG, "⏳ [REWARD_AD] Request already in progress. Ignoring duplicate tap.");
+            return;
+        }
         Log.d(TAG, "📡 [REWARD_AD] User confirmed. Requesting Rewarded Ad ON-DEMAND now...");
         Task_AnalyticsManager.getInstance(context).trackAdCacheMiss(
                 Task_AnalyticsManager.FORMAT_REWARDED, placement, screenName);
@@ -202,7 +207,8 @@ public class Task_RewardVideoManager {
         });
 
         isLoading = true;
-        final long loadStartTime = System.currentTimeMillis();
+        loadRequestTimestamp = System.currentTimeMillis();
+        final long loadStartTime = loadRequestTimestamp;
         final Task_AnalyticsManager.AdRequestTracker tracker = Task_AnalyticsManager.getInstance(context)
                 .trackAdRequest(Task_AnalyticsManager.FORMAT_REWARDED, adUnitId, placement, screenName);
 
@@ -518,9 +524,11 @@ public class Task_RewardVideoManager {
             }
             animHandler = null;
         }
-        if (alertDialog != null && alertDialog.isShowing()) {
+        if (alertDialog != null) {
             try {
-                alertDialog.dismiss();
+                if (alertDialog.isShowing()) {
+                    alertDialog.dismiss();
+                }
             } catch (Exception ignored) {}
             alertDialog = null;
         }

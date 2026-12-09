@@ -432,6 +432,7 @@ public class Task_InterstitialAdManager {
         }
         if (isFastAdClick()) {
             recordLog("🛑 [" + getFormattedTime() + "] [DOUBLE_CLICK_PREVENTED] Rapid double click blocked in showOnboardingInterstitialAd.");
+            if (onAdLoadInterface != null) onAdLoadInterface.onAdClose();
             return;
         }
         final String screenName = "onboarding_" + stepNumber;
@@ -631,6 +632,16 @@ public class Task_InterstitialAdManager {
 
         final String adUnitId = getAdmobInterstitialAdId();
         final boolean[] callbackTriggered = {false};
+
+        Task_AnalyticsManager.getInstance(activity).trackAdShowAttempt(
+                Task_AnalyticsManager.FORMAT_INTERSTITIAL, adUnitId, "interstitial_" + screenName, screenName, true);
+
+        admobInterstitialAd.setOnPaidEventListener(adValue -> {
+            recordLog("💰 [" + getFormattedTime() + "] [REVENUE_ILRD] Screen: '" + screenName + "' | Value: " + adValue.getValueMicros()
+                    + " micros (" + adValue.getCurrencyCode() + ") | Precision: " + adValue.getPrecisionType());
+            Task_AnalyticsManager.getInstance(activity).trackAdRevenue(
+                    Task_AnalyticsManager.FORMAT_INTERSTITIAL, adUnitId, "interstitial_" + screenName, screenName, adValue, "AdMob");
+        });
 
         admobInterstitialAd.setFullScreenContentCallback(new FullScreenContentCallback() {
             @Override

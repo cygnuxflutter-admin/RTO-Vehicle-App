@@ -600,6 +600,46 @@ public class Task_CustomAdpter extends BaseAdapter {
 
                 if (btnUnlock instanceof TextView) ((TextView) btnUnlock).setText("🎬 २४ घंटे के लिए अनलॉक करें");
 
+            } else if ("marathi".equalsIgnoreCase(this.str_language)) {
+
+                if (tvBadge != null) tvBadge.setText("🔒 २४ तास पास - वाहतूक चिन्हे");
+
+                if (tvTitle != null) tvTitle.setText(remaining + "+ अधिक वाहतूक चिन्हे अनलॉक करा");
+
+                if (tvDesc != null) tvDesc.setText("२४ तासांसाठी सर्व वाहतूक चिन्हे अनलॉक करण्यासाठी एक छोटा व्हिडिओ पहा.");
+
+                if (btnUnlock instanceof TextView) ((TextView) btnUnlock).setText("🎬 २४ तासांसाठी अनलॉक करा");
+
+            } else if ("kannada".equalsIgnoreCase(this.str_language)) {
+
+                if (tvBadge != null) tvBadge.setText("🔒 24 ಗಂಟೆಗಳ ಪಾಸ್ - ಸಂಚಾರ ಚಿಹ್ನೆಗಳು");
+
+                if (tvTitle != null) tvTitle.setText(remaining + "+ ಹೆಚ್ಚಿನ ಸಂಚಾರ ಚಿಹ್ನೆಗಳನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಿ");
+
+                if (tvDesc != null) tvDesc.setText("24 ಗಂಟೆಗಳ ಕಾಲ ಎಲ್ಲಾ ಸಂಚಾರ ಚಿಹ್ನೆಗಳನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಒಂದು ಸಣ್ಣ ವೀಡಿಯೊ ನೋಡಿ.");
+
+                if (btnUnlock instanceof TextView) ((TextView) btnUnlock).setText("🎬 24 ಗಂಟೆಗಳ ಕಾಲ ಅನ್‌ಲಾಕ್ ಮಾಡಿ");
+
+            } else if ("telugu".equalsIgnoreCase(this.str_language)) {
+
+                if (tvBadge != null) tvBadge.setText("🔒 24 గంటల పాస్ - ట్రాఫిక్ గుర్తులు");
+
+                if (tvTitle != null) tvTitle.setText(remaining + "+ మరిన్ని ట్రాఫిక్ గుర్తులను అన్‌లాక్ చేయండి");
+
+                if (tvDesc != null) tvDesc.setText("24 గంటల పాటు అన్ని ట్రాఫిక్ గుర్తులను అన్‌లాక్ చేయడానికి ఒక చిన్న వీడియో చూడండి.");
+
+                if (btnUnlock instanceof TextView) ((TextView) btnUnlock).setText("🎬 24 గంటల కోసం అన్‌లాక్ చేయండి");
+
+            } else if ("tamil".equalsIgnoreCase(this.str_language)) {
+
+                if (tvBadge != null) tvBadge.setText("🔒 24 மணிநேர பாஸ் - சாலை சின்னங்கள்");
+
+                if (tvTitle != null) tvTitle.setText(remaining + "+ கூடுதல் சாலை சின்னங்களைத் திறக்கவும்");
+
+                if (tvDesc != null) tvDesc.setText("24 மணிநேரத்திற்கு அனைத்து சாலை சின்னங்களையும் திறக்க ஒரு சிறிய வீடியோவைப் பார்க்கவும்.");
+
+                if (btnUnlock instanceof TextView) ((TextView) btnUnlock).setText("🎬 24 மணிநேரத்திற்கு திறக்கவும்");
+
             } else {
 
                 if (tvBadge != null) tvBadge.setText("🔒 PREMIUM TRAFFIC SIGNS");
@@ -645,16 +685,24 @@ public class Task_CustomAdpter extends BaseAdapter {
                                     notifyDataSetChanged();
 
                                     String msg = "gujarati".equalsIgnoreCase(str_language) ? "🎉 તમામ ટ્રાફિક ચિહ્નો ૨૪ કલાક માટે અનલોક થયા!" :
-
-                                            ("hindi".equalsIgnoreCase(str_language) ? "🎉 सभी ट्रैफिक प्रतीक सफलतापूर्वक अनलॉक हो गए!" : "🎉 All traffic signs unlocked successfully!");
+                                            ("hindi".equalsIgnoreCase(str_language) ? "🎉 सभी ट्रैफिक प्रतीक सफलतापूर्वक अनलॉक हो गए!" :
+                                            ("marathi".equalsIgnoreCase(str_language) ? "🎉 सर्व वाहतूक चिन्हे २४ तासांसाठी अनलॉक झाली!" :
+                                            ("kannada".equalsIgnoreCase(str_language) ? "🎉 ಎಲ್ಲಾ ಸಂಚಾರ ಚಿಹ್ನೆಗಳು 24 ಗಂಟೆಗಳ ಕಾಲ ಅನ್‌ಲಾಕ್ ಆಗಿವೆ!" :
+                                            ("telugu".equalsIgnoreCase(str_language) ? "🎉 అన్ని ట్రాఫిక్ గుర్తులు 24 గంటల పాటు అన్‌లాక్ చేయబడ్డాయి!" :
+                                            ("tamil".equalsIgnoreCase(str_language) ? "🎉 அனைத்து சாலை சின்னங்களும் 24 மணிநேரத்திற்கு திறக்கப்பட்டன!" :
+                                                    "🎉 All traffic signs unlocked successfully!")))));
 
                                     Toast.makeText(f12c, msg, Toast.LENGTH_LONG).show();
 
                                 } else {
 
                                     String cancelMsg = "gujarati".equalsIgnoreCase(str_language) ? "અનલોક કરવા માટે કૃપા કરીને આખો વીડિયો જુઓ." :
-
-                                            ("hindi".equalsIgnoreCase(str_language) ? "अनलॉक करने के लिए कृपया पूरा वीडियो देखें।" : "Please watch the full video to unlock.");
+                                            ("hindi".equalsIgnoreCase(str_language) ? "अनलॉक करने के लिए कृपया पूरा वीडियो देखें।" :
+                                            ("marathi".equalsIgnoreCase(str_language) ? "अनलॉक करण्यासाठी कृपया पूर्ण व्हिडिओ पहा." :
+                                            ("kannada".equalsIgnoreCase(str_language) ? "ಅನ್‌ಲಾಕ್ ಮಾಡಲು ದಯವಿಟ್ಟು ಪೂರ್ಣ ವೀಡಿಯೊ ನೋಡಿ." :
+                                            ("telugu".equalsIgnoreCase(str_language) ? "అన్‌లాక్ చేయడానికి దయచేసి పూర్తి వీడియో చూడండి." :
+                                            ("tamil".equalsIgnoreCase(str_language) ? "திறக்க தயவுசெய்து முழு வீடியோவையும் பார்க்கவும்." :
+                                                    "Please watch the full video to unlock.")))));
 
                                     Toast.makeText(f12c, cancelMsg, Toast.LENGTH_SHORT).show();
 

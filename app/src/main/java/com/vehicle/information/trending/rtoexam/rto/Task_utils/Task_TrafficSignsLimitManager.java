@@ -107,6 +107,38 @@ public class Task_TrafficSignsLimitManager {
             } else {
                 return "१ मिनट से कम शेष";
             }
+        } else if ("marathi".equalsIgnoreCase(language)) {
+            if (hours > 0) {
+                return hours + " तास " + minutes + " मिनिटे शिल्लक";
+            } else if (minutes > 0) {
+                return minutes + " मिनिटे शिल्लक";
+            } else {
+                return "१ मिनिटापेक्षा कमी वेळ शिल्लक";
+            }
+        } else if ("kannada".equalsIgnoreCase(language)) {
+            if (hours > 0) {
+                return hours + " ಗಂಟೆ " + minutes + " ನಿಮಿಷ ಬಾಕಿ";
+            } else if (minutes > 0) {
+                return minutes + " ನಿಮಿಷ ಬಾಕಿ";
+            } else {
+                return "1 ನಿಮಿಷಕ್ಕಿಂತ ಕಡಿಮೆ ಬಾಕಿ";
+            }
+        } else if ("telugu".equalsIgnoreCase(language)) {
+            if (hours > 0) {
+                return hours + " గం " + minutes + " ని మిగిలి ఉంది";
+            } else if (minutes > 0) {
+                return minutes + " నిమిషాలు మిగిలి ఉన్నాయి";
+            } else {
+                return "1 నిమిషం కంటే తక్కువ";
+            }
+        } else if ("tamil".equalsIgnoreCase(language)) {
+            if (hours > 0) {
+                return hours + " மணி " + minutes + " நிமிடம் மீதி";
+            } else if (minutes > 0) {
+                return minutes + " நிமிடங்கள் மீதி";
+            } else {
+                return "1 நிமிடத்திற்கும் குறைவு";
+            }
         } else {
             if (hours > 0) {
                 return hours + "h " + minutes + "m left";
@@ -168,6 +200,38 @@ public class Task_TrafficSignsLimitManager {
             if (tvBenefit2 != null) tvBenefit2.setText("✓ सभी अनिवार्य, चेतावनी और सूचना संकेत");
             if (btnWatchAd != null) btnWatchAd.setText("वीडियो विज्ञापन देखें 🎬");
             if (btnCancel != null) btnCancel.setText("रद्द करें");
+        } else if ("marathi".equalsIgnoreCase(language)) {
+            if (tvBadge != null) tvBadge.setText("🔒 २४ तासांचा लॉक");
+            if (tvTitle != null) tvTitle.setText("वाहतूक चिन्हे अनलॉक करा 🎬");
+            if (tvMessage != null) tvMessage.setText("वाहतूक चिन्हे २४ तासांसाठी अनलॉक करण्यासाठी एक छोटा व्हिडिओ पहा.\n२४ तास पूर्ण झाल्यावर ते पुन्हा लॉक होतील.");
+            if (tvBenefit1 != null) tvBenefit1.setText("✓ २४ तासांसाठी पूर्ण प्रवेश");
+            if (tvBenefit2 != null) tvBenefit2.setText("✓ सर्व अनिवार्य, चेतावणी आणि माहिती चिन्हे");
+            if (btnWatchAd != null) btnWatchAd.setText("व्हिडिओ पहा 🎬");
+            if (btnCancel != null) btnCancel.setText("रद्द करा");
+        } else if ("kannada".equalsIgnoreCase(language)) {
+            if (tvBadge != null) tvBadge.setText("🔒 24 ಗಂಟೆಗಳ ಲಾಕ್");
+            if (tvTitle != null) tvTitle.setText("ಸಂಚಾರ ಚಿಹ್ನೆಗಳನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಿ 🎬");
+            if (tvMessage != null) tvMessage.setText("24 ಗಂಟೆಗಳ ಕಾಲ ಸಂಚಾರ ಚಿಹ್ನೆಗಳನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಒಂದು ಸಣ್ಣ ವೀಡಿಯೊ ಜಾಹೀರಾತನ್ನು ನೋಡಿ.\n24 ಗಂಟೆಗಳ ನಂತರ ಅದು ಮತ್ತೆ ಲಾಕ್ ಆಗುತ್ತದೆ.");
+            if (tvBenefit1 != null) tvBenefit1.setText("✓ 24 ಗಂಟೆಗಳವರೆಗೆ ಪೂರ್ಣ ಪ್ರವೇಶ");
+            if (tvBenefit2 != null) tvBenefit2.setText("✓ ಎಲ್ಲಾ ಕಡ್ಡಾಯ, ಎಚ್ಚರಿಕೆ ಮತ್ತು ಮಾಹಿತಿ ಚಿಹ್ನೆಗಳು");
+            if (btnWatchAd != null) btnWatchAd.setText("ವೀಡಿಯೊ ನೋಡಿ 🎬");
+            if (btnCancel != null) btnCancel.setText("ರದ್ದುಮಾಡಿ");
+        } else if ("telugu".equalsIgnoreCase(language)) {
+            if (tvBadge != null) tvBadge.setText("🔒 24 గంటల లాక్");
+            if (tvTitle != null) tvTitle.setText("ట్రాఫిక్ గుర్తులను అన్‌లాక్ చేయండి 🎬");
+            if (tvMessage != null) tvMessage.setText("24 గంటల పాటు ట్రాఫిక్ గుర్తులను అన్‌లాక్ చేయడానికి ఒక చిన్న వీడియో ప్రకటన చూడండి.\n24 గంటల తర్వాత మళ్లీ లాక్ అవుతుంది.");
+            if (tvBenefit1 != null) tvBenefit1.setText("✓ 24 గంటల పాటు పూర్తి యాక్సెస్");
+            if (tvBenefit2 != null) tvBenefit2.setText("✓ అన్ని తప్పనిసரி, హెచ్చరిక మరియు సమాచార గుర్తులు");
+            if (btnWatchAd != null) btnWatchAd.setText("వీడియో చూడండి 🎬");
+            if (btnCancel != null) btnCancel.setText("రద్దు చేయండి");
+        } else if ("tamil".equalsIgnoreCase(language)) {
+            if (tvBadge != null) tvBadge.setText("🔒 24 மணிநேர பூட்டு");
+            if (tvTitle != null) tvTitle.setText("சாலை சின்னங்களைத் திறக்கவும் 🎬");
+            if (tvMessage != null) tvMessage.setText("24 மணிநேரத்திற்கு சாலை சின்னங்களைத் திறக்க ஒரு சிறிய வீடியோ விளம்பரத்தைப் பார்க்கவும்.\n24 மணிநேரத்திற்குப் பிறகு மீண்டும் பூட்டப்படும்.");
+            if (tvBenefit1 != null) tvBenefit1.setText("✓ 24 மணிநேரத்திற்கு முழு அணுகல்");
+            if (tvBenefit2 != null) tvBenefit2.setText("✓ அனைத்து கட்டாய, எச்சரிக்கை & தகவல் சின்னங்கள்");
+            if (btnWatchAd != null) btnWatchAd.setText("வீடியோவைப் பார்க்கவும் 🎬");
+            if (btnCancel != null) btnCancel.setText("ரத்து செய்");
         } else {
             if (tvBadge != null) tvBadge.setText("🔒 24 HOURS LOCK");
             if (tvTitle != null) tvTitle.setText("Unlock Traffic Signs 🎬");
@@ -197,6 +261,14 @@ public class Task_TrafficSignsLimitManager {
                                 successMsg = "🎉 ટ્રાફિક ચિહ્નો ૨૪ કલાક માટે અનલૉક થઈ ગયા!";
                             } else if ("hindi".equalsIgnoreCase(language)) {
                                 successMsg = "🎉 ट्रैफिक संकेत २४ घंटे के लिए अनलॉक हो गए!";
+                            } else if ("marathi".equalsIgnoreCase(language)) {
+                                successMsg = "🎉 वाहतूक चिन्हे २४ तासांसाठी अनलॉक झाली!";
+                            } else if ("kannada".equalsIgnoreCase(language)) {
+                                successMsg = "🎉 ಸಂಚಾರ ಚಿಹ್ನೆಗಳು 24 ಗಂಟೆಗಳ ಕಾಲ ಅನ್‌ಲಾಕ್ ಆಗಿವೆ!";
+                            } else if ("telugu".equalsIgnoreCase(language)) {
+                                successMsg = "🎉 ట్రాఫిక్ గుర్తులు 24 గంటల పాటు అన్‌లాక్ చేయబడ్డాయి!";
+                            } else if ("tamil".equalsIgnoreCase(language)) {
+                                successMsg = "🎉 சாலை சின்னங்கள் 24 மணிநேரத்திற்கு திறக்கப்பட்டன!";
                             } else {
                                 successMsg = "🎉 Traffic Signs unlocked for 24 hours!";
                             }
@@ -212,6 +284,14 @@ public class Task_TrafficSignsLimitManager {
                                 cancelMsg = "⚠️ ટ્રાફિક ચિહ્નો અનલૉક કરવા માટે વિડિઓ પૂરો જોવો જરૂરી છે.";
                             } else if ("hindi".equalsIgnoreCase(language)) {
                                 cancelMsg = "⚠️ ट्रैफिक संकेत अनलॉक करने के लिए पूरा वीडियो देखना आवश्यक है।";
+                            } else if ("marathi".equalsIgnoreCase(language)) {
+                                cancelMsg = "⚠️ वाहतूक चिन्हे अनलॉक करण्यासाठी पूर्ण व्हिडिओ पाहणे आवश्यक आहे.";
+                            } else if ("kannada".equalsIgnoreCase(language)) {
+                                cancelMsg = "⚠️ ಸಂಚಾರ ಚಿಹ್ನೆಗಳನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಪೂರ್ಣ ವೀಡಿಯೊ ನೋಡುವುದು ಕಡ್ಡಾಯವಾಗಿದೆ.";
+                            } else if ("telugu".equalsIgnoreCase(language)) {
+                                cancelMsg = "⚠️ ట్రాఫిక్ గుర్తులను అన్‌లాక్ చేయడానికి పూర్తి వీడియో చూడడం తప్పనిసరి.";
+                            } else if ("tamil".equalsIgnoreCase(language)) {
+                                cancelMsg = "⚠️ சாலை சின்னங்களைத் திறக்க முழு வீடியோவையும் பார்க்க வேண்டும்.";
                             } else {
                                 cancelMsg = "⚠️ You must watch the complete video ad to unlock Traffic Signs.";
                             }

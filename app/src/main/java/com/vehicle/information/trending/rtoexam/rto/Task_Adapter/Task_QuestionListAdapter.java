@@ -610,6 +610,46 @@ public class Task_QuestionListAdapter extends BaseAdapter {
 
                 if (btnUnlock instanceof TextView) ((TextView) btnUnlock).setText("🎬 २४ घंटे के लिए अनलॉक करें");
 
+            } else if ("marathi".equalsIgnoreCase(this.str_language)) {
+
+                if (tvBadge != null) tvBadge.setText("🔒 २४ तास पास - प्रश्नसंच");
+
+                if (tvTitle != null) tvTitle.setText(remaining + "+ अधिक प्रश्न अनलॉक करा");
+
+                if (tvDesc != null) tvDesc.setText("२४ तासांसाठी सर्व प्रश्न वाचण्यासाठी एक छोटा व्हिडिओ पहा.");
+
+                if (btnUnlock instanceof TextView) ((TextView) btnUnlock).setText("🎬 २४ तासांसाठी अनलॉक करा");
+
+            } else if ("kannada".equalsIgnoreCase(this.str_language)) {
+
+                if (tvBadge != null) tvBadge.setText("🔒 24 ಗಂಟೆಗಳ ಪಾಸ್ - ಪ್ರಶ್ನೋತ್ತರ");
+
+                if (tvTitle != null) tvTitle.setText(remaining + "+ ಹೆಚ್ಚಿನ ಪ್ರಶ್ನೆಗಳನ್ನು ಅನ್‌ಲಾಕ್ ಮಾಡಿ");
+
+                if (tvDesc != null) tvDesc.setText("24 ಗಂಟೆಗಳ ಕಾಲ ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳನ್ನು ಓದಲು ಒಂದು ಸಣ್ಣ ವೀಡಿಯೊ ನೋಡಿ.");
+
+                if (btnUnlock instanceof TextView) ((TextView) btnUnlock).setText("🎬 24 ಗಂಟೆಗಳ ಕಾಲ ಅನ್‌ಲಾಕ್ ಮಾಡಿ");
+
+            } else if ("telugu".equalsIgnoreCase(this.str_language)) {
+
+                if (tvBadge != null) tvBadge.setText("🔒 24 గంటల పాస్ - ప్రశ్నావళి");
+
+                if (tvTitle != null) tvTitle.setText(remaining + "+ మరిన్ని ప్రశ్నలను అన్‌లాక్ చేయండి");
+
+                if (tvDesc != null) tvDesc.setText("24 గంటల పాటు అన్ని ప్రశ్నలను చదవడానికి ఒక చిన్న వీడియో చూడండి.");
+
+                if (btnUnlock instanceof TextView) ((TextView) btnUnlock).setText("🎬 24 గంటల కోసం అన్‌లాక్ చేయండి");
+
+            } else if ("tamil".equalsIgnoreCase(this.str_language)) {
+
+                if (tvBadge != null) tvBadge.setText("🔒 24 மணிநேர பாஸ் - வினா வங்கி");
+
+                if (tvTitle != null) tvTitle.setText(remaining + "+ கூடுதல் கேள்விகளைத் திறக்கவும்");
+
+                if (tvDesc != null) tvDesc.setText("24 மணிநேரத்திற்கு அனைத்து கேள்விகளையும் படிக்க ஒரு சிறிய வீடியோவைப் பார்க்கவும்.");
+
+                if (btnUnlock instanceof TextView) ((TextView) btnUnlock).setText("🎬 24 மணிநேரத்திற்கு திறக்கவும்");
+
             } else {
 
                 if (tvBadge != null) tvBadge.setText("🔒 PREMIUM QUESTION BANK");
@@ -655,16 +695,24 @@ public class Task_QuestionListAdapter extends BaseAdapter {
                                     notifyDataSetChanged();
 
                                     String msg = "gujarati".equalsIgnoreCase(str_language) ? "🎉 બધા પ્રશ્નો ૨૪ કલાક માટે અનલોક થયા!" :
-
-                                            ("hindi".equalsIgnoreCase(str_language) ? "🎉 सभी प्रश्न सफलतापूर्वक अनलॉक हो गए!" : "🎉 All questions unlocked successfully!");
+                                            ("hindi".equalsIgnoreCase(str_language) ? "🎉 सभी प्रश्न सफलतापूर्वक अनलॉक हो गए!" :
+                                            ("marathi".equalsIgnoreCase(str_language) ? "🎉 सर्व प्रश्न २४ तासांसाठी अनलॉक झाले!" :
+                                            ("kannada".equalsIgnoreCase(str_language) ? "🎉 ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳು 24 ಗಂಟೆಗಳ ಕಾಲ ಅನ್‌ಲಾಕ್ ಆಗಿವೆ!" :
+                                            ("telugu".equalsIgnoreCase(str_language) ? "🎉 అన్ని ప్రశ్నలు 24 గంటల పాటు అన్‌లాక్ చేయబడ్డాయి!" :
+                                            ("tamil".equalsIgnoreCase(str_language) ? "🎉 அனைத்து கேள்விகளும் 24 மணிநேரத்திற்கு திறக்கப்பட்டன!" :
+                                                    "🎉 All questions unlocked successfully!")))));
 
                                     Toast.makeText(context, msg, Toast.LENGTH_LONG).show();
 
                                 } else {
 
                                     String cancelMsg = "gujarati".equalsIgnoreCase(str_language) ? "અનલોક કરવા માટે કૃપા કરીને આખો વિડીયો જુઓ." :
-
-                                            ("hindi".equalsIgnoreCase(str_language) ? "अनलॉक करने के लिए कृपया पूरा वीडियो देखें।" : "Please watch the full video to unlock.");
+                                            ("hindi".equalsIgnoreCase(str_language) ? "अनलॉक करने के लिए कृपया पूरा वीडियो देखें।" :
+                                            ("marathi".equalsIgnoreCase(str_language) ? "अनलॉक करण्यासाठी कृपया पूर्ण व्हिडिओ पहा." :
+                                            ("kannada".equalsIgnoreCase(str_language) ? "ಅನ್‌ಲಾಕ್ ಮಾಡಲು ದಯವಿಟ್ಟು ಪೂರ್ಣ ವೀಡಿಯೊ ನೋಡಿ." :
+                                            ("telugu".equalsIgnoreCase(str_language) ? "అన్‌లాక్ చేయడానికి దయచేసి పూర్తి వీడియో చూడండి." :
+                                            ("tamil".equalsIgnoreCase(str_language) ? "திறக்க தயவுசெய்து முழு வீடியோவையும் பார்க்கவும்." :
+                                                    "Please watch the full video to unlock.")))));
 
                                     Toast.makeText(context, cancelMsg, Toast.LENGTH_SHORT).show();
 
@@ -779,6 +827,30 @@ public class Task_QuestionListAdapter extends BaseAdapter {
                 textView.setText("प्रश्न");
 
                 textView3.setText("उत्तर");
+
+            } else if ("marathi".equalsIgnoreCase(this.str_language)) {
+
+                textView.setText("प्रश्न");
+
+                textView3.setText("उत्तर");
+
+            } else if ("kannada".equalsIgnoreCase(this.str_language)) {
+
+                textView.setText("ಪ್ರಶ್ನೆ");
+
+                textView3.setText("ಉತ್ತರ");
+
+            } else if ("telugu".equalsIgnoreCase(this.str_language)) {
+
+                textView.setText("ప్రశ్న");
+
+                textView3.setText("సమాధానం");
+
+            } else if ("tamil".equalsIgnoreCase(this.str_language)) {
+
+                textView.setText("கேள்வி");
+
+                textView3.setText("பதில்");
 
             } else {
 

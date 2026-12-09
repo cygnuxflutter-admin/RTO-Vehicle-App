@@ -122,6 +122,10 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
 
     private long startTime = 0;
 
+    private boolean hasRequestedSplashAppOpen = false;
+
+    private boolean hasRequestedSplashInterstitial = false;
+
 
 
     @Override
@@ -256,9 +260,13 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
 
                 if (splashPref == 1 && rcInit.isAppOpenAdGloballyEnabled() && ((MyApplication) getApplication()).taskAppOpenManager != null) {
 
+                    hasRequestedSplashAppOpen = true;
+
                     ((MyApplication) getApplication()).taskAppOpenManager.fetchAd();
 
                 } else if (splashPref == 3 && rcInit.isInterstitialAdGloballyEnabled()) {
+
+                    hasRequestedSplashInterstitial = true;
 
                     ((MyApplication) getApplication()).loadInterstitialAd();
 
@@ -484,9 +492,11 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
 
                             // Only request App Open Ad if splash is configured for App Open (option 1)
 
-                            if (splashPref == 1 && rc.isAppOpenAdGloballyEnabled()) {
+                            if (splashPref == 1 && rc.isAppOpenAdGloballyEnabled() && !hasRequestedSplashAppOpen) {
 
                                 if (((MyApplication) getApplication()).taskAppOpenManager != null) {
+
+                                    hasRequestedSplashAppOpen = true;
 
                                     ((MyApplication) getApplication()).taskAppOpenManager.fetchAd();
 
@@ -496,7 +506,9 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
 
                             // Preload Interstitial only if splash is configured for Interstitial mode (option 3)
 
-                            if (splashPref == 3 && rc.isInterstitialAdGloballyEnabled()) {
+                            if (splashPref == 3 && rc.isInterstitialAdGloballyEnabled() && !hasRequestedSplashInterstitial) {
+
+                                hasRequestedSplashInterstitial = true;
 
                                 ((MyApplication) getApplication()).loadInterstitialAd();
 
@@ -1008,17 +1020,28 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
 
         try {
 
+            final String fbPlacement = "splash_fb_interstitial";
+            final String splashScreenName = getClass().getSimpleName();
+            final com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager.AdRequestTracker fbTracker =
+                    com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager.getInstance(this)
+                            .trackAdRequest("facebook_interstitial", fbId.trim(), fbPlacement, splashScreenName);
+
             interstitialFB = new com.facebook.ads.InterstitialAd(this, fbId.trim());
 
             com.facebook.ads.InterstitialAdListener listener = new com.facebook.ads.InterstitialAdListener() {
 
                 @Override
 
-                public void onInterstitialDisplayed(com.facebook.ads.Ad ad) {}
+                public void onInterstitialDisplayed(com.facebook.ads.Ad ad) {
+                    com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager.getInstance(Task_SplashScreenActivity.this)
+                            .trackAdImpression("facebook_interstitial", fbId.trim(), fbPlacement, splashScreenName);
+                }
 
                 @Override
 
                 public void onInterstitialDismissed(com.facebook.ads.Ad ad) {
+                    com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager.getInstance(Task_SplashScreenActivity.this)
+                            .trackAdDismissed("facebook_interstitial", fbId.trim(), fbPlacement, splashScreenName);
 
                     callMainActivity();
 
@@ -1027,6 +1050,10 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
                 @Override
 
                 public void onError(com.facebook.ads.Ad ad, com.facebook.ads.AdError adError) {
+                    int errCode = adError != null ? adError.getErrorCode() : -1;
+                    String errMsg = adError != null ? adError.getErrorMessage() : "fb_error";
+                    com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager.getInstance(Task_SplashScreenActivity.this)
+                            .trackAdLoadFailed(fbTracker, errCode, errMsg);
 
                     callMainActivity();
 
@@ -1035,6 +1062,10 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
                 @Override
 
                 public void onAdLoaded(com.facebook.ads.Ad ad) {
+                    com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager.getInstance(Task_SplashScreenActivity.this)
+                            .trackAdLoaded(fbTracker, false);
+                    com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager.getInstance(Task_SplashScreenActivity.this)
+                            .trackAdShowAttempt("facebook_interstitial", fbId.trim(), fbPlacement, splashScreenName, false);
 
                     if (interstitialFB != null) interstitialFB.show();
 
@@ -1042,7 +1073,10 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
 
                 @Override
 
-                public void onAdClicked(com.facebook.ads.Ad ad) {}
+                public void onAdClicked(com.facebook.ads.Ad ad) {
+                    com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager.getInstance(Task_SplashScreenActivity.this)
+                            .trackAdClicked("facebook_interstitial", fbId.trim(), fbPlacement, splashScreenName);
+                }
 
                 @Override
 
