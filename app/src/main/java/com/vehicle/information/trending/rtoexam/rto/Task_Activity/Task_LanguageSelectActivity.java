@@ -372,6 +372,7 @@ public class Task_LanguageSelectActivity extends AllBaseActivity {
 
     public void launchTargetActivity(String strValue, String lang) {
         Intent targetIntent;
+        boolean isExamFlow = false;
         if ("from_preparation".equals(strValue)) {
             targetIntent = new Intent(Task_LanguageSelectActivity.this, Task_SelectExamsPrepareActivity.class);
         } else if ("from_symbol".equals(strValue)) {
@@ -382,10 +383,19 @@ public class Task_LanguageSelectActivity extends AllBaseActivity {
                 targetIntent.putExtra("initial_filter", "mistakes");
             }
         } else {
+            isExamFlow = true;
             targetIntent = new Intent(Task_LanguageSelectActivity.this, Task_ExamsActivity.class);
         }
         targetIntent.putExtra("language", lang);
-        navigateToNextScreenWithAd(targetIntent);
+        if (isExamFlow) {
+            // Do not block users with an interstitial at exam start; interstitial runs at exam end.
+            dismissModernLoader();
+            isSelectingLanguage = false;
+            setLanguageButtonsEnabled(true);
+            Task_LanguageSelectActivity.this.startActivity(targetIntent);
+        } else {
+            navigateToNextScreenWithAd(targetIntent);
+        }
     }
 
     private void onLanguageSelected(final String lang) {
@@ -2279,6 +2289,7 @@ public class Task_LanguageSelectActivity extends AllBaseActivity {
 
 
             com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_Questions_Kannada.loadQuizQuestions(Task_LanguageSelectActivity.this.handler);
+            com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_HardQuestionsBank.loadHardQuestions(Task_LanguageSelectActivity.this.handler, "kannada");
 
 
 
@@ -2465,6 +2476,7 @@ public class Task_LanguageSelectActivity extends AllBaseActivity {
 
 
             com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_Questions_Telugu.loadQuizQuestions(Task_LanguageSelectActivity.this.handler);
+            com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_HardQuestionsBank.loadHardQuestions(Task_LanguageSelectActivity.this.handler, "telugu");
 
 
 
@@ -2651,6 +2663,7 @@ public class Task_LanguageSelectActivity extends AllBaseActivity {
 
 
             com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_Questions_Tamil.loadQuizQuestions(Task_LanguageSelectActivity.this.handler);
+            com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_HardQuestionsBank.loadHardQuestions(Task_LanguageSelectActivity.this.handler, "tamil");
 
 
 
@@ -2837,6 +2850,7 @@ public class Task_LanguageSelectActivity extends AllBaseActivity {
 
 
             com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_Questions_Marathi.loadQuizQuestions(Task_LanguageSelectActivity.this.handler);
+            com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_HardQuestionsBank.loadHardQuestions(Task_LanguageSelectActivity.this.handler, "marathi");
 
 
 
@@ -7215,6 +7229,7 @@ public class Task_LanguageSelectActivity extends AllBaseActivity {
 
 
             Task_LanguageSelectActivity.this.handler.addQuestion(m_rtoTaskQueConstructor188);
+            com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_HardQuestionsBank.loadHardQuestions(Task_LanguageSelectActivity.this.handler, "gujarati");
 
 
 
@@ -16721,6 +16736,7 @@ public class Task_LanguageSelectActivity extends AllBaseActivity {
 
 
             Task_LanguageSelectActivity.this.handler.addQuestion(m_rtoTaskQueConstructor415);
+            com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_HardQuestionsBank.loadHardQuestions(Task_LanguageSelectActivity.this.handler, "hindi");
 
 
 
@@ -17340,6 +17356,7 @@ public class Task_LanguageSelectActivity extends AllBaseActivity {
             Task_LanguageSelectActivity.this.handler.addQuestion(new Task_QueConstructor(198, "Allow extra space in front of your vehicle when following a:", "Motorcycle.", "Station wagon.", "Passenger vehicle.", "Motorcycle.", "nophoto"));
             Task_LanguageSelectActivity.this.handler.addQuestion(new Task_QueConstructor(199, "Parking near a traffic signal, intersection, or road corner is:", "Prohibited as it blocks visibility and traffic flow.", "Prohibited as it blocks visibility and traffic flow.", "Allowed for up to 15 minutes.", "Mandatory for taxis.", "nophoto"));
             Task_LanguageSelectActivity.this.handler.addQuestion(new Task_QueConstructor(200, "What does this mandatory road sign mean?", "Load limit 5 Tonnes.", "Speed limit 50 km/h.", "Load limit 5 Tonnes.", "Axle weight limit 50 Tonnes.", "photo"));
+            com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_HardQuestionsBank.loadHardQuestions(Task_LanguageSelectActivity.this.handler, "english");
             } catch (Exception e) {
 
                 android.util.Log.e("LANG_SELECT", "Safe DB population error: " + e.getMessage(), e);

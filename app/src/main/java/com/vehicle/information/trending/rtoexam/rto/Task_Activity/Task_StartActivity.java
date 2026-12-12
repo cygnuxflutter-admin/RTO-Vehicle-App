@@ -1,22 +1,25 @@
 package com.vehicle.information.trending.rtoexam.rto.Task_Activity;
 
+import android.animation.ObjectAnimator;
+import android.animation.ValueAnimator;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
-import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.Log;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.Gravity;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -25,26 +28,19 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.vehicle.information.trending.rtoexam.rto.Task_Adapter.Task_FuelAdapter;
 import com.vehicle.information.trending.rtoexam.rto.Task_Model.Task_FuelModel;
 import com.vehicle.information.trending.rtoexam.rto.R;
-import com.vehicle.information.trending.rtoexam.rto.Task_Extra.Task_Constant;
 
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_LoadAds;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_FuelRateHelper;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_NetworkUtils;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.GlobalReferenceEngine;
-import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AdLogRecorder;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnimationHelper;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
-import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_NativeAdUtil;
 import com.vehicle.information.trending.rtoexam.rto.MyApplication;
 
-import org.jsoup.Jsoup;
-import org.jsoup.select.Elements;
-
-import java.io.IOException;
 import java.io.OutputStream;
 import java.util.ArrayList;
-
-import com.onesignal.OneSignal;
+import java.util.List;
 
 public class Task_StartActivity extends AllBaseActivity implements GlobalReferenceEngine.Callback{
 
@@ -54,14 +50,16 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
     String cityName;
     public OutputStream outputStream;
     TextView textView8, textView9;
+    TextView tvMarketSummary, tvMarketRangeHint;
     RecyclerView fuelRec;
     boolean doubleBackToExitPressedOnce = false;
     private Task_PreferenceClass taskPreferenceClass;
-    RelativeLayout rl_collapsible,rl_banner_ad;
+    RelativeLayout rl_banner_ad;
+    LinearLayout llCityChips;
     View fuelLoader;
+    private ObjectAnimator liveDotAnimator;
     private boolean isStarting = false;
     private Task_FuelAdapter fuelAdapter;
-    private GetData getDataTask;
 
     @Override
     public void onCreate(Bundle bundle) {
@@ -73,71 +71,23 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
         com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_RatingManager.maybeShowRatingDialog(this);
 
         taskPreferenceClass = new Task_PreferenceClass(this);
-        rl_collapsible = findViewById(R.id.rl_collapsible);
         rl_banner_ad = findViewById(R.id.rl_banner_ad);
-        View adsView = findViewById(R.id.ads);
-        RelativeLayout native_banner_ad_container = findViewById(R.id.native_banner_ad_container);
-
         RelativeLayout rl_ad = findViewById(R.id.rl_ad);
-        int adPref = taskPreferenceClass.getInt("StartScreen_AD", 0);
+
         Task_RemoteConfigManager rc = Task_RemoteConfigManager.getInstance(this);
+        int adPref = taskPreferenceClass.getInt("StartScreen_AD", 0);
         boolean isBannerEnabled = rc.isBannerAdEnabled(this) && Task_NetworkUtils.isNetworkAvailable(this);
-        boolean isNativeEnabled = rc.isNativeAdEnabled(this) && Task_NetworkUtils.isNetworkAvailable(this);
-        if (!isBannerEnabled && !isNativeEnabled) {
-            if (rl_collapsible != null) rl_collapsible.setVisibility(View.GONE);
-            if (adsView != null) adsView.setVisibility(View.GONE);
-            if (rl_banner_ad != null) rl_banner_ad.setVisibility(View.GONE);
-        } else if (adPref == 1 && isBannerEnabled) {
-            if (rl_collapsible != null) rl_collapsible.setVisibility(View.GONE);
-            if (adsView != null) adsView.setVisibility(View.GONE);
-            if (rl_banner_ad != null) {
-                rl_banner_ad.setVisibility(View.VISIBLE);
+        if (isBannerEnabled && rl_banner_ad != null) {
+            rl_banner_ad.setVisibility(View.VISIBLE);
+            if (adPref == 1) {
                 Task_LoadAds.loadCollapsibleBanner(this, "bottom", rl_ad != null ? rl_ad : rl_banner_ad);
-            }
-        } else if (adPref == 2 && isBannerEnabled) {
-            if (rl_collapsible != null) rl_collapsible.setVisibility(View.GONE);
-            if (adsView != null) adsView.setVisibility(View.GONE);
-            if (rl_banner_ad != null) rl_banner_ad.setVisibility(View.VISIBLE);
-            Task_LoadAds.loadAdmobBannerAd(this, rl_ad != null ? rl_ad : rl_banner_ad);
-        } else if (adPref == 3 && isNativeEnabled) {
-            if (rl_collapsible != null) rl_collapsible.setVisibility(View.GONE);
-            if (adsView != null) adsView.setVisibility(View.VISIBLE);
-            if (rl_banner_ad != null) rl_banner_ad.setVisibility(View.GONE);
-            if (native_banner_ad_container != null) {
-                String nativeLayout = taskPreferenceClass.getDataType("StartScreen_NativeLayout", "compact").trim().toLowerCase();
-                Task_NativeAdUtil.LayoutType layoutType = Task_NativeAdUtil.LayoutType.COMPACT;
-                if ("standard".equals(nativeLayout) || "large".equals(nativeLayout)) {
-                    layoutType = Task_NativeAdUtil.LayoutType.STANDARD;
-                } else if ("medium".equals(nativeLayout)) {
-                    layoutType = Task_NativeAdUtil.LayoutType.MEDIUM;
-                }
-                Task_NativeAdUtil.loadNativeAd(native_banner_ad_container, this, layoutType);
-            }
-        } else if (adPref == 4 && isNativeEnabled) {
-            if (rl_collapsible != null) rl_collapsible.setVisibility(View.GONE);
-            if (adsView != null) adsView.setVisibility(View.VISIBLE);
-            if (rl_banner_ad != null) rl_banner_ad.setVisibility(View.GONE);
-            if (native_banner_ad_container != null) {
-                Task_NativeAdUtil.loadNativeAd(native_banner_ad_container, this, Task_NativeAdUtil.LayoutType.STANDARD);
-            }
-        } else if (isBannerEnabled) {
-            if (rl_collapsible != null) rl_collapsible.setVisibility(View.GONE);
-            if (adsView != null) adsView.setVisibility(View.GONE);
-            if (rl_banner_ad != null) {
-                rl_banner_ad.setVisibility(View.VISIBLE);
+            } else {
                 Task_LoadAds.loadAdmobBannerAd(this, rl_ad != null ? rl_ad : rl_banner_ad);
             }
-        } else {
-            if (rl_collapsible != null) rl_collapsible.setVisibility(View.GONE);
-            if (adsView != null) adsView.setVisibility(View.GONE);
-            if (rl_banner_ad != null) rl_banner_ad.setVisibility(View.GONE);
+        } else if (rl_banner_ad != null) {
+            rl_banner_ad.setVisibility(View.GONE);
         }
 
-        View cardHero = findViewById(R.id.card_start_hero);
-        if (cardHero != null) {
-            Task_AnimationHelper.applyTouchFeedback(cardHero);
-            cardHero.setOnClickListener(this::onClick);
-        }
         View startBtn = findViewById(R.id.start);
         if (startBtn != null) {
             Task_AnimationHelper.applyTouchFeedback(startBtn);
@@ -175,15 +125,27 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
         this.FuelList = new ArrayList<>();
         textView8 = findViewById(R.id.textView8);
         textView9 = findViewById(R.id.textView9);
+        tvMarketSummary = findViewById(R.id.tv_market_summary);
+        tvMarketRangeHint = findViewById(R.id.tv_market_range_hint);
         fuelRec = findViewById(R.id.fuel_rec);
         fuelLoader = findViewById(R.id.fuel_loader);
-
-        SharedPreferences sharedPreferences = getSharedPreferences(Task_Constant.MY_PREFS_NAME, 0);
-        this.cityName = sharedPreferences.getString("cityName", "Kolkata");
-        this.cityId = sharedPreferences.getString("cityId", "4");
-        if (textView8 != null) {
-            textView8.setText(this.cityName);
+        llCityChips = findViewById(R.id.ll_city_chips);
+        View liveDot = findViewById(R.id.v_live_dot);
+        if (liveDot != null) {
+            liveDotAnimator = ObjectAnimator.ofFloat(liveDot, "alpha", 1.0f, 0.25f);
+            liveDotAnimator.setDuration(900);
+            liveDotAnimator.setRepeatCount(ValueAnimator.INFINITE);
+            liveDotAnimator.setRepeatMode(ValueAnimator.REVERSE);
+            liveDotAnimator.start();
         }
+
+        String[] cityInfo = Task_FuelRateHelper.ensureActiveCity(this);
+        this.cityName = cityInfo[0];
+        this.cityId = cityInfo[1];
+        if (textView8 != null) {
+            textView8.setText(this.cityName + " • Updated Daily");
+        }
+        renderPinnedCityChips();
         loadFuelData();
 
         if (this.textView9 != null) {
@@ -202,36 +164,203 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
         super.onResume();
         isStarting = false;
         View sBtn = findViewById(R.id.start);
-        View cHero = findViewById(R.id.card_start_hero);
         if (sBtn != null) sBtn.setEnabled(true);
-        if (cHero != null) cHero.setEnabled(true);
         GlobalReferenceEngine.setCallback(Task_StartActivity.this);
         GlobalReferenceEngine.updateConfig();
-        SharedPreferences sharedPreferences = getSharedPreferences(Task_Constant.MY_PREFS_NAME, 0);
-        String savedCity = sharedPreferences.getString("cityName", "Kolkata");
-        String savedId = sharedPreferences.getString("cityId", "4");
+        String[] cityInfo = Task_FuelRateHelper.ensureActiveCity(this);
+        String savedCity = cityInfo[0];
+        String savedId = cityInfo[1];
+        renderPinnedCityChips();
         if (this.cityName == null || !this.cityName.equals(savedCity) || this.FuelList == null || this.FuelList.isEmpty()) {
             this.cityName = savedCity;
             this.cityId = savedId;
             if (textView8 != null) {
-                textView8.setText(this.cityName);
+                textView8.setText(this.cityName + " • Updated Daily");
+            }
+            if (FuelList != null) {
+                FuelList.clear();
             }
             loadFuelData();
         }
     }
 
+    private void renderPinnedCityChips() {
+        if (llCityChips == null) return;
+        llCityChips.removeAllViews();
+
+        List<Task_FuelRateHelper.CityEntry> pinnedCities = Task_FuelRateHelper.getPinnedCities(this);
+        float density = getResources().getDisplayMetrics().density;
+        int primaryColor = ContextCompat.getColor(this, R.color.theme_primary);
+
+        for (int i = 0; i < pinnedCities.size(); i++) {
+            final Task_FuelRateHelper.CityEntry entry = pinnedCities.get(i);
+            final boolean isSelected = this.cityName != null && this.cityName.equalsIgnoreCase(entry.name);
+
+            LinearLayout chipLayout = new LinearLayout(this);
+            chipLayout.setOrientation(LinearLayout.HORIZONTAL);
+            chipLayout.setGravity(Gravity.CENTER_VERTICAL);
+            chipLayout.setPadding((int) (10 * density), (int) (5 * density), (int) (10 * density), (int) (5 * density));
+
+            GradientDrawable bg = new GradientDrawable();
+            bg.setCornerRadius(16 * density);
+            if (isSelected) {
+                bg.setColor(Color.WHITE);
+            } else {
+                bg.setColor(Color.parseColor("#26FFFFFF"));
+                bg.setStroke((int) density, Color.parseColor("#4DFFFFFF"));
+            }
+            chipLayout.setBackground(bg);
+
+            LinearLayout.LayoutParams chipLp = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+            );
+            chipLp.setMarginEnd((int) (7 * density));
+            chipLayout.setLayoutParams(chipLp);
+
+            TextView tvCity = new TextView(this);
+            tvCity.setText(entry.name);
+            tvCity.setTextSize(11.5f);
+            tvCity.setTypeface(null, isSelected ? Typeface.BOLD : Typeface.NORMAL);
+            tvCity.setTextColor(isSelected ? primaryColor : Color.WHITE);
+            chipLayout.addView(tvCity);
+
+            chipLayout.setOnClickListener(v -> {
+                if (this.cityName != null && this.cityName.equalsIgnoreCase(entry.name)) return;
+                Task_FuelRateHelper.setActiveCity(Task_StartActivity.this, entry.name, entry.id);
+                this.cityName = entry.name;
+                this.cityId = entry.id;
+                if (textView8 != null) {
+                    textView8.setText(this.cityName + " • Updated Daily");
+                }
+                if (FuelList != null) FuelList.clear();
+                renderPinnedCityChips();
+                loadFuelData();
+            });
+
+            if (pinnedCities.size() > 1) {
+                TextView tvRemove = new TextView(this);
+                tvRemove.setText("×");
+                tvRemove.setTextSize(13f);
+                tvRemove.setTypeface(null, Typeface.BOLD);
+                tvRemove.setTextColor(isSelected ? Color.parseColor("#64748B") : Color.parseColor("#DBEAFE"));
+                tvRemove.setPadding((int) (6 * density), 0, 0, 0);
+                tvRemove.setOnClickListener(v -> {
+                    Task_FuelRateHelper.removePinnedCity(Task_StartActivity.this, entry.name);
+                    String[] updated = Task_FuelRateHelper.ensureActiveCity(Task_StartActivity.this);
+                    boolean activeChanged = this.cityName == null || !this.cityName.equalsIgnoreCase(updated[0]);
+                    this.cityName = updated[0];
+                    this.cityId = updated[1];
+                    if (textView8 != null) {
+                        textView8.setText(this.cityName + " • Updated Daily");
+                    }
+                    renderPinnedCityChips();
+                    if (activeChanged) {
+                        if (FuelList != null) FuelList.clear();
+                        loadFuelData();
+                    }
+                });
+                chipLayout.addView(tvRemove);
+            }
+
+            llCityChips.addView(chipLayout);
+        }
+    }
+
     private void loadFuelData() {
-        if (fuelLoader != null && (fuelAdapter == null || fuelAdapter.getItemCount() == 0)) {
-            fuelLoader.setVisibility(View.VISIBLE);
+        final String targetCityId = this.cityId;
+        final String targetCityName = this.cityName;
+
+        if (Task_FuelRateHelper.hasRealRatesCached(this, targetCityId)) {
+            ArrayList<Task_FuelModel> instantRates = Task_FuelRateHelper.getInstantRates(this, targetCityId, targetCityName);
+            if (instantRates != null && !instantRates.isEmpty()) {
+                applyFuelRatesToUi(instantRates, true);
+            }
+        } else {
+            if (FuelList != null) {
+                FuelList.clear();
+            }
+            if (tvMarketSummary != null) {
+                tvMarketSummary.setText("Syncing live market trend...");
+            }
+            if (tvMarketRangeHint != null) {
+                tvMarketRangeHint.setText("Tap row for 7D");
+            }
+            if (fuelLoader != null) {
+                fuelLoader.setVisibility(View.VISIBLE);
+            }
+            if (fuelRec != null) {
+                fuelRec.setVisibility(View.GONE);
+            }
         }
-        if (fuelRec != null && (fuelAdapter == null || fuelAdapter.getItemCount() == 0)) {
-            fuelRec.setVisibility(View.GONE);
+
+        if (!Task_FuelRateHelper.isCityFreshInMemory(targetCityId)) {
+            Task_FuelRateHelper.loadCityRatesAsync(this, targetCityId, targetCityName, (rates, isLive) -> {
+                if (isFinishing() || isDestroyed()) return;
+                if (Task_StartActivity.this.cityName != null
+                        && !Task_StartActivity.this.cityName.equalsIgnoreCase(targetCityName)) {
+                    return;
+                }
+                if (rates != null && !rates.isEmpty()
+                        && (FuelList == null || FuelList.isEmpty() || !Task_FuelRateHelper.areRatesEquivalent(FuelList, rates))) {
+                    applyFuelRatesToUi(rates, true);
+                } else if (fuelLoader != null && fuelLoader.getVisibility() == View.VISIBLE) {
+                    fuelLoader.setVisibility(View.GONE);
+                    if (fuelRec != null) fuelRec.setVisibility(View.VISIBLE);
+                }
+            });
+            // Keep remaining pinned cities warm in background so chip switching is instant too
+            Task_FuelRateHelper.prefetchPinnedCities(this);
         }
-        if (getDataTask != null && getDataTask.getStatus() == AsyncTask.Status.RUNNING) {
-            getDataTask.cancel(true);
+    }
+
+    private void applyFuelRatesToUi(ArrayList<Task_FuelModel> result, boolean animateSummary) {
+        if (fuelLoader != null) {
+            fuelLoader.setVisibility(View.GONE);
         }
-        getDataTask = new GetData();
-        getDataTask.execute();
+        if (result == null || result.isEmpty()) {
+            return;
+        }
+        if (FuelList == null) {
+            FuelList = new ArrayList<>();
+        }
+        FuelList.clear();
+        FuelList.addAll(result);
+
+        if (fuelRec != null) {
+            if (fuelAdapter == null) {
+                fuelAdapter = new Task_FuelAdapter(Task_StartActivity.this, FuelList);
+                fuelAdapter.setOnFuelRowClickListener((model, expanded) -> {
+                    if (tvMarketRangeHint == null) return;
+                    if (expanded && model != null) {
+                        tvMarketRangeHint.setText(String.format(java.util.Locale.US,
+                                "%s 7D: ₹%.1f–₹%.1f",
+                                model.getFuelName(),
+                                model.getPeriodLow(),
+                                model.getPeriodHigh()));
+                    } else {
+                        tvMarketRangeHint.setText("Tap row for 7D");
+                    }
+                });
+                fuelRec.setLayoutManager(new LinearLayoutManager(Task_StartActivity.this, RecyclerView.VERTICAL, false));
+                fuelRec.setNestedScrollingEnabled(false);
+                fuelRec.setAdapter(fuelAdapter);
+            } else {
+                fuelAdapter.updateData(FuelList);
+            }
+            fuelRec.setVisibility(View.VISIBLE);
+        }
+
+        if (tvMarketSummary != null) {
+            Task_FuelRateHelper.MarketSummary summary = Task_FuelRateHelper.computeMarketSummary(FuelList);
+            tvMarketSummary.setText(summary.headlineText);
+            if (animateSummary) {
+                Task_AnimationHelper.animatePop(tvMarketSummary);
+            }
+        }
+        if (tvMarketRangeHint != null) {
+            tvMarketRangeHint.setText("Tap row for 7D");
+        }
     }
 
     private void Next_FuelCityActivity() {
@@ -242,87 +371,6 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
     @Override
     public void onConfigLoaded() {
 
-    }
-
-    private class GetData extends AsyncTask<Void, Void, ArrayList<Task_FuelModel>> {
-        @Override
-        public ArrayList<Task_FuelModel> doInBackground(Void... voids) {
-            ArrayList<Task_FuelModel> localList = new ArrayList<>();
-            String fetchId = Task_StartActivity.this.cityId;
-            if (fetchId == null || fetchId.equals("0") || fetchId.trim().isEmpty()) {
-                fetchId = "4";
-            }
-            try {
-                Elements select = Jsoup.connect("https://www.mypetrolprice.com/" + fetchId + "/Fuel-prices-in-Kolkata")
-                        .userAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64)")
-                        .timeout(8000)
-                        .get()
-                        .select("div.OuterDiv");
-                int size = select.size();
-                for (int i = 0; i < size; i++) {
-                    if (isCancelled()) return localList;
-                    String name = select.eq(i).select("div.UCFuelName").text();
-                    if (!name.isEmpty()) {
-                        localList.add(new Task_FuelModel(
-                                name,
-                                select.eq(i).select("div.Italic").text(),
-                                select.eq(i).select("span.day").text(),
-                                select.eq(i).select("span.month").text(),
-                                select.eq(i).select("span.year").text(),
-                                select.eq(i).select("div.fnt27").text(),
-                                select.eq(i).select("div.fnt18").text(),
-                                name
-                        ));
-                    }
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-
-            if (localList.isEmpty()) {
-                java.text.SimpleDateFormat sdfDay = new java.text.SimpleDateFormat("dd", java.util.Locale.getDefault());
-                java.text.SimpleDateFormat sdfMonth = new java.text.SimpleDateFormat("MMM", java.util.Locale.getDefault());
-                java.text.SimpleDateFormat sdfYear = new java.text.SimpleDateFormat("yyyy", java.util.Locale.getDefault());
-                java.util.Date now = new java.util.Date();
-                String dayStr = sdfDay.format(now);
-                String monthStr = sdfMonth.format(now);
-                String yearStr = sdfYear.format(now);
-
-                localList.add(new Task_FuelModel("Petrol", "Petrol Price", dayStr, monthStr, yearStr, "₹ 101.50", "0.00", "Petrol"));
-                localList.add(new Task_FuelModel("Diesel", "Diesel Price", dayStr, monthStr, yearStr, "₹ 89.70", "0.00", "Diesel"));
-                localList.add(new Task_FuelModel("CNG", "CNG Price", dayStr, monthStr, yearStr, "₹ 76.20", "0.00", "CNG"));
-                localList.add(new Task_FuelModel("AutoGas", "AutoGas Price", dayStr, monthStr, yearStr, "₹ 52.40", "0.00", "AutoGas"));
-            }
-            return localList;
-        }
-
-        @Override
-        public void onPostExecute(ArrayList<Task_FuelModel> result) {
-            super.onPostExecute(result);
-            if (isFinishing() || isDestroyed() || isCancelled()) return;
-
-            if (fuelLoader != null) {
-                fuelLoader.setVisibility(View.GONE);
-            }
-            if (result != null && !result.isEmpty()) {
-                if (FuelList == null) {
-                    FuelList = new ArrayList<>();
-                }
-                FuelList.clear();
-                FuelList.addAll(result);
-
-                if (fuelRec != null) {
-                    if (fuelAdapter == null) {
-                        fuelAdapter = new Task_FuelAdapter(Task_StartActivity.this, FuelList);
-                        fuelRec.setLayoutManager(new LinearLayoutManager(Task_StartActivity.this, RecyclerView.HORIZONTAL, false));
-                        fuelRec.setAdapter(fuelAdapter);
-                    } else {
-                        fuelAdapter.updateData(FuelList);
-                    }
-                    fuelRec.setVisibility(View.VISIBLE);
-                }
-            }
-        }
     }
 
     public void onClick(View view) {
@@ -343,21 +391,17 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
             case R.id.share:
                 ShareApp();
                 return;
-            case R.id.card_start_hero:
             case R.id.start:
                 if (isStarting) {
                     return;
                 }
                 isStarting = true;
                 View sBtn = findViewById(R.id.start);
-                View cHero = findViewById(R.id.card_start_hero);
                 if (sBtn != null) sBtn.setEnabled(false);
-                if (cHero != null) cHero.setEnabled(false);
 
                 MyApplication.showInterstitialAdWithLoader(Task_StartActivity.this, () -> {
                     isStarting = false;
                     if (sBtn != null) sBtn.setEnabled(true);
-                    if (cHero != null) cHero.setEnabled(true);
                     startActivity(new Intent(Task_StartActivity.this, Task_MainActivity.class));
                 });
                 return;
@@ -430,9 +474,9 @@ public class Task_StartActivity extends AllBaseActivity implements GlobalReferen
 
     @Override
     public void onDestroy() {
-        if (getDataTask != null) {
-            getDataTask.cancel(true);
-            getDataTask = null;
+        if (liveDotAnimator != null) {
+            liveDotAnimator.cancel();
+            liveDotAnimator = null;
         }
         super.onDestroy();
     }

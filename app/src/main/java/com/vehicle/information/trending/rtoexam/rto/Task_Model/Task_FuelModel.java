@@ -1,5 +1,8 @@
 package com.vehicle.information.trending.rtoexam.rto.Task_Model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Task_FuelModel {
     String currentPrice;
     String currently;
@@ -9,6 +12,16 @@ public class Task_FuelModel {
     String previousPrice;
     String scale;
     String year;
+
+    // Stock-market style trend & baseline comparison fields
+    private List<Double> trendPoints;
+    private String marketScale;
+    private String marketPercentText;
+    private String marketChangeText;
+    private String marketContextLabel;
+    private double periodLow;
+    private double periodHigh;
+    private double baselineAvg;
 
     public Task_FuelModel(String str, String str2, String str3, String str4, String str5, String str6, String str7, String str8) {
         this.fuelName = str;
@@ -83,5 +96,69 @@ public class Task_FuelModel {
 
     public void setScale(String str) {
         this.scale = str;
+    }
+
+    public List<Double> getTrendPoints() {
+        return this.trendPoints != null ? this.trendPoints : new ArrayList<>();
+    }
+
+    public void setTrendPoints(List<Double> trendPoints) {
+        this.trendPoints = trendPoints;
+    }
+
+    public String getMarketScale() {
+        return this.marketScale;
+    }
+
+    public void setMarketScale(String marketScale) {
+        this.marketScale = marketScale;
+    }
+
+    public String getMarketPercentText() {
+        return this.marketPercentText;
+    }
+
+    public void setMarketPercentText(String marketPercentText) {
+        this.marketPercentText = marketPercentText;
+    }
+
+    public String getMarketChangeText() {
+        return this.marketChangeText;
+    }
+
+    public void setMarketChangeText(String marketChangeText) {
+        this.marketChangeText = marketChangeText;
+    }
+
+    public String getMarketContextLabel() {
+        return this.marketContextLabel;
+    }
+
+    public void setMarketContextLabel(String marketContextLabel) {
+        this.marketContextLabel = marketContextLabel;
+    }
+
+    public double getPeriodLow() {
+        return this.periodLow;
+    }
+
+    public void setPeriodLow(double periodLow) {
+        this.periodLow = periodLow;
+    }
+
+    public double getPeriodHigh() {
+        return this.periodHigh;
+    }
+
+    public void setPeriodHigh(double periodHigh) {
+        this.periodHigh = periodHigh;
+    }
+
+    public double getBaselineAvg() {
+        return this.baselineAvg;
+    }
+
+    public void setBaselineAvg(double baselineAvg) {
+        this.baselineAvg = baselineAvg;
     }
 }

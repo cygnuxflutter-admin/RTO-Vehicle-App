@@ -599,16 +599,9 @@ public class Task_ExamsActivity extends AllBaseActivity {
 
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             if (isFinishing() || isDestroyed()) return;
-
-            Task_PreferenceClass pref = new Task_PreferenceClass(Task_ExamsActivity.this);
-            // CRITICAL AD POLICY & USER EXPERIENCE FIX:
-            // If the user already watched a Rewarded Video Ad to unlock this attempt,
-            // DO NOT force another Interstitial ad right after!
-            if (!isUnlockedViaRewardAd && pref.getInt("ForceExamStartAd", 0) == 1) {
-                MyApplication.forceShowInterstitialAd(Task_ExamsActivity.this, this::navigateToQuiz);
-            } else {
-                navigateToQuiz();
-            }
+            // Launch the exam directly without showing an interstitial ad at the start;
+            // the interstitial is shown at exam completion instead.
+            navigateToQuiz();
         }, 200);
     }
 

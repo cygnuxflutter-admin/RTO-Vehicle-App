@@ -170,12 +170,51 @@
 
             </LinearLayout>
 
-            <View
-                android:layout_width="1dp"
-                android:layout_height="24dp" />
+            <!-- RTO Exam Risk Warning & Practice Suggestion Card (Always Visible) -->
+            <LinearLayout
+                android:id="@+id/card_result_suggestion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:background="@drawable/bg_clean_result_card"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingTop="14dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="14dp">
 
-            <!-- See Answers Button -->
-            
+                <TextView
+                    android:id="@+id/tv_suggestion_title"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/task_roboto_bold"
+                    android:text="RTO Exam Warning"
+                    android:textColor="#B91C1C"
+                    android:textSize="15sp" />
+
+                <TextView
+                    android:id="@+id/tv_suggestion_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:lineSpacingExtra="2dp"
+                    android:text="Real RTO computer tests include strict trap rules. Practice now so you don't lose fees or fail."
+                    android:textColor="#334155"
+                    android:textSize="13sp" />
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnPractice"
+                    style="@style/Widget.AppCompat.Button.Borderless"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_exam_start_btn"
+                    android:fontFamily="@font/task_roboto_bold"
+                    android:text="Practice Weak Questions"
+                    android:textColor="@color/white"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
             <!-- Compact Native Ad Card (Fixed 110dp) -->
             <RelativeLayout
                 android:id="@+id/ads_result"

@@ -26,6 +26,41 @@ public class MyApplication extends android.app.Application {
     public static MyApplication mInstance;
 
     private static long lastGlobalClickTimestamp = 0;
+    private volatile boolean uiStarted = false;
+    private volatile boolean adsInitialized = false;
+
+    public boolean hasUiStarted() {
+        return uiStarted;
+    }
+
+    public void markUiStarted() {
+        uiStarted = true;
+    }
+
+    /**
+     * Initializes AdMob and Meta Audience Network SDKs lazily on the first UI (Activity) launch.
+     * Prevents background alarms, JobServices, or broadcast receivers from initializing ad SDKs
+     * or triggering network calls when no user-facing Activity is open.
+     */
+    public synchronized void ensureAdsInitialized() {
+        uiStarted = true;
+        if (adsInitialized) {
+            return;
+        }
+        adsInitialized = true;
+        Task_AdLogRecorder.incrementCounter(this, "ad_sdk_inits");
+        Task_AdLogRecorder.log("AD_SDK", "AdMob + Meta AudienceNetwork SDK initialized (UI active)");
+        AudienceNetworkAds.initialize(this);
+        if (BuildConfig.DEBUG) {
+            com.facebook.ads.AdSettings.setTestMode(true);
+            com.google.android.gms.ads.RequestConfiguration configuration =
+                    new com.google.android.gms.ads.RequestConfiguration.Builder()
+                            .setTestDeviceIds(java.util.Arrays.asList(com.google.android.gms.ads.AdRequest.DEVICE_ID_EMULATOR, "012A7B0296D761BF65FF2E7E14112689", "9EB1C89D5458256B2C93F844BAAC93F5"))
+                            .build();
+            MobileAds.setRequestConfiguration(configuration);
+        }
+        MobileAds.initialize(this, initializationStatus -> Log.d(" AD", " RTO open ad"));
+    }
 
     public static synchronized boolean isFastDoubleClick() {
         return isFastDoubleClick(800);
@@ -137,7 +172,9 @@ public class MyApplication extends android.app.Application {
         super.onCreate();
         mInstance = this;
 
-        // Task_AdLogRecorder disabled for release
+        Task_AdLogRecorder.init(this);
+        Task_AdLogRecorder.incrementCounter(this, "process_starts");
+        Task_AdLogRecorder.log("LIFECYCLE", "MyApplication.onCreate() started (adsInitialized=false)");
 
         // Enable verbose OneSignal logging to debug issues if needed.
         OneSignal.setLogLevel(OneSignal.LOG_LEVEL.NONE, OneSignal.LOG_LEVEL.NONE);
@@ -147,26 +184,17 @@ public class MyApplication extends android.app.Application {
         OneSignal.setAppId("954e122b-0001-46ac-beea-23b466f4f83c");
         // OneSignal.promptForPushNotifications(); // Moved to Activities to prevent popup from disrupting splash/loading flow
 
-        AudienceNetworkAds.initialize(this);
-        if (BuildConfig.DEBUG) {
-            com.facebook.ads.AdSettings.setTestMode(true);
-            com.google.android.gms.ads.RequestConfiguration configuration =
-                    new com.google.android.gms.ads.RequestConfiguration.Builder()
-                            .setTestDeviceIds(java.util.Arrays.asList(com.google.android.gms.ads.AdRequest.DEVICE_ID_EMULATOR, "012A7B0296D761BF65FF2E7E14112689", "9EB1C89D5458256B2C93F844BAAC93F5"))
-                            .build();
-            MobileAds.setRequestConfiguration(configuration);
-        }
-
-        MobileAds.initialize(this, initializationStatus -> Log.d(" AD", " RTO open ad"));
         com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager.getInstance(this).init();
         taskAppOpenManager = new Task_AppOpenManager(this);
-        // Note: Do not fetch ads in Application.onCreate() to avoid blind requests when waking from background services/receivers.
-        // App Open ad will be requested by foreground Activity (Task_SplashScreenActivity / onStart).
+        // Note: Do not initialize Ad SDKs or fetch ads in Application.onCreate() so background
+        // alarms, JobServices, and receivers never wake ad networks. Ads init lazily on first Activity.
         GlobalContext.initialize(this);
         Task_InstallAttributionManager.init(this);
 
-        // Preload anticipation crash & tow animation in cache for instant display
-        com.airbnb.lottie.LottieCompositionFactory.fromRawRes(this, R.raw.task_anim_funny_crash);
+        // Preload anticipation Lottie animations & live fuel rates as soon as the app launches
+        com.airbnb.lottie.LottieCompositionFactory.fromRawRes(this, R.raw.task_anim_speedometer);
+        com.airbnb.lottie.LottieCompositionFactory.fromRawRes(this, R.raw.ivv_car_detail_loading);
+        com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_FuelRateHelper.prefetchPinnedCities(this);
 
         // Cancel any pending legacy local notifications from previous versions
         com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_LocalNotificationScheduler.cancelAll(this);

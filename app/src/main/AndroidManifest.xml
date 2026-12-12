@@ -76,12 +76,218 @@
             android:name="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_SplashScreenActivity"
             android:exported="true"
             android:screenOrientation="portrait"
-            android:theme="@style/Theme.App.Starting">
+            android:theme="@style/Theme.App.Starting" />
+
+        <!-- Launcher Activity Aliases for Automatic Festival Icon Switching -->
+        <activity-alias
+            android:name="com.vehicle.information.trending.rtoexam.rto.LauncherDefault"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher1"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher1"
+            android:targetActivity="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_SplashScreenActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vehicle.information.trending.rtoexam.rto.LauncherChristmas"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_christmas"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_christmas"
+            android:targetActivity="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_SplashScreenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vehicle.information.trending.rtoexam.rto.LauncherNewYear"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_newyear"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_newyear"
+            android:targetActivity="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_SplashScreenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vehicle.information.trending.rtoexam.rto.LauncherUttarayan"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_uttarayan"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_uttarayan"
+            android:targetActivity="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_SplashScreenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vehicle.information.trending.rtoexam.rto.LauncherHoli"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_holi"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_holi"
+            android:targetActivity="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_SplashScreenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vehicle.information.trending.rtoexam.rto.LauncherRepublicDay"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_patriotic"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_patriotic"
+            android:targetActivity="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_SplashScreenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vehicle.information.trending.rtoexam.rto.LauncherIndependenceDay"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_patriotic"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_patriotic"
+            android:targetActivity="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_SplashScreenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vehicle.information.trending.rtoexam.rto.LauncherMahaShivaratri"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher1"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher1"
+            android:targetActivity="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_SplashScreenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vehicle.information.trending.rtoexam.rto.LauncherRakshaBandhan"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_raksha_bandhan"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_raksha_bandhan"
+            android:targetActivity="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_SplashScreenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vehicle.information.trending.rtoexam.rto.LauncherKrishnaJanmashtami"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_krishna_janmashtami"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_krishna_janmashtami"
+            android:targetActivity="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_SplashScreenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vehicle.information.trending.rtoexam.rto.LauncherNavratri"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_navratri"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_navratri"
+            android:targetActivity="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_SplashScreenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vehicle.information.trending.rtoexam.rto.LauncherDussehra"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_dussehra"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_dussehra"
+            android:targetActivity="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_SplashScreenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vehicle.information.trending.rtoexam.rto.LauncherDhanteras"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_dhanteras"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_dhanteras"
+            android:targetActivity="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_SplashScreenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vehicle.information.trending.rtoexam.rto.LauncherKaliChaudas"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_kali_chaudas"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_kali_chaudas"
+            android:targetActivity="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_SplashScreenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.vehicle.information.trending.rtoexam.rto.LauncherDiwali"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_diwali"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_diwali"
+            android:targetActivity="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_SplashScreenActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
         <activity
             android:name="com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_AnticipationActivity"
             android:exported="true"
@@ -331,6 +537,27 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+
+        <receiver
+            android:name=".Task_utils.Task_FestivalIconReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="com.vehicle.information.trending.rtoexam.rto.ACTION_CHECK_FESTIVAL_ICON" />
+            </intent-filter>
+        </receiver>
+
+        <service
+            android:name=".Task_utils.Task_FestivalIconJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
         <!-- OneSignal Background Notification Interceptor -->
         <meta-data

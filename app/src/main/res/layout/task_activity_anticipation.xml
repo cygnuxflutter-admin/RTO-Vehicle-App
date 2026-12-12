@@ -24,7 +24,7 @@
             android:paddingEnd="16dp"
             android:paddingBottom="12dp">
 
-            <!-- Top Header Badge: Server / Story Status -->
+            <!-- Top Header Badge: Server / Live Telemetry Status -->
             <LinearLayout
                 android:id="@+id/ll_server_badge"
                 android:layout_width="wrap_content"
@@ -52,7 +52,7 @@
                     android:layout_marginStart="8dp"
                     android:fontFamily="@font/task_roboto_bold"
                     android:letterSpacing="0.03"
-                    android:text="🚗 RTO DRIVING TEST IN PROGRESS"
+                    android:text="🚗 INITIALIZING RTO ENGINE"
                     android:textColor="#334155"
                     android:textSize="11.5sp" />
             </LinearLayout>
@@ -96,27 +96,190 @@
                     android:paddingEnd="14dp"
                     android:paddingBottom="18dp">
 
-                    <!-- ANIMATION STAGE: Car Accident -> Towing Van Sequence -->
+                    <!-- NEW ANIMATION STAGE: Live Speedometer + 3D Car Laser Scan & Moving Highway -->
                     <RelativeLayout
                         android:id="@+id/rl_stage_container"
                         android:layout_width="match_parent"
-                        android:layout_height="175dp"
+                        android:layout_height="178dp"
                         android:background="@drawable/bg_highway_stage"
                         android:clipChildren="true"
-                        android:clipToPadding="false">
+                        android:clipToPadding="true">
 
-                        <!-- Full Vector Lottie: Car Crash + Emergency Towing Van -->
+                        <!-- Top-Left Live Speed Readout Pill -->
+                        <LinearLayout
+                            android:id="@+id/ll_speed_pill"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentStart="true"
+                            android:layout_alignParentTop="true"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginTop="8dp"
+                            android:background="@drawable/bg_onboarding_tour_pill"
+                            android:elevation="2dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="8dp"
+                            android:paddingTop="3dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="3dp">
+
+                            <TextView
+                                android:id="@+id/tv_speed_readout"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:text="⚡ 0 km/h"
+                                android:textColor="#1E40AF"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+
+                        <!-- Top-Right Live 3-Light Traffic Signal -->
+                        <LinearLayout
+                            android:id="@+id/ll_traffic_signal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_alignParentTop="true"
+                            android:layout_alignParentEnd="true"
+                            android:layout_marginTop="8dp"
+                            android:layout_marginEnd="10dp"
+                            android:background="@drawable/bg_onboarding_signal"
+                            android:elevation="2dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="8dp"
+                            android:paddingTop="4dp"
+                            android:paddingEnd="8dp"
+                            android:paddingBottom="4dp">
+
+                            <View
+                                android:id="@+id/dot_sig_red"
+                                android:layout_width="8dp"
+                                android:layout_height="8dp"
+                                android:layout_marginEnd="5dp"
+                                android:background="@drawable/bg_badge_ad_pill"
+                                android:backgroundTint="#EF4444" />
+
+                            <View
+                                android:id="@+id/dot_sig_amber"
+                                android:layout_width="8dp"
+                                android:layout_height="8dp"
+                                android:layout_marginEnd="5dp"
+                                android:alpha="0.25"
+                                android:background="@drawable/bg_badge_ad_pill"
+                                android:backgroundTint="#F59E0B" />
+
+                            <View
+                                android:id="@+id/dot_sig_green"
+                                android:layout_width="8dp"
+                                android:layout_height="8dp"
+                                android:alpha="0.25"
+                                android:background="@drawable/bg_badge_ad_pill"
+                                android:backgroundTint="#10B981" />
+                        </LinearLayout>
+
+                        <!-- Bottom Moving Asphalt Highway Track -->
+                        <RelativeLayout
+                            android:id="@+id/rl_asphalt_strip"
+                            android:layout_width="match_parent"
+                            android:layout_height="24dp"
+                            android:layout_alignParentBottom="true"
+                            android:background="@drawable/bg_asphalt_road"
+                            android:clipChildren="true"
+                            android:clipToPadding="true">
+
+                            <View
+                                android:id="@+id/view_road_dash_1"
+                                android:layout_width="match_parent"
+                                android:layout_height="4dp"
+                                android:layout_centerVertical="true"
+                                android:background="@drawable/bg_road_dashed_line" />
+
+                            <View
+                                android:id="@+id/view_road_dash_2"
+                                android:layout_width="match_parent"
+                                android:layout_height="4dp"
+                                android:layout_centerVertical="true"
+                                android:background="@drawable/bg_road_dashed_line" />
+                        </RelativeLayout>
+
+                        <!-- Left Side: Synced Lottie Speedometer Gauge -->
                         <com.airbnb.lottie.LottieAnimationView
-                            android:id="@+id/lottie_crash_tow"
+                            android:id="@+id/lottie_speedometer"
+                            android:layout_width="118dp"
+                            android:layout_height="108dp"
+                            android:layout_above="@+id/rl_asphalt_strip"
+                            android:layout_alignParentStart="true"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginBottom="4dp"
+                            android:scaleType="fitCenter"
+                            app:lottie_rawRes="@raw/task_anim_speedometer" />
+
+                        <!-- Right Side: Animated Lottie Car + Radar Pulse + Laser Scanner -->
+                        <RelativeLayout
+                            android:id="@+id/rl_car_scan_bay"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:layout_centerInParent="true"
-                            android:paddingStart="6dp"
-                            android:paddingTop="4dp"
-                            android:paddingEnd="6dp"
-                            android:paddingBottom="4dp"
-                            android:scaleType="fitCenter"
-                            app:lottie_rawRes="@raw/task_anim_funny_crash" />
+                            android:layout_above="@+id/rl_asphalt_strip"
+                            android:layout_below="@+id/ll_traffic_signal"
+                            android:layout_marginStart="6dp"
+                            android:layout_marginEnd="8dp"
+                            android:layout_toEndOf="@+id/lottie_speedometer"
+                            android:clipChildren="false"
+                            android:clipToPadding="false">
+
+                            <!-- Expanding Radar Pulse Ring -->
+                            <View
+                                android:id="@+id/view_stage_radar"
+                                android:layout_width="92dp"
+                                android:layout_height="92dp"
+                                android:layout_centerInParent="true"
+                                android:background="@drawable/bg_radar_ring" />
+
+                            <!-- Soft Scanner Disc Glow -->
+                            <View
+                                android:layout_width="82dp"
+                                android:layout_height="82dp"
+                                android:layout_centerInParent="true"
+                                android:alpha="0.28"
+                                android:background="@drawable/bg_scanner_disc" />
+
+                            <!-- Subtle Ground Shadow on Asphalt Track -->
+                            <View
+                                android:id="@+id/view_speed_trail"
+                                android:layout_width="96dp"
+                                android:layout_height="6dp"
+                                android:layout_alignParentBottom="true"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginBottom="1dp"
+                                android:alpha="0.65"
+                                android:background="@drawable/bg_car_road_shadow" />
+
+                            <!-- Animated Transparent Driving Car cruising right on the Highway -->
+                            <com.airbnb.lottie.LottieAnimationView
+                                android:id="@+id/lottie_stage_car"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_centerInParent="true"
+                                android:scaleType="fitCenter"
+                                android:scaleX="-1.8"
+                                android:scaleY="1.8"
+                                android:translationY="34dp"
+                                app:lottie_autoPlay="true"
+                                app:lottie_loop="true"
+                                app:lottie_rawRes="@raw/ivv_car_detail_loading"
+                                app:lottie_speed="1.15" />
+
+                            <!-- Sweeping Cyan Laser Scanner Beam -->
+                            <View
+                                android:id="@+id/view_laser_scanner"
+                                android:layout_width="112dp"
+                                android:layout_height="3dp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginTop="34dp"
+                                android:alpha="0.72"
+                                android:background="@drawable/bg_laser_line" />
+                        </RelativeLayout>
+
                     </RelativeLayout>
 
                     <!-- Large Digital Percentage Counter -->
@@ -152,7 +315,7 @@
                         android:layout_marginTop="10dp"
                         android:fontFamily="@font/task_roboto_bold"
                         android:gravity="center"
-                        android:text="Examiner: 'Parallel park here!' 🚗👀"
+                        android:text="Warming Up RTO Dashboard..."
                         android:textColor="#0F172A"
                         android:textSize="14sp" />
 
@@ -164,11 +327,11 @@
                         android:layout_marginTop="3dp"
                         android:fontFamily="@font/task_roboto_regular"
                         android:gravity="center"
-                        android:text="Candidate sweating... attempting smooth parking maneuver..."
+                        android:text="Connecting to live fuel, road signs &amp; exam modules..."
                         android:textColor="#64748B"
                         android:textSize="11.5sp" />
 
-                    <!-- 0% (Crash) -> 50% (Tow Van) -> 100% (Passed) Milestone Step Pills -->
+                    <!-- 0% (Start) -> 50% (Sync) -> 100% (Ready) Milestone Step Pills -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
@@ -176,7 +339,7 @@
                         android:gravity="center"
                         android:orientation="horizontal">
 
-                        <!-- Milestone 0%: Crash / Start -->
+                        <!-- Milestone 0%: Engine Start -->
                         <TextView
                             android:id="@+id/pill_step_0"
                             android:layout_width="0dp"
@@ -190,11 +353,11 @@
                             android:paddingTop="6dp"
                             android:paddingEnd="4dp"
                             android:paddingBottom="6dp"
-                            android:text="● 0% Crash! 💥"
-                            android:textColor="#DC2626"
+                            android:text="● 0% Start 🚗"
+                            android:textColor="#1E40AF"
                             android:textSize="10.5sp" />
 
-                        <!-- Milestone 50%: Tow Van Arrives -->
+                        <!-- Milestone 50%: System Sync -->
                         <TextView
                             android:id="@+id/pill_step_50"
                             android:layout_width="0dp"
@@ -209,11 +372,11 @@
                             android:paddingTop="6dp"
                             android:paddingEnd="4dp"
                             android:paddingBottom="6dp"
-                            android:text="○ 50% Tow Van 🚜"
+                            android:text="○ 50% Sync ⚡"
                             android:textColor="#94A3B8"
                             android:textSize="10.5sp" />
 
-                        <!-- Milestone 100%: Test Passed & Ready -->
+                        <!-- Milestone 100%: Ready -->
                         <TextView
                             android:id="@+id/pill_step_100"
                             android:layout_width="0dp"
@@ -227,7 +390,7 @@
                             android:paddingTop="6dp"
                             android:paddingEnd="4dp"
                             android:paddingBottom="6dp"
-                            android:text="○ 100% Passed 🎉"
+                            android:text="○ 100% Ready 🏁"
                             android:textColor="#94A3B8"
                             android:textSize="10.5sp" />
                     </LinearLayout>

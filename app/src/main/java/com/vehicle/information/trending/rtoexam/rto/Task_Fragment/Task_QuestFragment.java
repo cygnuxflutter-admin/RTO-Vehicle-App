@@ -8,7 +8,10 @@ import android.widget.ListAdapter;
 import android.widget.ListView;
 import androidx.fragment.app.Fragment;
 import com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_DBHandler;
+import com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_HardQuestionsBank;
+import com.vehicle.information.trending.rtoexam.rto.Task_Extra.Task_QueConstructor;
 import com.vehicle.information.trending.rtoexam.rto.Task_Adapter.Task_QuestionListAdapter;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AdaptiveDifficultyHelper;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager;
 import com.vehicle.information.trending.rtoexam.rto.R;
 import java.util.ArrayList;
@@ -48,11 +51,34 @@ public class Task_QuestFragment extends Fragment {
     public View onCreateView(LayoutInflater layoutInflater, ViewGroup viewGroup, Bundle bundle) {
         View inflate = layoutInflater.inflate(R.layout.task_question_fragment, viewGroup, false);
         this.ivQuestions = inflate.findViewById(R.id.firstListView);
-        this.questionList = new Task_DBHandler(getContext()).getAllQuestions();
+        Task_DBHandler dbHandler = new Task_DBHandler(getContext());
+        Task_HardQuestionsBank.ensureHardQuestionsLoaded(dbHandler, this.str_language);
+        ArrayList rawList = dbHandler.getAllQuestions();
+        this.questionList = prioritizeHardQuestionsFirst(rawList);
         this.questAdapter = new Task_QuestionListAdapter(getActivity(), this.questionList, this.str_language);
         this.ivQuestions.setAdapter((ListAdapter) this.questAdapter);
         this.questAdapter.setFragmentVisible(this.isPageVisible);
         return inflate;
+    }
+
+    private ArrayList prioritizeHardQuestionsFirst(ArrayList rawList) {
+        ArrayList hardFirst = new ArrayList();
+        if (rawList == null || rawList.isEmpty()) {
+            return hardFirst;
+        }
+        ArrayList standard = new ArrayList();
+        for (Object obj : rawList) {
+            if (obj instanceof Task_QueConstructor) {
+                Task_QueConstructor q = (Task_QueConstructor) obj;
+                if (Task_AdaptiveDifficultyHelper.isHardQuestion(q)) {
+                    hardFirst.add(q);
+                } else {
+                    standard.add(q);
+                }
+            }
+        }
+        hardFirst.addAll(standard);
+        return hardFirst;
     }
 
     public void setPageVisible(boolean isVisible) {

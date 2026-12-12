@@ -343,7 +343,7 @@ public class Task_PracticeAdapter extends RecyclerView.Adapter<RecyclerView.View
             if (isCorrect) {
                 Task_MistakesManager.removeMistake(activity, str_language, q.getId());
             } else {
-                Task_MistakesManager.recordMistake(activity, str_language, q.getId());
+                Task_MistakesManager.recordMistake(activity, str_language, q.getId(), selectedOpt);
             }
 
             if (listener != null) {

@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="#F8FAFC">
 
-    <!-- Top Header Bar (Clean branding, no step counter) -->
+    <!-- Top Header Bar with App Tour Step Indicator -->
     <RelativeLayout
         android:id="@+id/rl_onboarding_header"
         android:layout_width="match_parent"
@@ -36,6 +36,47 @@
                 android:text="RTO Vehicle Guide"
                 android:textColor="#0F172A"
                 android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Right: App Tour Step Indicator (2 of 3) -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:background="@drawable/bg_onboarding_tour_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="9dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="9dp"
+            android:paddingBottom="4dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:fontFamily="@font/task_roboto_bold"
+                android:text="APP TOUR 2/3"
+                android:textColor="#1D4ED8"
+                android:textSize="10sp" />
+
+            <View
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_onboarding_dot_inactive" />
+
+            <View
+                android:layout_width="16dp"
+                android:layout_height="6dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_onboarding_dot_active" />
+
+            <View
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:background="@drawable/bg_onboarding_dot_inactive" />
         </LinearLayout>
     </RelativeLayout>
 

@@ -22,7 +22,12 @@ public class Task_BootReceiver extends BroadcastReceiver {
                 || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)) {
 
             // Ensure any legacy alarms remain cancelled
+            Task_AdLogRecorder.init(context);
+            Task_AdLogRecorder.incrementCounter(context, "bg_process_starts");
+            Task_AdLogRecorder.log("BOOT_RECEIVER", "Boot/Package broadcast received: " + action);
             Task_LocalNotificationScheduler.cancelAll(context);
+            Task_FestivalIconManager.applyConfigImmediateIfBackground(context);
+            Task_FestivalIconManager.scheduleNextMidnightCheck(context);
         }
     }
 }

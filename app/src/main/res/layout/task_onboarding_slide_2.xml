@@ -17,69 +17,108 @@
         android:paddingEnd="16dp"
         android:paddingBottom="6dp">
 
-        <!-- Stage Card with Animated Fuel Pump, Live Rates & Smart Vehicle Calculators -->
+        <!-- Stage Card: App Tour — Readiness Meter & Guided Learning Flow -->
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/card_slide2_stage"
             android:layout_width="match_parent"
-            android:layout_height="162dp"
+            android:layout_height="wrap_content"
+            android:minHeight="170dp"
             app:cardBackgroundColor="#F8FAFC"
             app:cardCornerRadius="18dp"
             app:cardElevation="0dp"
             app:strokeColor="#E2E8F0"
             app:strokeWidth="1.2dp">
 
-            <RelativeLayout
+            <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:padding="6dp">
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="10dp">
 
-                <!-- Ambient Radial Glow -->
-                <View
-                    android:layout_width="140dp"
-                    android:layout_height="140dp"
-                    android:layout_centerInParent="true"
-                    android:alpha="0.25"
-                    android:background="@drawable/bg_scanner_disc" />
-
-                <!-- Left: Lottie Animated Fuel Station & Car -->
-                <com.airbnb.lottie.LottieAnimationView
-                    android:id="@+id/lottie_fuel"
-                    android:layout_width="120dp"
-                    android:layout_height="120dp"
-                    android:layout_alignParentStart="true"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="4dp"
-                    app:lottie_autoPlay="true"
-                    app:lottie_loop="true"
-                    app:lottie_rawRes="@raw/task_anim_fuel_pump" />
-
-                <!-- Right: Interactive Smart Vehicle Utilities & Fuel Card -->
+                <!-- Left: Animated Live Readiness Meter Preview -->
                 <LinearLayout
-                    android:id="@+id/ll_tools_stage_card"
-                    android:layout_width="match_parent"
+                    android:id="@+id/ll_tour2_gauge_stage"
+                    android:layout_width="112dp"
                     android:layout_height="wrap_content"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="4dp"
-                    android:layout_toEndOf="@+id/lottie_fuel"
-                    android:background="@drawable/bg_onboarding_quiz_card"
-                    android:elevation="3dp"
-                    android:orientation="vertical"
-                    android:paddingStart="8dp"
-                    android:paddingTop="6dp"
-                    android:paddingEnd="8dp"
-                    android:paddingBottom="6dp">
+                    android:gravity="center"
+                    android:orientation="vertical">
 
-                    <!-- Header with Live Indicator -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
+                    <FrameLayout
+                        android:id="@+id/fl_tour2_ring_box"
+                        android:layout_width="86dp"
+                        android:layout_height="86dp">
 
                         <View
-                            android:id="@+id/dot_fuel_live"
-                            android:layout_width="6dp"
-                            android:layout_height="6dp"
+                            android:layout_width="84dp"
+                            android:layout_height="84dp"
+                            android:layout_gravity="center"
+                            android:alpha="0.35"
+                            android:background="@drawable/bg_scanner_disc" />
+
+                        <com.google.android.material.progressindicator.CircularProgressIndicator
+                            android:id="@+id/cpi_tour2_readiness"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:max="100"
+                            android:progress="0"
+                            app:indicatorColor="#2563EB"
+                            app:indicatorSize="82dp"
+                            app:trackColor="#E2E8F0"
+                            app:trackCornerRadius="5dp"
+                            app:trackThickness="7dp" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:gravity="center"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tv_tour2_score_num"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:includeFontPadding="false"
+                                android:text="0%"
+                                android:textColor="#0F172A"
+                                android:textSize="17sp" />
+
+                            <TextView
+                                android:id="@+id/tv_tour2_score_label"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1dp"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:includeFontPadding="false"
+                                android:text="READINESS"
+                                android:textColor="#64748B"
+                                android:textSize="7.5sp" />
+                        </LinearLayout>
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:id="@+id/pill_tour2_meter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_onboarding_badge"
+                        android:elevation="2dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="7dp"
+                        android:paddingTop="2.5dp"
+                        android:paddingEnd="7dp"
+                        android:paddingBottom="2.5dp">
+
+                        <View
+                            android:id="@+id/dot_tour2_live"
+                            android:layout_width="5.5dp"
+                            android:layout_height="5.5dp"
                             android:layout_marginEnd="4dp"
                             android:background="@drawable/bg_badge_ad_pill"
                             android:backgroundTint="#059669" />
@@ -88,162 +127,227 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/task_roboto_bold"
-                            android:text="LIVE FUEL RATES"
+                            android:text="LIVE METER"
                             android:textColor="#059669"
-                            android:textSize="8.5sp" />
+                            android:textSize="8sp" />
+                    </LinearLayout>
+                </LinearLayout>
 
-                        <View
+                <!-- Right: 3-Step Guided App Workflow Card -->
+                <LinearLayout
+                    android:id="@+id/ll_tour2_steps_card"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_onboarding_quiz_card"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:elevation="3dp"
+                    android:orientation="vertical"
+                    android:paddingStart="9dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="9dp"
+                    android:paddingBottom="8dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
                             android:layout_width="0dp"
-                            android:layout_height="1dp"
-                            android:layout_weight="1" />
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:includeFontPadding="false"
+                            android:text="🗺️ HOW THE APP HELPS"
+                            android:textColor="#0F172A"
+                            android:textSize="8.5sp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:background="@drawable/bg_onboarding_badge"
+                            android:background="@drawable/bg_onboarding_tour_pill"
                             android:fontFamily="@font/task_roboto_bold"
-                            android:paddingStart="4dp"
-                            android:paddingTop="1.5dp"
-                            android:paddingEnd="4dp"
-                            android:paddingBottom="1.5dp"
-                            android:text="TODAY"
+                            android:includeFontPadding="false"
+                            android:paddingStart="5dp"
+                            android:paddingTop="2dp"
+                            android:paddingEnd="5dp"
+                            android:paddingBottom="2dp"
+                            android:text="STEP-BY-STEP"
                             android:textColor="#2563EB"
                             android:textSize="7.5sp" />
                     </LinearLayout>
 
-                    <!-- Fuel Rate Row: Petrol & Diesel side by side -->
+                    <!-- Step 1: Learn Signs & Question Bank -->
                     <LinearLayout
-                        android:id="@+id/ll_fuel_ticker"
+                        android:id="@+id/ll_tour2_step_1"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:background="@drawable/bg_onboarding_tool_item"
+                        android:layout_marginTop="5dp"
+                        android:background="@drawable/bg_milestone_active"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingStart="6dp"
-                        android:paddingTop="3dp"
+                        android:paddingTop="5dp"
                         android:paddingEnd="6dp"
-                        android:paddingBottom="3dp">
+                        android:paddingBottom="5dp">
 
                         <TextView
+                            android:id="@+id/tv_tour2_num_1"
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:background="@drawable/bg_onboarding_step_badge"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:text="1"
+                            android:textColor="#FFFFFF"
+                            android:textSize="8.5sp" />
+
+                        <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
                             android:layout_weight="1"
-                            android:fontFamily="@font/task_roboto_bold"
-                            android:text="⛽ Petrol ₹104.21"
-                            android:textColor="#0F172A"
-                            android:textSize="9sp" />
+                            android:orientation="vertical">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/task_roboto_bold"
-                            android:text="🛢️ ₹89.70"
-                            android:textColor="#475569"
-                            android:textSize="8.5sp" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:includeFontPadding="false"
+                                android:text="Study Signs &amp; Question Bank"
+                                android:textColor="#0F172A"
+                                android:textSize="8.5sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1.5dp"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:includeFontPadding="false"
+                                android:text="100+ road signs &amp; traffic laws"
+                                android:textColor="#64748B"
+                                android:textSize="7.5sp" />
+                        </LinearLayout>
                     </LinearLayout>
 
-                    <!-- Tool 1: Loan & EMI Calculator -->
+                    <!-- Step 2: Timed Mock Exam -->
                     <LinearLayout
-                        android:id="@+id/ll_tool_emi"
+                        android:id="@+id/ll_tour2_step_2"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="3.5dp"
+                        android:layout_marginTop="4.5dp"
                         android:background="@drawable/bg_onboarding_tool_item"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingStart="6dp"
-                        android:paddingTop="3dp"
+                        android:paddingTop="5dp"
                         android:paddingEnd="6dp"
-                        android:paddingBottom="3dp">
+                        android:paddingBottom="5dp">
 
                         <TextView
+                            android:id="@+id/tv_tour2_num_2"
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:background="@drawable/bg_onboarding_step_badge"
+                            android:backgroundTint="#CBD5E1"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:text="2"
+                            android:textColor="#0F172A"
+                            android:textSize="8.5sp" />
+
+                        <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
                             android:layout_weight="1"
-                            android:fontFamily="@font/task_roboto_bold"
-                            android:text="💰 Loan &amp; EMI Tool"
-                            android:textColor="#0F172A"
-                            android:textSize="9sp" />
+                            android:orientation="vertical">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/task_roboto_bold"
-                            android:text="₹ 5,400/m"
-                            android:textColor="#2563EB"
-                            android:textSize="8.5sp" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:includeFontPadding="false"
+                                android:text="Take 15-Q Timed Mock Test"
+                                android:textColor="#0F172A"
+                                android:textSize="8.5sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1.5dp"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:includeFontPadding="false"
+                                android:text="30s timer • instant score &amp; review"
+                                android:textColor="#64748B"
+                                android:textSize="7.5sp" />
+                        </LinearLayout>
                     </LinearLayout>
 
-                    <!-- Tool 2: Mileage & Trip Cost -->
+                    <!-- Step 3: RTO Offices & Penalties -->
                     <LinearLayout
-                        android:id="@+id/ll_tool_mileage"
+                        android:id="@+id/ll_tour2_step_3"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="3.5dp"
+                        android:layout_marginTop="4.5dp"
                         android:background="@drawable/bg_onboarding_tool_item"
                         android:gravity="center_vertical"
                         android:orientation="horizontal"
                         android:paddingStart="6dp"
-                        android:paddingTop="3dp"
+                        android:paddingTop="5dp"
                         android:paddingEnd="6dp"
-                        android:paddingBottom="3dp">
+                        android:paddingBottom="5dp">
 
                         <TextView
+                            android:id="@+id/tv_tour2_num_3"
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:background="@drawable/bg_onboarding_step_badge"
+                            android:backgroundTint="#CBD5E1"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:text="3"
+                            android:textColor="#0F172A"
+                            android:textSize="8.5sp" />
+
+                        <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
                             android:layout_weight="1"
-                            android:fontFamily="@font/task_roboto_bold"
-                            android:text="📊 Mileage &amp; Trip Cost"
-                            android:textColor="#0F172A"
-                            android:textSize="9sp" />
+                            android:orientation="vertical">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/task_roboto_bold"
-                            android:text="22.4 km/L"
-                            android:textColor="#059669"
-                            android:textSize="8.5sp" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/task_roboto_bold"
+                                android:includeFontPadding="false"
+                                android:text="Browse RTO Codes &amp; Fines"
+                                android:textColor="#0F172A"
+                                android:textSize="8.5sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="1.5dp"
+                                android:fontFamily="@font/task_roboto_regular"
+                                android:includeFontPadding="false"
+                                android:text="Nearby RTO office &amp; official forms"
+                                android:textColor="#64748B"
+                                android:textSize="7.5sp" />
+                        </LinearLayout>
                     </LinearLayout>
 
                 </LinearLayout>
 
-                <!-- Floating Top-Right Badge -->
-                <LinearLayout
-                    android:id="@+id/pill_tools_badge"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentTop="true"
-                    android:layout_alignParentEnd="true"
-                    android:layout_marginTop="3dp"
-                    android:layout_marginEnd="3dp"
-                    android:background="@drawable/bg_onboarding_badge"
-                    android:elevation="3dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingStart="7dp"
-                    android:paddingTop="2.5dp"
-                    android:paddingEnd="7dp"
-                    android:paddingBottom="2.5dp">
-
-                    <View
-                        android:layout_width="6dp"
-                        android:layout_height="6dp"
-                        android:layout_marginEnd="4dp"
-                        android:background="@drawable/bg_badge_ad_pill"
-                        android:backgroundTint="#2563EB" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/task_roboto_bold"
-                        android:text="SMART TOOLS"
-                        android:textColor="#2563EB"
-                        android:textSize="8.5sp" />
-                </LinearLayout>
-
-            </RelativeLayout>
+            </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
         <!-- Bold Title -->
@@ -254,27 +358,29 @@
             android:layout_marginTop="8dp"
             android:fontFamily="@font/task_roboto_bold"
             android:gravity="center"
-            android:text="Smart Calculators &amp; Live Fuel"
+            android:text="Learn, Practice &amp; Explore RTO"
             android:textColor="#0F172A"
-            android:textSize="18.5sp" />
+            android:textSize="18sp" />
 
-        <!-- Clean Punchy Tagline -->
+        <!-- Clean Tagline -->
         <TextView
             android:id="@+id/tv_slide2_desc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="3dp"
             android:fontFamily="@font/task_roboto_regular"
             android:gravity="center"
-            android:text="Daily Fuel Rates, Loan EMI &amp; Mileage Calculator"
+            android:lineSpacingExtra="1.5dp"
+            android:text="Track your exam readiness score, practice tricky traps, and look up RTO offices, rules &amp; penalty fines."
             android:textColor="#64748B"
-            android:textSize="12sp" />
+            android:textSize="11.5sp" />
 
         <!-- Feature Chips Row -->
         <LinearLayout
+            android:id="@+id/ll_slide2_chips"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="7dp"
             android:gravity="center"
             android:orientation="horizontal">
 
@@ -288,9 +394,9 @@
                 android:paddingTop="4dp"
                 android:paddingEnd="9dp"
                 android:paddingBottom="4dp"
-                android:text="⛽ Daily Fuel Rates"
+                android:text="🎯 Readiness Meter"
                 android:textColor="#334155"
-                android:textSize="10.5sp" />
+                android:textSize="10sp" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -302,9 +408,9 @@
                 android:paddingTop="4dp"
                 android:paddingEnd="9dp"
                 android:paddingBottom="4dp"
-                android:text="💰 Loan EMI Calc"
+                android:text="⏱️ Mock Exam"
                 android:textColor="#334155"
-                android:textSize="10.5sp" />
+                android:textSize="10sp" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -315,9 +421,9 @@
                 android:paddingTop="4dp"
                 android:paddingEnd="9dp"
                 android:paddingBottom="4dp"
-                android:text="📊 Mileage &amp; Cost"
+                android:text="🏛️ RTO Codes"
                 android:textColor="#334155"
-                android:textSize="10.5sp" />
+                android:textSize="10sp" />
         </LinearLayout>
 
     </LinearLayout>

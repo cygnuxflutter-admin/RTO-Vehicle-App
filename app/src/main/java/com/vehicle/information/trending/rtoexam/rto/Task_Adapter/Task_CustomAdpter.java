@@ -498,8 +498,6 @@ public class Task_CustomAdpter extends BaseAdapter {
 
     }
 
-
-
     @Override
 
     public long getItemId(int i) {

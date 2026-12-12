@@ -5,87 +5,15 @@
     android:layout_height="match_parent"
     android:background="@color/theme_bg">
 
-    <!-- Top Bar Container (Header + Optional Top Collapsible Banner) -->
-    <LinearLayout
-        android:id="@+id/ll_top_container"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:orientation="vertical">
-
-        <!-- Top Curved Sapphire Header -->
-        <RelativeLayout
-            android:id="@+id/header"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_header_modern"
-            android:elevation="6dp"
-            android:paddingStart="20dp"
-            android:paddingTop="20dp"
-            android:paddingEnd="20dp"
-            android:paddingBottom="24dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/task_roboto_bold"
-                    android:text="RTO Exam &amp; Vehicle Guide"
-                    android:textColor="@color/white"
-                    android:textSize="20sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:fontFamily="@font/task_roboto_regular"
-                    android:text="Your Complete Driving Exam &amp; Utilities Assistant"
-                    android:textColor="#D1E4FF"
-                    android:textSize="12sp" />
-            </LinearLayout>
-        </RelativeLayout>
-
-        <!-- Collapsible Ad Container (Top) -->
-        <RelativeLayout
-            android:id="@+id/rl_collapsible"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="gone">
-
-            <FrameLayout
-                android:id="@+id/CollapsibleContainer"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="1dp" />
-
-            <com.facebook.shimmer.ShimmerFrameLayout
-                android:id="@+id/shimmer_view_CollapsibleContainer"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                app:shimmer_auto_start="true">
-
-                <View
-                    android:id="@+id/CollapsibleTextView"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="#E5E7EB" />
-            </com.facebook.shimmer.ShimmerFrameLayout>
-        </RelativeLayout>
-    </LinearLayout>
-
-    <!-- Single Bottom Banner Ad Container with In-Place Shimmer -->
+    <!-- Single Bottom Banner Ad Container -->
     <RelativeLayout
         android:id="@+id/rl_banner_ad"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="50dp"
         android:layout_alignParentBottom="true"
         android:background="#F8FAFC"
         android:gravity="center"
+        android:minHeight="50dp"
         android:visibility="visible">
 
         <View
@@ -98,8 +26,8 @@
             android:id="@+id/rl_ad"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="50dp"
-            android:gravity="center" />
+            android:gravity="center"
+            android:minHeight="50dp" />
     </RelativeLayout>
 
     <!-- Main Scrollable Dashboard -->
@@ -107,11 +35,11 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@id/rl_banner_ad"
-        android:layout_below="@+id/ll_top_container"
         android:clipChildren="false"
         android:clipToPadding="false"
         android:overScrollMode="never"
-        android:paddingBottom="24dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="16dp"
         android:scrollbars="none">
 
         <LinearLayout
@@ -123,82 +51,6 @@
             android:orientation="vertical"
             android:paddingStart="14dp"
             android:paddingEnd="14dp">
-
-            <!-- Hero Welcome Card with 3D Illustration -->
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/card_start_hero"
-                android:clickable="true"
-                android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="2dp"
-                android:layout_marginTop="14dp"
-                android:layout_marginEnd="2dp"
-                android:layout_marginBottom="8dp"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="18dp"
-                app:cardElevation="3dp"
-                app:cardMaxElevation="6dp"
-                app:strokeColor="#E2E8F0"
-                app:strokeWidth="1dp">
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:padding="16dp">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:layout_toStartOf="@+id/iv_start_hero"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:background="@drawable/bg_badge_single_theme"
-                            android:fontFamily="@font/task_roboto_bold"
-                            android:paddingStart="8dp"
-                            android:paddingTop="3dp"
-                            android:paddingEnd="8dp"
-                            android:paddingBottom="3dp"
-                            android:text="ALL-IN-ONE RTO APP"
-                            android:textColor="@color/theme_primary"
-                            android:textSize="10sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:fontFamily="@font/task_roboto_bold"
-                            android:text="Driving License &amp; Exam"
-                            android:textColor="@color/theme_text_primary"
-                            android:textSize="17sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="3dp"
-                            android:fontFamily="@font/task_roboto_regular"
-                            android:text="Official question banks, mock tests &amp; timer practice."
-                            android:textColor="@color/theme_text_secondary"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <com.airbnb.lottie.LottieAnimationView
-                        android:id="@+id/iv_start_hero"
-                        android:layout_width="95dp"
-                        android:layout_height="95dp"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="8dp"
-                        app:lottie_autoPlay="true"
-                        app:lottie_loop="true"
-                        app:lottie_rawRes="@raw/task_anim_rto_exam" />
-                </RelativeLayout>
-            </com.google.android.material.card.MaterialCardView>
 
             <!-- LIVE FUEL RATES CARD -->
             <include
@@ -384,34 +236,6 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
-
-            <!-- Native Bottom Ad Container -->
-            <RelativeLayout
-                android:id="@+id/ads"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="16dp"
-                android:visibility="gone">
-
-                <androidx.cardview.widget.CardView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    app:cardElevation="0dp"
-                    app:cardCornerRadius="14dp">
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content">
-
-                        <RelativeLayout
-                            android:id="@+id/native_banner_ad_container"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:visibility="visible" />
-                    </RelativeLayout>
-                </androidx.cardview.widget.CardView>
-            </RelativeLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 </RelativeLayout>

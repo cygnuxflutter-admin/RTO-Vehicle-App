@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/drawer_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/theme_bg">
+    android:background="@color/theme_bg"
+    android:orientation="vertical">
 
     <!-- Top App Bar / Hero Section Header -->
     <RelativeLayout
@@ -36,11 +37,12 @@
             android:layout_centerVertical="true"
             android:layout_marginStart="8dp"
             android:layout_marginEnd="8dp"
-            android:layout_toStartOf="@+id/fl_notification_main"
+            android:layout_toStartOf="@+id/btn_diag_logs"
             android:layout_toEndOf="@id/iv_back"
             android:orientation="vertical">
 
             <TextView
+                android:id="@+id/tv_main_header_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/task_roboto_bold"
@@ -49,6 +51,7 @@
                 android:textSize="20sp" />
 
             <TextView
+                android:id="@+id/tv_main_header_subtitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
@@ -57,6 +60,25 @@
                 android:textColor="#D1E4FF"
                 android:textSize="12sp" />
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/btn_diag_logs"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="8dp"
+            android:layout_toStartOf="@+id/fl_notification_main"
+            android:background="@drawable/bg_header_icon_btn"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/task_roboto_bold"
+            android:gravity="center"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="LOGS"
+            android:textColor="@color/white"
+            android:textSize="11sp"
+            android:visibility="gone" />
 
         <FrameLayout
             android:id="@+id/fl_notification_main"
@@ -88,17 +110,22 @@
         </FrameLayout>
     </RelativeLayout>
 
-    <!-- Main Scroll Content -->
-    <androidx.core.widget.NestedScrollView
+    <!-- Content + Instagram-style Bottom Navigation Overlay Container -->
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_above="@id/rlBottom"
-        android:layout_below="@+id/header"
-        android:clipChildren="false"
-        android:clipToPadding="false"
-        android:overScrollMode="never"
-        android:paddingBottom="24dp"
-        android:scrollbars="none">
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- Main Scroll Content (Scrolls Underneath Floating Capsule) -->
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/nested_scroll_main"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingBottom="94dp"
+            android:scrollbars="none">
 
         <LinearLayout
             android:id="@+id/rl_main"
@@ -110,7 +137,17 @@
             android:paddingStart="14dp"
             android:paddingEnd="14dp">
 
-            <!-- HERO WIDGET 1: RTO EXAM READINESS METER (SCORE DISPLAY) -->
+            <!-- TAB 1: EXAM & PREPARATION -->
+            <LinearLayout
+                android:id="@+id/ll_tab_exam"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical"
+                android:visibility="visible">
+
+                <!-- HERO WIDGET 1: RTO EXAM READINESS METER (SCORE DISPLAY) -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_exam_readiness"
                 android:layout_width="match_parent"
@@ -247,20 +284,21 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/task_roboto_bold"
-                                android:text="RTO Pass Probability %"
+                                android:lineSpacingExtra="2dp"
+                                android:text="Can You Pass Real RTO Test?"
                                 android:textColor="#0F172A"
-                                android:textSize="15.5sp" />
+                                android:textSize="16sp" />
 
                             <TextView
                                 android:id="@+id/tv_readiness_subtext"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="3dp"
+                                android:layout_marginTop="4dp"
                                 android:fontFamily="@font/task_roboto_regular"
                                 android:lineSpacingExtra="2dp"
-                                android:text="Take a mock test below to see your pass probability!"
-                                android:textColor="#475569"
-                                android:textSize="12sp" />
+                                android:text="Most first-time applicants fail tricky RTO rules. Check your score now!"
+                                android:textColor="#1E293B"
+                                android:textSize="13sp" />
                         </LinearLayout>
                     </LinearLayout>
 
@@ -269,37 +307,65 @@
                         android:id="@+id/pb_readiness_bar"
                         style="@android:style/Widget.ProgressBar.Horizontal"
                         android:layout_width="match_parent"
-                        android:layout_height="6dp"
+                        android:layout_height="8dp"
                         android:layout_marginTop="14dp"
                         android:max="100"
                         android:progress="0"
                         android:progressDrawable="@drawable/bg_readiness_progress_blue" />
 
-                    <!-- Bottom Info Row -->
+                    <!-- Score Gap Summary -->
+                    <TextView
+                        android:id="@+id/tv_readiness_tip"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="9dp"
+                        android:fontFamily="@font/task_roboto_bold"
+                        android:text="Passing requires 60% (9/15) • Don't risk real RTO retest!"
+                        android:textColor="#334155"
+                        android:textSize="12sp" />
+
+                    <!-- Prominent Dual Action Buttons: Mock Exam + Practice -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:gravity="center_vertical"
+                        android:layout_marginTop="12dp"
                         android:orientation="horizontal">
 
-                        <TextView
-                            android:id="@+id/tv_readiness_tip"
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btn_readiness_exam"
+                            style="@style/Widget.AppCompat.Button.Borderless"
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="42dp"
                             android:layout_weight="1"
-                            android:fontFamily="@font/task_roboto_regular"
-                            android:text="Passing Score: 60% (9/15) • Based on Mock Test"
-                            android:textColor="#64748B"
-                            android:textSize="11.5sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_exam_start_btn"
                             android:fontFamily="@font/task_roboto_bold"
-                            android:text="Test Now ➔"
-                            android:textColor="#2563EB"
-                            android:textSize="11.5sp" />
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp"
+                            android:singleLine="true"
+                            android:text="⚡ Take Mock Test"
+                            android:textAllCaps="false"
+                            android:textColor="@color/white"
+                            android:textSize="13sp" />
+
+                        <View
+                            android:layout_width="10dp"
+                            android:layout_height="1dp" />
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btn_readiness_practice"
+                            style="@style/Widget.AppCompat.Button.Borderless"
+                            android:layout_width="0dp"
+                            android:layout_height="42dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_outline_btn_blue"
+                            android:fontFamily="@font/task_roboto_bold"
+                            android:paddingStart="10dp"
+                            android:paddingEnd="10dp"
+                            android:singleLine="true"
+                            android:text="🎯 Practice Traps"
+                            android:textAllCaps="false"
+                            android:textColor="#1E40AF"
+                            android:textSize="13sp" />
                     </LinearLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -420,6 +486,25 @@
                 </RelativeLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Native Ad Container (In-feed between Mock Test & Preparation) -->
+            <RelativeLayout
+                android:id="@+id/ads"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:layout_marginEnd="2dp"
+                android:layout_marginBottom="14dp"
+                android:visibility="gone">
+
+                <RelativeLayout
+                    android:id="@+id/native_banner_ad_container"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <include layout="@layout/task_native_ad_layout_loading" />
+                </RelativeLayout>
+            </RelativeLayout>
+
             <!-- HERO CARD 3: RTO PREPARATION & PRACTICE HUB -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_rto_prep_hub"
@@ -525,28 +610,20 @@
                         android:src="@drawable/img_3d_exam_prep" />
                 </RelativeLayout>
             </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
 
-            <!-- Native Ad Container (Google AdMob Policy Compliant) -->
-            <RelativeLayout
-                android:id="@+id/ads"
+            <!-- TAB 2: RTO GUIDES & RULES -->
+            <LinearLayout
+                android:id="@+id/ll_tab_guides"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="2dp"
-                android:layout_marginEnd="2dp"
-                android:layout_marginTop="2dp"
-                android:layout_marginBottom="14dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical"
+                android:paddingTop="12dp"
                 android:visibility="gone">
 
-                <RelativeLayout
-                    android:id="@+id/native_banner_ad_container"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <include layout="@layout/task_native_ad_layout_loading" />
-                </RelativeLayout>
-            </RelativeLayout>
-
-            <!-- SECTION 2: RTO INFORMATION & GUIDES (2x2 GRID) -->
+                <!-- SECTION 2: RTO INFORMATION & GUIDES (2x2 GRID) -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -766,7 +843,27 @@
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
 
-                        <!-- Row 2: RTO Rules & Fines (Full Width Horizontal Card) -->
+            <!-- Native Ad Container 2 (In-feed between Grid & Rules) -->
+            <RelativeLayout
+                android:id="@+id/ads2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="2dp"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone">
+
+                <RelativeLayout
+                    android:id="@+id/native_banner_ad_container2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <include layout="@layout/task_native_ad_layout_loading" />
+                </RelativeLayout>
+            </RelativeLayout>
+
+            <!-- Row 2: RTO Rules & Fines (Full Width Horizontal Card) -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/card_rules_rto"
                 android:layout_width="match_parent"
@@ -832,28 +929,20 @@
                         app:tint="#64748B" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
 
-            <!-- Native Ad Container 2 (Google AdMob Policy Compliant) -->
-            <RelativeLayout
-                android:id="@+id/ads2"
+            <!-- TAB 3: TOOLS & DOCUMENT VAULT -->
+            <LinearLayout
+                android:id="@+id/ll_tab_tools"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="2dp"
-                android:layout_marginEnd="2dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginBottom="12dp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical"
+                android:paddingTop="12dp"
                 android:visibility="gone">
 
-                <RelativeLayout
-                    android:id="@+id/native_banner_ad_container2"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <include layout="@layout/task_native_ad_layout_loading" />
-                </RelativeLayout>
-            </RelativeLayout>
-
-            <!-- SECTION 3: SPECIAL VEHICLE TOOLS & CALCULATORS (REWARD AD UNLOCK) -->
+                <!-- SECTION 3: SPECIAL VEHICLE TOOLS & CALCULATORS (REWARD AD UNLOCK) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -1237,6 +1326,26 @@
                     </FrameLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
+
+            <!-- Native Ad Container 3 (In-feed between Tool Rows) -->
+            <RelativeLayout
+                android:id="@+id/ads3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="2dp"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone">
+
+                <RelativeLayout
+                    android:id="@+id/native_banner_ad_container3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <include layout="@layout/task_native_ad_layout_loading" />
+                </RelativeLayout>
+            </RelativeLayout>
 
             <!-- Row 2: Resale Value & RTO Forms Hub -->
             <LinearLayout
@@ -1747,19 +1856,176 @@
                     </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
+            </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Bottom Ad Container (Preserved) -->
-        <!-- Bottom Ad Container -->
+        <!-- Instagram-Style Floating Bottom Navigation (Overlays Scroll) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_bottom_nav_dock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="12dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="10dp"
+            app:cardMaxElevation="12dp"
+            app:strokeColor="#CBD5E1"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:id="@+id/bottom_navigation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:baselineAligned="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingTop="7dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="7dp">
+
+                <!-- Tab 1: Exam -->
+                <LinearLayout
+                    android:id="@+id/nav_exam"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_bottom_nav_pill_active"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingStart="8dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="8dp">
+
+                    <ImageView
+                        android:id="@+id/iv_nav_exam"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_nav_test"
+                        app:tint="@color/white" />
+
+                    <TextView
+                        android:id="@+id/tv_nav_exam"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:fontFamily="@font/task_roboto_bold"
+                        android:maxLines="1"
+                        android:text="Exam"
+                        android:textColor="@color/white"
+                        android:textSize="11.5sp" />
+
+                    <View
+                        android:id="@+id/indicator_nav_exam"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Tab 2: RTO Guides -->
+                <LinearLayout
+                    android:id="@+id/nav_guides"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingStart="8dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="8dp">
+
+                    <ImageView
+                        android:id="@+id/iv_nav_guides"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_nav_rules"
+                        app:tint="#475569" />
+
+                    <TextView
+                        android:id="@+id/tv_nav_guides"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:fontFamily="@font/task_roboto_regular"
+                        android:maxLines="1"
+                        android:text="RTO Guides"
+                        android:textColor="#475569"
+                        android:textSize="11.5sp" />
+
+                    <View
+                        android:id="@+id/indicator_nav_guides"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <!-- Tab 3: Tools -->
+                <LinearLayout
+                    android:id="@+id/nav_tools"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingStart="8dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="8dp">
+
+                    <ImageView
+                        android:id="@+id/iv_nav_tools"
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_nav_car"
+                        app:tint="#475569" />
+
+                    <TextView
+                        android:id="@+id/tv_nav_tools"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:fontFamily="@font/task_roboto_regular"
+                        android:maxLines="1"
+                        android:text="Tools"
+                        android:textColor="#475569"
+                        android:textSize="11.5sp" />
+
+                    <View
+                        android:id="@+id/indicator_nav_tools"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
+
+    <!-- Bottom Ad Container -->
     <RelativeLayout
         android:id="@+id/rlBottom"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="50dp"
-        android:layout_alignParentBottom="true"
         android:background="#F8FAFC"
         android:gravity="center"
+        android:minHeight="50dp"
         android:visibility="visible">
 
         <View
@@ -1772,7 +2038,7 @@
             android:id="@+id/rl_ad"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:minHeight="50dp"
-            android:gravity="center" />
+            android:gravity="center"
+            android:minHeight="50dp" />
     </RelativeLayout>
-</RelativeLayout>
+</LinearLayout>

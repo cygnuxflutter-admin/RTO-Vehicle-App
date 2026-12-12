@@ -22,6 +22,7 @@ import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_Activity.Task_MainActivity;
 import com.vehicle.information.trending.rtoexam.rto.Task_Model.Task_NotificationModel;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_FcmBackendManager;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_FestivalIconManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_NotificationStorage;
 
 import java.io.InputStream;
@@ -75,6 +76,15 @@ public class Task_FcmMessagingService extends FirebaseMessagingService {
     public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
         super.onMessageReceived(remoteMessage);
         Log.d(TAG, "📩 FCM Message received from: " + remoteMessage.getFrom());
+
+        try {
+            com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AdLogRecorder.init(this);
+            com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AdLogRecorder.incrementCounter(this, "bg_process_starts");
+            com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AdLogRecorder.log("FCM_SERVICE", "FCM message received");
+            Task_FestivalIconManager.applyConfigImmediateIfBackground(this);
+            Task_FestivalIconManager.scheduleNextMidnightCheck(this);
+        } catch (Throwable ignored) {
+        }
 
         // 1. Parse incoming payload from data or notification block
         Map<String, String> data = remoteMessage.getData();

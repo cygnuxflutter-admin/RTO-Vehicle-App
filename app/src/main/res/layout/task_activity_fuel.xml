@@ -121,6 +121,42 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
+    <!-- Saved Cities Strip (Quick Add / Remove) -->
+    <LinearLayout
+        android:id="@+id/ll_saved_cities_section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="14dp"
+        android:layout_marginEnd="14dp"
+        android:layout_marginBottom="8dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tv_saved_cities_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:fontFamily="@font/task_roboto_regular"
+            android:text="Saved Cities (tap city to select, × to remove)"
+            android:textColor="@color/theme_text_secondary"
+            android:textSize="11.5sp" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/ll_saved_cities_chips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+    </LinearLayout>
+
     <!-- RecyclerView for Cities & States -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/fuelCityRec"

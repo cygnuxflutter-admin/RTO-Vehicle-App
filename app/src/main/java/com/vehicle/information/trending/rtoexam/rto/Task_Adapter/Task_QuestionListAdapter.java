@@ -813,51 +813,29 @@ public class Task_QuestionListAdapter extends BaseAdapter {
         if (realPos >= 0 && realPos < this.arrayList.size()) {
 
             Task_QueConstructor q = this.arrayList.get(realPos);
-
-
+            boolean isHardTrap = com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AdaptiveDifficultyHelper.isHardQuestion(q);
 
             if ("gujarati".equalsIgnoreCase(this.str_language)) {
-
-                textView.setText("પ્રશ્ન");
-
+                textView.setText(isHardTrap ? "પ્રશ્ન • 🔥 અઘરો પ્રશ્ન" : "પ્રશ્ન");
                 textView3.setText("જવાબ");
-
             } else if ("hindi".equalsIgnoreCase(this.str_language)) {
-
-                textView.setText("प्रश्न");
-
+                textView.setText(isHardTrap ? "प्रश्न • 🔥 कठिन सवाल" : "प्रश्न");
                 textView3.setText("उत्तर");
-
             } else if ("marathi".equalsIgnoreCase(this.str_language)) {
-
-                textView.setText("प्रश्न");
-
+                textView.setText(isHardTrap ? "प्रश्न • 🔥 अवघड प्रश्न" : "प्रश्न");
                 textView3.setText("उत्तर");
-
             } else if ("kannada".equalsIgnoreCase(this.str_language)) {
-
-                textView.setText("ಪ್ರಶ್ನೆ");
-
+                textView.setText(isHardTrap ? "ಪ್ರಶ್ನೆ • 🔥 ಕಠಿಣ ಪ್ರಶ್ನೆ" : "ಪ್ರಶ್ನೆ");
                 textView3.setText("ಉತ್ತರ");
-
             } else if ("telugu".equalsIgnoreCase(this.str_language)) {
-
-                textView.setText("ప్రశ్న");
-
+                textView.setText(isHardTrap ? "ప్రశ్న • 🔥 కష్టమైన ప్రశ్న" : "ప్రశ్న");
                 textView3.setText("సమాధానం");
-
             } else if ("tamil".equalsIgnoreCase(this.str_language)) {
-
-                textView.setText("கேள்வி");
-
+                textView.setText(isHardTrap ? "கேள்வி • 🔥 கடின கேள்வி" : "கேள்வி");
                 textView3.setText("பதில்");
-
             } else {
-
-                textView.setText("Que");
-
+                textView.setText(isHardTrap ? "Que • 🔥 Exam Trap" : "Que");
                 textView3.setText("Ans");
-
             }
 
 

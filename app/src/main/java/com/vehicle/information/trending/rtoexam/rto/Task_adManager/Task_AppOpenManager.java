@@ -125,6 +125,7 @@ public class Task_AppOpenManager implements DefaultLifecycleObserver, Applicatio
     private static void logAd(String msg) {
 
         Log.d("FIREBASE_ADS", msg);
+        Task_AdLogRecorder.log("APP_OPEN_AD", msg);
 
     }
 
@@ -267,6 +268,12 @@ public class Task_AppOpenManager implements DefaultLifecycleObserver, Applicatio
      */
 
     public void fetchAd() {
+        if (myApplication == null || !myApplication.hasUiStarted()) {
+            Task_AdLogRecorder.incrementCounter(myApplication, "ad_bg_blocked");
+            logAd("🛡️ [APP_OPEN_AD] Blocked background ad request (no UI Activity started).");
+            return;
+        }
+        myApplication.ensureAdsInitialized();
 
         if (!Task_RemoteConfigManager.getInstance(myApplication).isAdsGloballyEnabled() ||
 
@@ -369,6 +376,7 @@ public class Task_AppOpenManager implements DefaultLifecycleObserver, Applicatio
 
 
         logAd("📡 [APP_OPEN_AD] >>> Requesting App Open Ad (ID: " + finalAdUnitId + ") <<<");
+        Task_AdLogRecorder.incrementCounter(myApplication, "ad_requests_ui");
 
 
 
@@ -1338,7 +1346,9 @@ public class Task_AppOpenManager implements DefaultLifecycleObserver, Applicatio
     @Override
 
     public void onActivityCreated(@NonNull Activity activity, Bundle savedInstanceState) {
-
+        if (myApplication != null) {
+            myApplication.ensureAdsInitialized();
+        }
     }
 
 

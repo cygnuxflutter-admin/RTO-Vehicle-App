@@ -18,6 +18,7 @@ import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigException;
 import com.google.firebase.remoteconfig.FirebaseRemoteConfigSettings;
 import com.vehicle.information.trending.rtoexam.rto.BuildConfig;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_FestivalIconManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
 
 import org.json.JSONObject;
@@ -42,11 +43,13 @@ public class Task_RemoteConfigManager {
     public static final String REMOTE_CONFIG_KEY_1ST = "app_ad_config_1st";
     public static final String REMOTE_CONFIG_KEY_2ND = "app_ad_config_2nd";
     public static final String REMOTE_CONFIG_KEY_3RD = "app_ad_config_3rd";
+    public static final String REMOTE_CONFIG_FESTIVAL_KEY = "app_festival_config";
 
     private static final String PREF_CACHED_JSON = "cached_remote_config_json";
     private static final String PREF_CACHED_JSON_TIER_1 = "cached_remote_config_json_1";
     private static final String PREF_CACHED_JSON_TIER_2 = "cached_remote_config_json_2";
     private static final String PREF_CACHED_JSON_TIER_3 = "cached_remote_config_json_3";
+    private static final String PREF_CACHED_FESTIVAL_JSON = "cached_festival_config_json";
 
     private static volatile Task_RemoteConfigManager instance;
     private final Context context;
@@ -171,6 +174,10 @@ public class Task_RemoteConfigManager {
         } else if (tier == 1 && (cachedJson == null || cachedJson.trim().isEmpty())) {
             parseAndApplyJson(getDefaultJson(), "APP_DEFAULTS (TIER 1)");
         }
+
+        // Re-evaluate cached festival icon config on startup (auto-restores default when expired)
+        String cachedFestivalJson = prefs.getString(PREF_CACHED_FESTIVAL_JSON, Task_FestivalIconManager.DEFAULT_CONFIG_JSON);
+        Task_FestivalIconManager.applyConfig(context, cachedFestivalJson);
     }
 
     private Task_RemoteConfigManager(Context context) {
@@ -212,6 +219,7 @@ public class Task_RemoteConfigManager {
             defaults.put(REMOTE_CONFIG_KEY, getDefaultJson());
             defaults.put(REMOTE_CONFIG_KEY_2ND, "");
             defaults.put(REMOTE_CONFIG_KEY_3RD, "");
+            defaults.put(REMOTE_CONFIG_FESTIVAL_KEY, Task_FestivalIconManager.DEFAULT_CONFIG_JSON);
             remoteConfig.setDefaultsAsync(defaults);
 
             // Register Real-Time Remote Config Listener
@@ -235,6 +243,8 @@ public class Task_RemoteConfigManager {
             });
 
             Log.d(TAG, "Firebase Remote Config initialized with default and live listener.");
+            // 4. Apply automatic festival launcher icon configuration (app_festival_config)
+            applyFestivalConfigFromRemoteConfig(remoteConfig);
         } catch (Exception e) {
             Log.e(TAG, "Error initializing Firebase Remote Config: " + e.getMessage());
         }
@@ -285,6 +295,8 @@ public class Task_RemoteConfigManager {
                             }
                         }
                     });
+            // 4. Apply automatic festival launcher icon configuration (app_festival_config)
+            applyFestivalConfigFromRemoteConfig(remoteConfig);
         } catch (Exception e) {
             Log.e(TAG, "❌ [REMOTE_CONFIG] Exception: " + e.getMessage());
             if (!isCompleted[0]) {
@@ -391,9 +403,29 @@ public class Task_RemoteConfigManager {
             } else {
                 Log.w(TAG, "⚠️ [TIER_DISPATCH] No valid JSON found for Tier " + tier + ", retaining current config.");
             }
+            // 4. Apply automatic festival launcher icon configuration (app_festival_config)
+            applyFestivalConfigFromRemoteConfig(remoteConfig);
         } catch (Exception e) {
             Log.e(TAG, "❌ [TIER_DISPATCH] Error applying tier config: " + e.getMessage(), e);
         }
+    }
+
+    private void applyFestivalConfigFromRemoteConfig(FirebaseRemoteConfig remoteConfig) {
+        if (remoteConfig == null) return;
+        String festivalJson = remoteConfig.getString(REMOTE_CONFIG_FESTIVAL_KEY);
+        String resolvedFestivalJson;
+        if (isValidJson(festivalJson)) {
+            resolvedFestivalJson = festivalJson;
+            prefs.edit().putString(PREF_CACHED_FESTIVAL_JSON, resolvedFestivalJson).apply();
+        } else {
+            String existingCached = prefs.getString(PREF_CACHED_FESTIVAL_JSON, "");
+            resolvedFestivalJson = isValidJson(existingCached)
+                    ? existingCached
+                    : Task_FestivalIconManager.DEFAULT_CONFIG_JSON;
+        }
+        com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AdLogRecorder.log("REMOTE_CONFIG",
+                "Festival config resolved (fromRC=" + isValidJson(festivalJson) + "): " + resolvedFestivalJson);
+        Task_FestivalIconManager.applyConfig(context, resolvedFestivalJson);
     }
 
 public synchronized void parseAndApplyJson(String jsonStr) {
@@ -796,7 +828,6 @@ public synchronized void parseAndApplyJson(String jsonStr) {
                     ", fallback=" + appOpenFallbackInterstitial +
                     ", timeout=" + splashTimeoutSeconds + "s" +
                     ", bannerGate=" + bannerGateEnabled + " (" + bannerGateTimeoutSeconds + "s)" + ", version=" + updateVersionName + " (code " + updateVersionCode + ")");
-
         } catch (Exception e) {
             Log.e(TAG, "❌ [REMOTE_CONFIG] Error parsing JSON: " + e.getMessage(), e);
         }

@@ -25,6 +25,10 @@ public class Task_ResultActivity extends AllBaseActivity {
     Button btnHome;
     Button btnViewResult;
     Button btnRetry;
+    Button btnPractice;
+    android.widget.LinearLayout cardResultSuggestion;
+    TextView tvSuggestionTitle;
+    TextView tvSuggestionDesc;
     ImageView ivSmiley;
     String str_language;
     TextView tvResult;
@@ -76,6 +80,10 @@ public class Task_ResultActivity extends AllBaseActivity {
         this.btnHome = findViewById(R.id.btnHome);
         this.btnViewResult = findViewById(R.id.btnViewResult);
         this.btnRetry = findViewById(R.id.btnRetry);
+        this.btnPractice = findViewById(R.id.btnPractice);
+        this.cardResultSuggestion = findViewById(R.id.card_result_suggestion);
+        this.tvSuggestionTitle = findViewById(R.id.tv_suggestion_title);
+        this.tvSuggestionDesc = findViewById(R.id.tv_suggestion_desc);
 
         Bundle extras = getIntent().getExtras();
         int score = 0;
@@ -190,43 +198,84 @@ public class Task_ResultActivity extends AllBaseActivity {
             Task_AnimationHelper.animateScoreCount(this.tvUserScore, score, 15, 800, 200);
         }
 
-        if (score >= 9) {
+        if (score >= 15) {
             if (this.str_language.equalsIgnoreCase("gujarati")) {
-                this.tvResult.setText("અભિનંદન, તમે પરીક્ષા પાસ કરી છે! 🎉");
+                this.tvResult.setText("અભિનંદન, તમે સંપૂર્ણ 15/15 સાથે પાસ થયા! 🎉");
             } else if (this.str_language.equalsIgnoreCase("hindi")) {
-                this.tvResult.setText("बधाई हो, आपने परीक्षा उत्तीर्ण कर ली है! 🎉");
+                this.tvResult.setText("बधाई हो, आप पूरे 15/15 अंकों के साथ पास हुए! 🎉");
             } else if (this.str_language.equalsIgnoreCase("marathi")) {
-                this.tvResult.setText("अभिनंदन, तुम्ही परीक्षा उत्तीर्ण झाला आहात! 🎉");
+                this.tvResult.setText("अभिनंदन, तुम्ही पूर्ण 15/15 गुणांसह पास झालात! 🎉");
             } else if (this.str_language.equalsIgnoreCase("kannada")) {
-                this.tvResult.setText("ಅಭಿನಂದನೆಗಳು, ನೀವು ಪರೀಕ್ಷೆಯಲ್ಲಿ ಉತ್ತೀರ್ಣರಾಗಿದ್ದೀರಿ! 🎉");
+                this.tvResult.setText("ಅಭಿನಂದನೆಗಳು, ನೀವು ಪೂರ್ಣ 15/15 ಅಂಕಗಳೊಂದಿಗೆ ಪಾಸ್ ಆಗಿದ್ದೀರಿ! 🎉");
             } else if (this.str_language.equalsIgnoreCase("telugu")) {
-                this.tvResult.setText("అభినందనలు, మీరు పరీక్షలో ఉత్తీర్ణులయ్యారు! 🎉");
+                this.tvResult.setText("అభినందనలు, మీరు పూర్తి 15/15 మార్కులతో పాస్ అయ్యారు! 🎉");
             } else if (this.str_language.equalsIgnoreCase("tamil")) {
-                this.tvResult.setText("வாழ்த்துகள், நீங்கள் தேர்வில் தேர்ச்சி பெற்றுவிட்டீர்கள்! 🎉");
+                this.tvResult.setText("வாழ்த்துகள், நீங்கள் முழு 15/15 மதிப்பெண்களுடன் தேர்ச்சி பெற்றீர்கள்! 🎉");
             } else {
-                this.tvResult.setText("Congratulations, You passed the exam! 🎉");
+                this.tvResult.setText("Congratulations, Perfect 15/15 Pass! 🎉");
             }
             this.ivSmiley.setImageResource(R.drawable.emojis_happy);
             this.tvResult.setTextColor(Color.parseColor("#16A34A"));
-
+            if (this.tvUserScore != null) this.tvUserScore.setTextColor(Color.parseColor("#16A34A"));
+        } else if (score >= 12) {
+            int missed = 15 - score;
+            if (this.str_language.equalsIgnoreCase("gujarati")) {
+                this.tvResult.setText("પાસ થયા, પણ " + missed + " ભૂલો જોખમી છે ⚠️");
+            } else if (this.str_language.equalsIgnoreCase("hindi")) {
+                this.tvResult.setText("पास हुए, लेकिन " + missed + " गलतियाँ खतरनाक हैं ⚠️");
+            } else if (this.str_language.equalsIgnoreCase("marathi")) {
+                this.tvResult.setText("पास झालात, पण " + missed + " चुका धोकादायक आहेत ⚠️");
+            } else if (this.str_language.equalsIgnoreCase("kannada")) {
+                this.tvResult.setText("ಪಾಸ್ ಆಗಿದ್ದೀರಿ, ಆದರೆ " + missed + " ತಪ್ಪುಗಳು ಅಪಾಯಕಾರಿ ⚠️");
+            } else if (this.str_language.equalsIgnoreCase("telugu")) {
+                this.tvResult.setText("పాసయ్యారు, కానీ " + missed + " తప్పులు ప్రమాదకరం ⚠️");
+            } else if (this.str_language.equalsIgnoreCase("tamil")) {
+                this.tvResult.setText("தேர்ச்சி, ஆனால் " + missed + " தவறுகள் ஆபத்தானவை ⚠️");
+            } else {
+                this.tvResult.setText("Passed, but " + missed + " mistakes are risky ⚠️");
+            }
+            this.ivSmiley.setImageResource(R.drawable.emojis_happy);
+            this.tvResult.setTextColor(Color.parseColor("#D97706"));
+            if (this.tvUserScore != null) this.tvUserScore.setTextColor(Color.parseColor("#D97706"));
+        } else if (score >= 9) {
+            // Borderline pass (9-11/15): explicitly trigger fear on the main card — NO happy celebration!
+            if (this.str_language.equalsIgnoreCase("gujarati")) {
+                this.tvResult.setText("⚠️ માંડ માંડ પાસ થયા છો! અસલી RTO માં ફેલ થવાનું જોખમ!");
+            } else if (this.str_language.equalsIgnoreCase("hindi")) {
+                this.tvResult.setText("⚠️ मुश्किल से पास हुए! असली RTO में फेल होने का खतरा!");
+            } else if (this.str_language.equalsIgnoreCase("marathi")) {
+                this.tvResult.setText("⚠️ कसेबसे पास झालात! खऱ्या RTO मध्ये नापास होण्याचा धोका!");
+            } else if (this.str_language.equalsIgnoreCase("kannada")) {
+                this.tvResult.setText("⚠️ ಅಂಚಿನಲ್ಲಿ ಪಾಸ್ ಆಗಿದ್ದೀರಿ! ನಿಜವಾದ RTO ನಲ್ಲಿ ಫೇಲ್ ಆಗುವ ಅಪಾಯ!");
+            } else if (this.str_language.equalsIgnoreCase("telugu")) {
+                this.tvResult.setText("⚠️ తృటిలో పాస్ అయ్యారు! అసలు RTOలో ఫెయిల్ అయ్యే ప్రమాదం!");
+            } else if (this.str_language.equalsIgnoreCase("tamil")) {
+                this.tvResult.setText("⚠️ மயிரிழையில் தேர்ச்சி! உண்மையான RTO-வில் தோல்வியடையும் அபாயம்!");
+            } else {
+                this.tvResult.setText("⚠️ Barely Passed! High Risk of Failing Real RTO!");
+            }
+            this.ivSmiley.setImageResource(R.drawable.emojis_sad);
+            this.tvResult.setTextColor(Color.parseColor("#EA580C"));
+            if (this.tvUserScore != null) this.tvUserScore.setTextColor(Color.parseColor("#EA580C"));
         } else {
             if (this.str_language.equalsIgnoreCase("gujarati")) {
-                this.tvResult.setText("દુઃખદ, તમે પરીક્ષા પાસ કરી શક્યા નથી");
+                this.tvResult.setText("❌ દુઃખદ, તમે પરીક્ષામાં ફેલ થયા છો!");
             } else if (this.str_language.equalsIgnoreCase("hindi")) {
-                this.tvResult.setText("दुःखद, आप परीक्षा पास नहीं कर सके");
+                this.tvResult.setText("❌ दुःखद, आप परीक्षा में फेल हो गए हैं!");
             } else if (this.str_language.equalsIgnoreCase("marathi")) {
-                this.tvResult.setText("खेदाची गोष्ट आहे, तुम्ही परीक्षा उत्तीर्ण होऊ शकला नाही");
+                this.tvResult.setText("❌ खेदाची गोष्ट, तुम्ही परीक्षेत नापास झाला आहात!");
             } else if (this.str_language.equalsIgnoreCase("kannada")) {
-                this.tvResult.setText("ಕ್ಷಮಿಸಿ, ನೀವು ಪರೀಕ್ಷೆಯಲ್ಲಿ ತೇರ್ಗಡೆಯಾಗಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ");
+                this.tvResult.setText("❌ ವಿಷಾದಕರ, ನೀವು ಪರೀಕ್ಷೆಯಲ್ಲಿ ಫೇಲ್ ಆಗಿದ್ದೀರಿ!");
             } else if (this.str_language.equalsIgnoreCase("telugu")) {
-                this.tvResult.setText("విచారకరం, మీరు పరీక్షలో ఉత్తీర్ణత సాధించలేకపోయారు");
+                this.tvResult.setText("❌ విచారకరం, మీరు పరీక్షలో ఫెయిల్ అయ్యారు!");
             } else if (this.str_language.equalsIgnoreCase("tamil")) {
-                this.tvResult.setText("வருந்துகிறோம், நீங்கள் தேர்வில் தேர்ச்சி பெறவில்லை");
+                this.tvResult.setText("❌ வருத்தம், நீங்கள் தேர்வில் தோல்வியடைந்துவிட்டீர்கள்!");
             } else {
-                this.tvResult.setText("You did not pass the exam");
+                this.tvResult.setText("❌ Failed! You did not pass the exam");
             }
             this.ivSmiley.setImageResource(R.drawable.emojis_sad);
             this.tvResult.setTextColor(Color.parseColor("#DC2626"));
+            if (this.tvUserScore != null) this.tvUserScore.setTextColor(Color.parseColor("#DC2626"));
         }
 
         if (this.ivSmiley != null) {
@@ -241,6 +290,7 @@ public class Task_ResultActivity extends AllBaseActivity {
 
         Task_AnimationHelper.applyTouchFeedback(this.btnHome);
         Task_AnimationHelper.applyTouchFeedback(this.btnViewResult);
+        setupSuggestionAndPracticeCard(score);
         if (this.btnRetry != null) {
             Task_AnimationHelper.applyTouchFeedback(this.btnRetry);
             this.btnRetry.setOnClickListener(view -> {
@@ -303,6 +353,272 @@ public class Task_ResultActivity extends AllBaseActivity {
             startActivity(homeIntent);
             finish();
         });
+    }
+
+    private void setupSuggestionAndPracticeCard(int score) {
+        if (this.cardResultSuggestion == null || this.btnPractice == null
+                || this.tvSuggestionTitle == null || this.tvSuggestionDesc == null) {
+            return;
+        }
+        final String lang = this.str_language == null
+                ? "english"
+                : this.str_language.toLowerCase(java.util.Locale.ROOT);
+        final int savedMistakes = com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_MistakesManager
+                .getMistakesCount(this, lang);
+        final int examWrong = Math.max(0, 15 - score);
+        final int actionableMistakes = Math.max(examWrong, savedMistakes);
+
+        String title;
+        String desc;
+        String btnText;
+        int bgColor;
+        int strokeColor;
+        int titleColor;
+        int btnBgColor;
+
+        if (score < 9) {
+            // High fear / urgency state on failure
+            bgColor = Color.parseColor("#FEF2F2");
+            strokeColor = Color.parseColor("#EF4444");
+            titleColor = Color.parseColor("#B91C1C");
+            btnBgColor = Color.parseColor("#DC2626");
+            title = getLocalizedUrgencyTitle(lang, "fail", score, actionableMistakes);
+            desc = getLocalizedUrgencyDesc(lang, "fail", score, examWrong, actionableMistakes);
+            btnText = getLocalizedPracticeButtonText(lang, true, actionableMistakes);
+        } else if (score <= 11) {
+            // Borderline pass fear warning (9-11 / 15)
+            bgColor = Color.parseColor("#FFF7ED");
+            strokeColor = Color.parseColor("#F97316");
+            titleColor = Color.parseColor("#C2410C");
+            btnBgColor = Color.parseColor("#EA580C");
+            title = getLocalizedUrgencyTitle(lang, "borderline", score, actionableMistakes);
+            desc = getLocalizedUrgencyDesc(lang, "borderline", score, examWrong, actionableMistakes);
+            btnText = getLocalizedPracticeButtonText(lang, true, actionableMistakes);
+        } else if (score < 15) {
+            // Good score, still warn about traps missed
+            bgColor = Color.parseColor("#FFFBEB");
+            strokeColor = Color.parseColor("#F59E0B");
+            titleColor = Color.parseColor("#B45309");
+            btnBgColor = Color.parseColor("#D97706");
+            title = getLocalizedUrgencyTitle(lang, "good", score, actionableMistakes);
+            desc = getLocalizedUrgencyDesc(lang, "good", score, examWrong, actionableMistakes);
+            btnText = getLocalizedPracticeButtonText(lang, savedMistakes > 0, actionableMistakes);
+        } else {
+            // Perfect 15/15: encourage staying sharp
+            bgColor = Color.parseColor("#ECFDF5");
+            strokeColor = Color.parseColor("#10B981");
+            titleColor = Color.parseColor("#047857");
+            btnBgColor = Color.parseColor("#1E40AF");
+            title = getLocalizedUrgencyTitle(lang, "perfect", score, savedMistakes);
+            desc = getLocalizedUrgencyDesc(lang, "perfect", score, 0, savedMistakes);
+            btnText = getLocalizedPracticeButtonText(lang, savedMistakes > 0, savedMistakes);
+        }
+
+        float density = getResources().getDisplayMetrics().density;
+        android.graphics.drawable.GradientDrawable cardBg = new android.graphics.drawable.GradientDrawable();
+        cardBg.setColor(bgColor);
+        cardBg.setCornerRadius(16f * density);
+        cardBg.setStroke((int) Math.max(1f, 1.5f * density), strokeColor);
+        this.cardResultSuggestion.setBackground(cardBg);
+
+        android.graphics.drawable.GradientDrawable btnBg = new android.graphics.drawable.GradientDrawable();
+        btnBg.setColor(btnBgColor);
+        btnBg.setCornerRadius(12f * density);
+        this.btnPractice.setBackground(btnBg);
+
+        this.tvSuggestionTitle.setTextColor(titleColor);
+        this.tvSuggestionTitle.setText(title);
+        this.tvSuggestionDesc.setText(desc);
+        this.btnPractice.setText(btnText);
+        this.cardResultSuggestion.setVisibility(View.VISIBLE);
+        this.btnPractice.setVisibility(View.VISIBLE);
+
+        Task_AnimationHelper.applyTouchFeedback(this.btnPractice);
+        this.btnPractice.setOnClickListener(v -> {
+            Task_AnimationHelper.performClickPunch(v);
+            openPracticeFromResult(lang, savedMistakes > 0);
+        });
+    }
+
+    private void openPracticeFromResult(String lang, boolean openMistakes) {
+        Intent intent = new Intent(Task_ResultActivity.this, Task_PracticeQuizActivity.class);
+        intent.putExtra("language", lang);
+        if (openMistakes) {
+            intent.putExtra("initial_filter", "mistakes");
+        } else {
+            intent.putExtra("initial_filter", "hard");
+        }
+        startActivity(intent);
+    }
+
+    private String getLocalizedUrgencyTitle(String lang, String tier, int score, int mistakes) {
+        switch (lang) {
+            case "gujarati":
+                switch (tier) {
+                    case "fail": return "⚠️ અસલી RTO પરીક્ષામાં ફેલ થવાનું મોટું જોખમ!";
+                    case "borderline": return "😰 માંડ માંડ પાસ (" + score + "/15) — અસલી RTO માં જોખમ!";
+                    case "good": return "⚡ સારો સ્કોર (" + score + "/15) — પણ આ ભૂલો જોખમી છે!";
+                    default: return "🏆 15/15 પરફેક્ટ સ્કોર — તૈયારી ચાલુ રાખો!";
+                }
+            case "hindi":
+                switch (tier) {
+                    case "fail": return "⚠️ असली RTO परीक्षा में फेल होने का बड़ा खतरा!";
+                    case "borderline": return "😰 मुश्किल से पास (" + score + "/15) — असली RTO में खतरा!";
+                    case "good": return "⚡ अच्छा स्कोर (" + score + "/15) — लेकिन ये गलतियाँ खतरनाक हैं!";
+                    default: return "🏆 15/15 परफेक्ट स्कोर — अभ्यास जारी रखें!";
+                }
+            case "marathi":
+                switch (tier) {
+                    case "fail": return "⚠️ खऱ्या RTO परीक्षेत नापास होण्याचा मोठा धोका!";
+                    case "borderline": return "😰 कसेबसे पास (" + score + "/15) — खऱ्या RTO मध्ये धोका!";
+                    case "good": return "⚡ चांगला स्कोअर (" + score + "/15) — पण या चुका धोकादायक आहेत!";
+                    default: return "🏆 15/15 परिपूर्ण स्कोअर — सराव सुरू ठेवा!";
+                }
+            case "kannada":
+                switch (tier) {
+                    case "fail": return "⚠️ ನಿಜವಾದ RTO ಪರೀಕ್ಷೆಯಲ್ಲಿ ಫೇಲ್ ಆಗುವ ಅಪಾಯ!";
+                    case "borderline": return "😰 ಅಂಚಿನಲ್ಲಿ ಪಾಸ್ (" + score + "/15) — ನಿಜವಾದ RTO ನಲ್ಲಿ ಅಪಾಯ!";
+                    case "good": return "⚡ ಉತ್ತಮ ಅಂಕ (" + score + "/15) — ಆದರೆ ಈ ತಪ್ಪುಗಳು ಅಪಾಯಕಾರಿ!";
+                    default: return "🏆 15/15 ಪೂರ್ಣ ಅಂಕ — ಅಭ್ಯಾಸ ಮುಂದುವರಿಸಿ!";
+                }
+            case "telugu":
+                switch (tier) {
+                    case "fail": return "⚠️ అసలు RTO పరీక్షలో ఫెయిల్ అయ్యే ప్రమాదం ఉంది!";
+                    case "borderline": return "😰 తృటిలో పాస్ (" + score + "/15) — అసలు RTOలో ప్రమాదం!";
+                    case "good": return "⚡ మంచి స్కోర్ (" + score + "/15) — కానీ ఈ తప్పులు ప్రమాదకరం!";
+                    default: return "🏆 15/15 పూర్తి స్కోర్ — ప్రాక్టీస్ కొనసాగించండి!";
+                }
+            case "tamil":
+                switch (tier) {
+                    case "fail": return "⚠️ உண்மையான RTO தேர்வில் தோல்வியடையும் அபாயம்!";
+                    case "borderline": return "😰 மயிரிழையில் தேர்ச்சி (" + score + "/15) — உண்மையான RTO-வில் அபாயம்!";
+                    case "good": return "⚡ நல்ல மதிப்பெண் (" + score + "/15) — ஆனால் இந்தத் தவறுகள் ஆபத்தானவை!";
+                    default: return "🏆 15/15 முழு மதிப்பெண் — பயிற்சியைத் தொடரவும்!";
+                }
+            default:
+                switch (tier) {
+                    case "fail": return "⚠️ High Risk of Failing Real RTO Test!";
+                    case "borderline": return "😰 Barely Passed (" + score + "/15) — Danger Zone for Real RTO!";
+                    case "good": return "⚡ Good Score (" + score + "/15) — Don't Risk Those Traps!";
+                    default: return "🏆 15/15 Top Score — Stay Sharp for Real RTO!";
+                }
+        }
+    }
+
+    private String getLocalizedUrgencyDesc(String lang, String tier, int score, int examWrong, int savedMistakes) {
+        switch (lang) {
+            case "gujarati":
+                switch (tier) {
+                    case "fail":
+                        return "તમારો સ્કોર " + score + "/15 છે (" + examWrong + " ખોટા જવાબ). અસલી RTO કોમ્પ્યુટર ટેસ્ટમાં ફેલ થવાથી ફી અને સમય બંને બગડે છે અને ફરી સ્લોટની રાહ જોવી પડે છે. હમણાં જ પ્રેક્ટિસ કરો!";
+                    case "borderline":
+                        return "તમે ફક્ત બોર્ડર પર પાસ થયા છો (" + examWrong + " ખોટા પડ્યા). અસલી RTO પરીક્ષામાં ટાઈમરના દબાણ વચ્ચે માત્ર 1 અઘરો પ્રશ્ન પણ તમને ફેલ કરાવી શકે છે! RTO જતા પહેલા ભૂલો સુધારો.";
+                    case "good":
+                        return "અસલી RTO ટેસ્ટમાં ફેરવીને પૂછેલા પ્રશ્નો મૂંઝવે છે. પરીક્ષાના દિવસે 100% પાસ થવા માટે તમારી " + examWrong + " ભૂલોની હમણાં જ પ્રેક્ટિસ કરી લો.";
+                    default:
+                        return "તમે બધા પ્રશ્નો સાચા પાડ્યા છે, પણ અસલી RTO ટાઈમર હેઠળ આત્મવિશ્વાસ જાળવી રાખવા નિયમિત પ્રેક્ટિસ કરતા રહો.";
+                }
+            case "hindi":
+                switch (tier) {
+                    case "fail":
+                        return "आपका स्कोर " + score + "/15 है (" + examWrong + " गलत जवाब)। असली RTO कंप्यूटर टेस्ट में फेल होने पर फीस और समय दोनों बर्बाद होते हैं और दोबारा स्लॉट का इंतजार करना पड़ता है। अभी अभ्यास करें!";
+                    case "borderline":
+                        return "आप सिर्फ बॉर्डर पर पास हुए हैं (" + examWrong + " सवाल गलत थे)। असली RTO परीक्षा के टाइमर दबाव में सिर्फ 1 ट्रिकी सवाल भी आपको फेल करा सकता है! RTO जाने से पहले गलतियाँ सुधारें।";
+                    case "good":
+                        return "असली RTO टेस्ट में घुमाकर पूछे गए सवाल अक्सर फंसा देते हैं। परीक्षा के दिन 100% पास होने के लिए अपनी " + examWrong + " गलतियों का अभी अभ्यास करें।";
+                    default:
+                        return "आपने सभी सवाल सही किए हैं, लेकिन असली RTO टाइमर में गलती से बचने के लिए नियमित अभ्यास जारी रखें।";
+                }
+            case "marathi":
+                switch (tier) {
+                    case "fail":
+                        return "तुमचा स्कोअर " + score + "/15 आहे (" + examWrong + " उत्तरे चुकली). खऱ्या RTO संगणक परीक्षेत नापास झाल्यास फी व वेळ वाया जातो आणि पुन्हा स्लॉटची वाट पहावी लागते. आताच सराव करा!";
+                    case "borderline":
+                        return "तुम्ही अगदी काठावर पास झाला आहात (" + examWrong + " उत्तरे चुकली). खऱ्या RTO परीक्षेत वेळेच्या दबावाखाली फक्त 1 अवघड प्रश्नही तुम्हाला नापास करू शकतो! RTO ला जाण्यापूर्वी चुका सुधारा.";
+                    case "good":
+                        return "खऱ्या RTO परीक्षेत फिरवून विचारलेले प्रश्न अनेकदा गोंधळात टाकतात. परीक्षेच्या दिवशी 100% पास होण्यासाठी तुमच्या " + examWrong + " चुकांचा आताच सराव करा.";
+                    default:
+                        return "तुम्ही सर्व उत्तरे बरोबर दिली आहेत, पण खऱ्या RTO वेळेच्या दबावाखाली अचूक राहण्यासाठी सराव सुरू ठेवा.";
+                }
+            case "kannada":
+                switch (tier) {
+                    case "fail":
+                        return "ನಿಮ್ಮ ಅಂಕ " + score + "/15 (" + examWrong + " ತಪ್ಪು ಉತ್ತರಗಳು). ನಿಜವಾದ RTO ಕಂಪ್ಯೂಟರ್ ಪರೀಕ್ಷೆಯಲ್ಲಿ ಫೇಲ್ ಆದರೆ ಶುಲ್ಕ ಮತ್ತು ಸಮಯ ವ್ಯರ್ಥವಾಗುತ್ತದೆ. ಈಗಲೇ ಅಭ್ಯಾಸ ಮಾಡಿ!";
+                    case "borderline":
+                        return "ನೀವು ಕೇವಲ ಗಡಿರೇಖೆಯಲ್ಲಿ ಪಾಸ್ ಆಗಿದ್ದೀರಿ (" + examWrong + " ತಪ್ಪುಗಳು). ನಿಜವಾದ RTO ಪರೀಕ್ಷೆಯ ಒತ್ತಡದಲ್ಲಿ ಕೇವಲ 1 ಟ್ರಿಕಿ ಪ್ರಶ್ನೆಯೂ ನಿಮ್ಮನ್ನು ಫೇಲ್ ಮಾಡಬಹುದು! ತಪ್ಪುಗಳನ್ನು ಈಗಲೇ ಸರಿಪಡಿಸಿ.";
+                    case "good":
+                        return "ನಿಜವಾದ RTO ಪರೀಕ್ಷೆಯಲ್ಲಿ ತಿರುಗಿಸಿ ಕೇಳುವ ಪ್ರಶ್ನೆಗಳು ಗೊಂದಲ ಉಂಟುಮಾಡಬಹುದು. 100% ಪಾಸ್ ಆಗಲು ನಿಮ್ಮ " + examWrong + " ತಪ್ಪುಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ.";
+                    default:
+                        return "ನೀವು ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳಿಗೆ ಸರಿಯಾಗಿ ಉತ್ತರಿಸಿದ್ದೀರಿ, ಆದರೆ ನಿಜವಾದ ಪರೀಕ್ಷೆಯಲ್ಲಿ ಚುರುಕಾಗಿರಲು ಅಭ್ಯಾಸ ಮುಂದುವರಿಸಿ.";
+                }
+            case "telugu":
+                switch (tier) {
+                    case "fail":
+                        return "మీ స్కోర్ " + score + "/15 (" + examWrong + " తప్పులు). అసలు RTO కంప్యూటర్ టెస్ట్‌లో ఫెయిల్ అయితే ఫీజు, సమయం వృథా అవుతాయి మరియు మళ్ళీ స్లాట్ కోసం వేచి ఉండాలి. ఇప్పుడే ప్రాక్టీస్ చేయండి!";
+                    case "borderline":
+                        return "మీరు కేవలం కనీస మార్కులతో పాస్ అయ్యారు (" + examWrong + " తప్పులు). అసలు RTO పరీక్ష ఒత్తిడిలో ఒక్క కష్టమైన ప్రశ్న కూడా మిమ్మల్ని ఫెయిల్ చేయగలదు! RTO కి వెళ్లే ముందు తప్పులు సరిదిద్దండి.";
+                    case "good":
+                        return "అసలు RTO పరీక్షలో తిప్పి అడిగే ప్రశ్నలు తికమక పెడతాయి. పరీక్ష రోజున 100% పాస్ కావడానికి మీ " + examWrong + " తప్పులను ప్రాక్టీస్ చేయండి.";
+                    default:
+                        return "మీరు అన్ని ప్రశ్నలకు సరైన సమాధానం ఇచ్చారు, కానీ అసలు RTO టైమర్‌లో తప్పులు జరగకుండా ప్రాక్టీస్ కొనసాగించండి.";
+                }
+            case "tamil":
+                switch (tier) {
+                    case "fail":
+                        return "உங்கள் மதிப்பெண் " + score + "/15 (" + examWrong + " தவறுகள்). உண்மையான RTO கணினி தேர்வில் தோல்வியடைந்தால் கட்டணமும் நேரமும் வீணாகும், மீண்டும் தேதி பெற காத்திருக்க வேண்டும். இப்போதே பயிற்சி செய்யுங்கள்!";
+                    case "borderline":
+                        return "நீங்கள் குறைந்தபட்ச மதிப்பெண்ணில் மட்டுமே தேர்ச்சி பெற்றுள்ளீர்கள் (" + examWrong + " தவறுகள்). உண்மையான RTO தேர்வு அழுத்தத்தில் ஒரே ஒரு கடினமான கேள்வி கூட உங்களை தோல்வியடையச் செய்யலாம்! இப்போதே சரிசெய்யுங்கள்.";
+                    case "good":
+                        return "உண்மையான RTO தேர்வில் சுற்றி வளைத்து கேட்கப்படும் கேள்விகள் குழப்பத்தை ஏற்படுத்தும். தேர்வு நாளில் 100% தேர்ச்சி பெற உங்கள் " + examWrong + " தவறுகளை பயிற்சி செய்யுங்கள்.";
+                    default:
+                        return "நீங்கள் அனைத்து கேள்விகளுக்கும் சரியாகப் பதிலளித்துள்ளீர்கள், ஆனால் உண்மையான தேர்வு நேர அழுத்தத்திலும் சிறப்பாக இருக்க தொடர்ந்து பயிற்சி செய்யுங்கள்.";
+                }
+            default:
+                switch (tier) {
+                    case "fail":
+                        return "You scored " + score + "/15 (" + examWrong + " wrong). Failing the real RTO computer test costs retest fees and days waiting for a new slot. Practice your weak questions before trying again!";
+                    case "borderline":
+                        return "You barely scraped by on the 9/15 mark (" + examWrong + " wrong). Under real RTO timer pressure, just 1 extra trap question can fail you. Fix your weak rules right now!";
+                    case "good":
+                        return "Real RTO computer tests twist common road rules in unexpected ways. Review your " + examWrong + " missed questions so you walk in 100% confident.";
+                    default:
+                        return "Clean sweep! Even top scorers keep practicing tricky wording so exam-day timer pressure never catches them off guard."
+                                + (savedMistakes > 0 ? " (" + savedMistakes + " past mistakes still saved to review.)" : "");
+                }
+        }
+    }
+
+    private String getLocalizedPracticeButtonText(String lang, boolean highlightMistakes, int count) {
+        switch (lang) {
+            case "gujarati":
+                return (highlightMistakes && count > 0)
+                        ? "🎯 તમારી " + count + " ભૂલોની પ્રેક્ટિસ કરો"
+                        : "📝 અઘરા પ્રશ્નોની પ્રેક્ટિસ કરો";
+            case "hindi":
+                return (highlightMistakes && count > 0)
+                        ? "🎯 अपनी " + count + " गलतियों का अभ्यास करें"
+                        : "📝 कठिन प्रश्नों का अभ्यास करें";
+            case "marathi":
+                return (highlightMistakes && count > 0)
+                        ? "🎯 तुमच्या " + count + " चुकांचा सराव करा"
+                        : "📝 अवघड प्रश्नांचा सराव करा";
+            case "kannada":
+                return (highlightMistakes && count > 0)
+                        ? "🎯 ನಿಮ್ಮ " + count + " ತಪ್ಪುಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ"
+                        : "📝 ಕಠಿಣ ಪ್ರಶ್ನೆಗಳನ್ನು ಅಭ್ಯಾಸ ಮಾಡಿ";
+            case "telugu":
+                return (highlightMistakes && count > 0)
+                        ? "🎯 మీ " + count + " తప్పులను ప్రాక్టీస్ చేయండి"
+                        : "📝 కష్టమైన ప్రశ్నలు ప్రాక్టీస్ చేయండి";
+            case "tamil":
+                return (highlightMistakes && count > 0)
+                        ? "🎯 உங்கள் " + count + " தவறுகளை பயிற்சி செய்யுங்கள்"
+                        : "📝 கடினமான கேள்விகளை பயிற்சி செய்யுங்கள்";
+            default:
+                return (highlightMistakes && count > 0)
+                        ? "🎯 Practice & Fix " + count + " Mistakes"
+                        : "📝 Practice Tricky Questions";
+        }
     }
 
     public void Next_ResultCardsActivity() {

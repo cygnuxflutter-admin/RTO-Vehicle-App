@@ -119,6 +119,20 @@
                 android:textSize="13sp" />
 
             <TextView
+                android:id="@+id/chip_hard"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_quiz_chip_default"
+                android:fontFamily="@font/task_roboto_bold"
+                android:gravity="center"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="🔥 અઘરા પ્રશ્નો (Hard)"
+                android:textColor="#DC2626"
+                android:textSize="13sp" />
+
+            <TextView
                 android:id="@+id/chip_signs"
                 android:layout_width="wrap_content"
                 android:layout_height="38dp"

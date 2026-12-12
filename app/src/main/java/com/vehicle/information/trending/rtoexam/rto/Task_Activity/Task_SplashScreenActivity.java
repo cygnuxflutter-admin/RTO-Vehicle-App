@@ -146,9 +146,10 @@ public class Task_SplashScreenActivity extends AllBaseActivity {
 
 
 
-        // Preload anticipation crash & tow animation in cache for instant display
-
-        com.airbnb.lottie.LottieCompositionFactory.fromRawRes(this, R.raw.task_anim_funny_crash);
+        // Preload anticipation animations & live fuel rates while splash displays
+        com.airbnb.lottie.LottieCompositionFactory.fromRawRes(this, R.raw.task_anim_speedometer);
+        com.airbnb.lottie.LottieCompositionFactory.fromRawRes(this, R.raw.ivv_car_detail_loading);
+        com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_FuelRateHelper.prefetchPinnedCities(this);
 
 
 

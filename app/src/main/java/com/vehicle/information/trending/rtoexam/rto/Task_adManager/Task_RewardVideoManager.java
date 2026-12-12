@@ -212,6 +212,8 @@ public class Task_RewardVideoManager {
         final Task_AnalyticsManager.AdRequestTracker tracker = Task_AnalyticsManager.getInstance(context)
                 .trackAdRequest(Task_AnalyticsManager.FORMAT_REWARDED, adUnitId, placement, screenName);
 
+        com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AdLogRecorder.incrementCounter(context, "ad_requests_ui");
+        com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AdLogRecorder.log(TAG, "📡 [REWARD_AD] Requesting Rewarded Ad for " + screenName);
         AdRequest adRequest = new AdRequest.Builder().build();
         RewardedAd.load(context, adUnitId, adRequest, new RewardedAdLoadCallback() {
             @Override

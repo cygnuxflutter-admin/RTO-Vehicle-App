@@ -20,9 +20,11 @@ import com.google.android.material.card.MaterialCardView;
 import com.vehicle.information.trending.rtoexam.rto.MyApplication;
 import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_DBHandler;
+import com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_HardQuestionsBank;
 import com.vehicle.information.trending.rtoexam.rto.Task_Extra.Task_QueConstructor;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_NativeAdUtil;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RemoteConfigManager;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AdaptiveDifficultyHelper;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnimationHelper;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_MistakesManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_NetworkUtils;
@@ -41,7 +43,7 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
     // Header & live counters
     private TextView tvTitle;
     private TextView tvCorrectCount, tvWrongCount;
-    private TextView chipAll, chipSigns, chipRules, chipMistakes;
+    private TextView chipAll, chipHard, chipSigns, chipRules, chipMistakes;
 
     // Question Card Views
     private NestedScrollView scrollQuestionContainer;
@@ -91,6 +93,8 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
         String langExtra = getIntent().getStringExtra("language");
         if (langExtra != null && !langExtra.trim().isEmpty()) {
             this.str_language = langExtra.toLowerCase().trim();
+            new com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass(this)
+                    .setDataType("user_selected_language", this.str_language);
         }
 
         signImages = Task_SymbolImageProvider.getImagesForLanguage(str_language);
@@ -105,6 +109,8 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
         String initialFilter = getIntent().getStringExtra("initial_filter");
         if ("mistakes".equalsIgnoreCase(initialFilter)) {
             applyFilter(3);
+        } else if ("hard".equalsIgnoreCase(initialFilter)) {
+            applyFilter(4);
         } else {
             applyFilter(0);
         }
@@ -121,6 +127,7 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
         tvWrongCount = findViewById(R.id.tv_wrong_count);
 
         chipAll = findViewById(R.id.chip_all);
+        chipHard = findViewById(R.id.chip_hard);
         chipSigns = findViewById(R.id.chip_signs);
         chipRules = findViewById(R.id.chip_rules);
         chipMistakes = findViewById(R.id.chip_mistakes);
@@ -201,6 +208,7 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
         if ("gujarati".equalsIgnoreCase(str_language)) {
             tvTitle.setText("RTO સરાવ ક્વિઝ (Practice)");
             chipAll.setText("બધા પ્રશ્નો (All)");
+            if (chipHard != null) chipHard.setText("🔥 અઘરા પ્રશ્નો (Hard)");
             chipSigns.setText("ટ્રાફિક સંકેતો (Signs)");
             chipRules.setText("નિયમો (Rules)");
             btnPrevQuestion.setText("⏴ અગાઉ");
@@ -211,6 +219,7 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
         } else if ("hindi".equalsIgnoreCase(str_language)) {
             tvTitle.setText("RTO अभ्यास क्विज़ (Practice)");
             chipAll.setText("सभी प्रश्न (All)");
+            if (chipHard != null) chipHard.setText("🔥 कठिन सवाल (Hard)");
             chipSigns.setText("सड़क संकेत (Signs)");
             chipRules.setText("नियम (Rules)");
             btnPrevQuestion.setText("⏴ पिछला");
@@ -221,6 +230,7 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
         } else if ("marathi".equalsIgnoreCase(str_language)) {
             tvTitle.setText("RTO सराव प्रश्नमंजुषा (Practice)");
             chipAll.setText("सर्व प्रश्न (All)");
+            if (chipHard != null) chipHard.setText("🔥 अवघड प्रश्न (Hard)");
             chipSigns.setText("वाहतूक चिन्हे (Signs)");
             chipRules.setText("नियम (Rules)");
             btnPrevQuestion.setText("⏴ मागे");
@@ -231,6 +241,7 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
         } else if ("kannada".equalsIgnoreCase(str_language)) {
             tvTitle.setText("RTO ಅಭ್ಯಾಸ ರಸಪ್ರಶ್ನೆ (Practice)");
             chipAll.setText("ಎಲ್ಲಾ ಪ್ರಶ್ನೆಗಳು (All)");
+            if (chipHard != null) chipHard.setText("🔥 ಕಠಿಣ ಪ್ರಶ್ನೆಗಳು (Hard)");
             chipSigns.setText("ಸಂಚಾರ ಚಿಹ್ನೆಗಳು (Signs)");
             chipRules.setText("ನಿಯಮಗಳು (Rules)");
             btnPrevQuestion.setText("⏴ ಹಿಂದಿನ");
@@ -241,6 +252,7 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
         } else if ("telugu".equalsIgnoreCase(str_language)) {
             tvTitle.setText("RTO అభ్యాస క్విజ్ (Practice)");
             chipAll.setText("అన్ని ప్రశ్నలు (All)");
+            if (chipHard != null) chipHard.setText("🔥 కష్టమైన ప్రశ్నలు (Hard)");
             chipSigns.setText("ట్రాఫిక్ చిహ్నాలు (Signs)");
             chipRules.setText("నియమాలు (Rules)");
             btnPrevQuestion.setText("⏴ వెనుకకు");
@@ -251,6 +263,7 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
         } else if ("tamil".equalsIgnoreCase(str_language)) {
             tvTitle.setText("RTO பயிற்சி வினாடி வினா (Practice)");
             chipAll.setText("அனைத்து கேள்விகள் (All)");
+            if (chipHard != null) chipHard.setText("🔥 கடின கேள்விகள் (Hard)");
             chipSigns.setText("போக்குவரத்து சின்னங்கள் (Signs)");
             chipRules.setText("விதிகள் (Rules)");
             btnPrevQuestion.setText("⏴ முந்தைய");
@@ -261,6 +274,7 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
         } else {
             tvTitle.setText("RTO Practice Quiz (No Timer)");
             chipAll.setText("All Questions");
+            if (chipHard != null) chipHard.setText("🔥 Hard Traps");
             chipSigns.setText("Traffic Signs");
             chipRules.setText("Traffic Rules");
             btnPrevQuestion.setText("⏴ Previous");
@@ -293,15 +307,27 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
 
     private void loadQuestionsFromDb() {
         Task_DBHandler handler = new Task_DBHandler(this);
+        Task_HardQuestionsBank.ensureHardQuestionsLoaded(handler, str_language);
         List<Task_QueConstructor> list = handler.getAllQuestions2();
         masterQuestions.clear();
         if (list != null && !list.isEmpty()) {
-            masterQuestions.addAll(list);
+            List<Task_QueConstructor> hardFirst = new ArrayList<>();
+            List<Task_QueConstructor> standard = new ArrayList<>();
+            for (Task_QueConstructor q : list) {
+                if (Task_AdaptiveDifficultyHelper.isHardQuestion(q)) {
+                    hardFirst.add(q);
+                } else {
+                    standard.add(q);
+                }
+            }
+            masterQuestions.addAll(hardFirst);
+            masterQuestions.addAll(standard);
         }
     }
 
     private void setupFilterChips() {
         chipAll.setOnClickListener(v -> applyFilter(0));
+        if (chipHard != null) chipHard.setOnClickListener(v -> applyFilter(4));
         chipSigns.setOnClickListener(v -> applyFilter(1));
         chipRules.setOnClickListener(v -> applyFilter(2));
         chipMistakes.setOnClickListener(v -> applyFilter(3));
@@ -324,6 +350,12 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
         } else if (filterIndex == 2) {
             for (Task_QueConstructor q : masterQuestions) {
                 if (!"photo".equalsIgnoreCase(q.getPhoto())) {
+                    filteredQuestions.add(q);
+                }
+            }
+        } else if (filterIndex == 4) {
+            for (Task_QueConstructor q : masterQuestions) {
+                if (Task_AdaptiveDifficultyHelper.isHardQuestion(q)) {
                     filteredQuestions.add(q);
                 }
             }
@@ -351,6 +383,7 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
 
     private void updateChipStyles() {
         resetChip(chipAll, "All");
+        resetChip(chipHard, "Hard");
         resetChip(chipSigns, "Signs");
         resetChip(chipRules, "Rules");
         resetChip(chipMistakes, "Mistakes");
@@ -361,6 +394,10 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
             chipAll.setBackgroundResource(R.drawable.bg_quiz_chip_selected_blue);
             chipAll.setTextColor(Color.parseColor("#1E40AF"));
             chipAll.setPadding(hPad, 0, hPad, 0);
+        } else if (activeFilter == 4 && chipHard != null) {
+            chipHard.setBackgroundResource(R.drawable.bg_quiz_chip_mistakes_selected);
+            chipHard.setTextColor(Color.parseColor("#B91C1C"));
+            chipHard.setPadding(hPad, 0, hPad, 0);
         } else if (activeFilter == 1) {
             chipSigns.setBackgroundResource(R.drawable.bg_quiz_chip_selected_amber);
             chipSigns.setTextColor(Color.parseColor("#D97706"));
@@ -379,7 +416,7 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
     private void resetChip(TextView chip, String type) {
         if (chip == null) return;
         int hPad = (int) (16 * getResources().getDisplayMetrics().density);
-        if ("Mistakes".equals(type)) {
+        if ("Mistakes".equals(type) || "Hard".equals(type)) {
             chip.setBackgroundResource(R.drawable.bg_quiz_chip_mistakes_default);
             chip.setTextColor(Color.parseColor("#DC2626"));
         } else {
@@ -414,6 +451,11 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
             } else {
                 cvImageWrapper.setVisibility(View.GONE);
             }
+        } else if (Task_AdaptiveDifficultyHelper.isHardQuestion(q)) {
+            tvQuestionTag.setText(getHardTagLabel());
+            tvQuestionTag.setBackgroundColor(Color.parseColor("#FEF2F2"));
+            tvQuestionTag.setTextColor(Color.parseColor("#DC2626"));
+            cvImageWrapper.setVisibility(View.GONE);
         } else {
             tvQuestionTag.setText(getRuleTagLabel());
             tvQuestionTag.setBackgroundColor(Color.parseColor("#F1F5F9"));
@@ -443,11 +485,14 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
         boolean isLast = (currentIndex == totalQuestions - 1);
         btnNextQuestion.setText(isLast ? getFinishButtonLabel() : getNextButtonLabel());
 
-        // Check if question was already answered previously
+        // Check if question was already answered previously in this session
         Integer previousAnswer = answeredMap.get(q.getId());
         if (previousAnswer != null) {
             applyAnswerVisuals(q, previousAnswer, false);
         } else {
+            if (activeFilter == 3) {
+                applyMistakeReviewVisuals(q);
+            }
             llOption1.setOnClickListener(v -> handleOptionSelection(q, 1));
             llOption2.setOnClickListener(v -> handleOptionSelection(q, 2));
             llOption3.setOnClickListener(v -> handleOptionSelection(q, 3));
@@ -476,11 +521,58 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
             wrongScore++;
             tvWrongCount.setText("✗ " + wrongScore);
             Task_AnimationHelper.animatePop(tvWrongCount);
-            Task_MistakesManager.recordMistake(this, str_language, q.getId());
+            Task_MistakesManager.recordMistake(this, str_language, q.getId(), selectedOpt);
         }
 
         updateMistakeChipCount();
         applyAnswerVisuals(q, selectedOpt, true);
+    }
+
+    private int getCorrectOptionIndex(Task_QueConstructor q) {
+        String ans = q.getAnswer() != null ? q.getAnswer().trim() : "";
+        if (q.getOption2() != null && ans.equals(q.getOption2().trim())) {
+            return 2;
+        }
+        if (q.getOption3() != null && ans.equals(q.getOption3().trim())) {
+            return 3;
+        }
+        return 1;
+    }
+
+    private void applyMistakeReviewVisuals(Task_QueConstructor q) {
+        int correctOpt = getCorrectOptionIndex(q);
+        int wrongOpt = Task_MistakesManager.getMistakeWrongOption(this, str_language, q.getId());
+
+        // Highlight right option in green
+        highlightOptionByIndex(correctOpt, true);
+
+        // Highlight the wrong option chosen earlier in red (if available and distinct from correct)
+        if (wrongOpt >= 1 && wrongOpt <= 3 && wrongOpt != correctOpt) {
+            highlightOptionByIndex(wrongOpt, false);
+        } else {
+            wrongOpt = 0;
+        }
+
+        if (ivStatusIcon != null) {
+            ivStatusIcon.setVisibility(View.VISIBLE);
+            ivStatusIcon.setImageResource(R.drawable.ic_close);
+            ivStatusIcon.setColorFilter(Color.parseColor("#DC2626"));
+        }
+
+        llFeedback.setVisibility(View.VISIBLE);
+        llFeedback.setBackgroundResource(R.drawable.bg_practice_option_wrong);
+        tvFeedbackText.setTextColor(Color.parseColor("#DC2626"));
+        tvFeedbackText.setText(getMistakeReviewFeedbackText(wrongOpt, correctOpt));
+    }
+
+    private void highlightOptionByIndex(int optIndex, boolean isCorrect) {
+        if (optIndex == 1) {
+            setOptionState(llOption1, tvOptionBadge1, tvOption1, ivOptionIcon1, isCorrect);
+        } else if (optIndex == 2) {
+            setOptionState(llOption2, tvOptionBadge2, tvOption2, ivOptionIcon2, isCorrect);
+        } else if (optIndex == 3) {
+            setOptionState(llOption3, tvOptionBadge3, tvOption3, ivOptionIcon3, isCorrect);
+        }
     }
 
     private void applyAnswerVisuals(Task_QueConstructor q, int selectedOpt, boolean animate) {
@@ -488,33 +580,26 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
         llOption2.setOnClickListener(null);
         llOption3.setOnClickListener(null);
 
-        int correctOpt = 1;
-        if (q.getAnswer().trim().equals(q.getOption2().trim())) {
-            correctOpt = 2;
-        } else if (q.getAnswer().trim().equals(q.getOption3().trim())) {
-            correctOpt = 3;
-        }
-
+        int correctOpt = getCorrectOptionIndex(q);
         boolean isCorrect = (selectedOpt == correctOpt);
 
+        // Reset all options first so previous mistake-review colors don't linger
+        resetOptionStyle(llOption1, tvOptionBadge1, tvOption1, ivOptionIcon1, "A");
+        resetOptionStyle(llOption2, tvOptionBadge2, tvOption2, ivOptionIcon2, "B");
+        resetOptionStyle(llOption3, tvOptionBadge3, tvOption3, ivOptionIcon3, "C");
+
         // Highlight selected option
-        if (selectedOpt == 1) {
-            setOptionState(llOption1, tvOptionBadge1, tvOption1, ivOptionIcon1, isCorrect);
-        } else if (selectedOpt == 2) {
-            setOptionState(llOption2, tvOptionBadge2, tvOption2, ivOptionIcon2, isCorrect);
-        } else {
-            setOptionState(llOption3, tvOptionBadge3, tvOption3, ivOptionIcon3, isCorrect);
-        }
+        highlightOptionByIndex(selectedOpt, isCorrect);
 
         // If selected option was wrong, highlight the correct one in green
         if (!isCorrect) {
-            if (correctOpt == 1) {
-                setOptionState(llOption1, tvOptionBadge1, tvOption1, ivOptionIcon1, true);
-            } else if (correctOpt == 2) {
-                setOptionState(llOption2, tvOptionBadge2, tvOption2, ivOptionIcon2, true);
-            } else {
-                setOptionState(llOption3, tvOptionBadge3, tvOption3, ivOptionIcon3, true);
-            }
+            highlightOptionByIndex(correctOpt, true);
+        }
+
+        if (ivStatusIcon != null) {
+            ivStatusIcon.setVisibility(View.VISIBLE);
+            ivStatusIcon.setImageResource(isCorrect ? R.drawable.ic_exam_pass : R.drawable.ic_close);
+            ivStatusIcon.setColorFilter(Color.parseColor(isCorrect ? "#16A34A" : "#DC2626"));
         }
 
         // Feedback Banner
@@ -648,6 +733,16 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
         return "✓ Excellent! Correct Answer.";
     }
 
+    private String getHardTagLabel() {
+        if ("gujarati".equalsIgnoreCase(str_language)) return "🔥 અઘરો પ્રશ્ન";
+        if ("hindi".equalsIgnoreCase(str_language)) return "🔥 कठिन सवाल";
+        if ("marathi".equalsIgnoreCase(str_language)) return "🔥 अवघड प्रश्न";
+        if ("kannada".equalsIgnoreCase(str_language)) return "🔥 ಕಠಿಣ ಪ್ರಶ್ನೆ";
+        if ("telugu".equalsIgnoreCase(str_language)) return "🔥 కష్టమైన ప్రశ్న";
+        if ("tamil".equalsIgnoreCase(str_language)) return "🔥 கடின கேள்வி";
+        return "🔥 Exam Trap";
+    }
+
     private String getWrongFeedbackText() {
         if ("gujarati".equalsIgnoreCase(str_language)) return "✗ ખોટો જવાબ! સાચો જવાબ લીલા રંગમાં દર્શાવેલ છે.";
         if ("hindi".equalsIgnoreCase(str_language)) return "✗ गलत उत्तर! सही उत्तर हरे रंग में हाइलाइट है।";
@@ -656,6 +751,51 @@ public class Task_PracticeQuizActivity extends AllBaseActivity {
         if ("telugu".equalsIgnoreCase(str_language)) return "✗ తప్పు సమాధానం! సరైన సమాధానం ఆకుపచ్చ రంగులో చూపబడింది.";
         if ("tamil".equalsIgnoreCase(str_language)) return "✗ தவறான பதில்! சரியான பதில் பச்சை நிறத்தில் காட்டப்பட்டுள்ளது.";
         return "✗ Incorrect! The correct answer is highlighted in green.";
+    }
+
+    private String getMistakeReviewFeedbackText(int wrongOpt, int correctOpt) {
+        String wrongLetter = wrongOpt == 1 ? "A" : wrongOpt == 2 ? "B" : wrongOpt == 3 ? "C" : "";
+        String rightLetter = correctOpt == 1 ? "A" : correctOpt == 2 ? "B" : "C";
+        if ("gujarati".equalsIgnoreCase(str_language)) {
+            if (!wrongLetter.isEmpty()) {
+                return "✗ તમે વિકલ્પ " + wrongLetter + " ખોટો પસંદ કર્યો હતો • સાચો જવાબ: " + rightLetter + " (લીલા રંગમાં)";
+            }
+            return "✗ અગાઉ ખોટો જવાબ • સાચો જવાબ: " + rightLetter + " (લીલા રંગમાં)";
+        }
+        if ("hindi".equalsIgnoreCase(str_language)) {
+            if (!wrongLetter.isEmpty()) {
+                return "✗ आपने विकल्प " + wrongLetter + " गलत चुना था • सही उत्तर: " + rightLetter + " (हरे रंग में)";
+            }
+            return "✗ पिछला गलत उत्तर • सही उत्तर: " + rightLetter + " (हरे रंग में)";
+        }
+        if ("marathi".equalsIgnoreCase(str_language)) {
+            if (!wrongLetter.isEmpty()) {
+                return "✗ तुम्ही पर्याय " + wrongLetter + " चुकीचा निवडला होता • अचूक उत्तर: " + rightLetter;
+            }
+            return "✗ मागील चुकीचे उत्तर • अचूक उत्तर: " + rightLetter;
+        }
+        if ("kannada".equalsIgnoreCase(str_language)) {
+            if (!wrongLetter.isEmpty()) {
+                return "✗ ನೀವು ಆಯ್ಕೆ " + wrongLetter + " ತಪ್ಪಾಗಿ ಆರಿಸಿದ್ದೀರಿ • ಸರಿ ಉತ್ತರ: " + rightLetter;
+            }
+            return "✗ ಹಿಂದಿನ ತಪ್ಪಾದ ಉತ್ತರ • ಸರಿ ಉತ್ತರ: " + rightLetter;
+        }
+        if ("telugu".equalsIgnoreCase(str_language)) {
+            if (!wrongLetter.isEmpty()) {
+                return "✗ మీరు ఎంపిక " + wrongLetter + " తప్పుగా ఎంచుకున్నారు • సరైన సమాధానం: " + rightLetter;
+            }
+            return "✗ మునుపటి తప్పు సమాధానం • సరైన సమాధానం: " + rightLetter;
+        }
+        if ("tamil".equalsIgnoreCase(str_language)) {
+            if (!wrongLetter.isEmpty()) {
+                return "✗ நீங்கள் விருப்பம் " + wrongLetter + " தவறாக தேர்ந்தெடுத்தீர்கள் • சரியான பதில்: " + rightLetter;
+            }
+            return "✗ முந்தைய தவறான பதில் • சரியான பதில்: " + rightLetter;
+        }
+        if (!wrongLetter.isEmpty()) {
+            return "✗ You chose Option " + wrongLetter + " (Wrong) • Correct: Option " + rightLetter + " (Green)";
+        }
+        return "✗ Answered wrong earlier • Correct Answer: Option " + rightLetter + " (Green)";
     }
 
     private String getCongratulationsText() {

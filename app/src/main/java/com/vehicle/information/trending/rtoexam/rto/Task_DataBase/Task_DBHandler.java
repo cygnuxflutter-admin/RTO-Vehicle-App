@@ -44,6 +44,23 @@ public class Task_DBHandler extends SQLiteOpenHelper {
         return this.db.rawQuery("Select * From QuesImg", null).getCount();
     }
 
+    public boolean hasQuestionId(int id) {
+        if (this.db == null || !this.db.isOpen()) {
+            this.db = getWritableDatabase();
+        }
+        Cursor cursor = null;
+        try {
+            cursor = this.db.rawQuery("SELECT 1 FROM QuesImg WHERE id = ? LIMIT 1", new String[]{String.valueOf(id)});
+            return cursor != null && cursor.moveToFirst();
+        } catch (Exception e) {
+            return false;
+        } finally {
+            if (cursor != null) {
+                cursor.close();
+            }
+        }
+    }
+
     public static String fixMojibake(String input) {
         if (input == null || (!input.contains("\u00e0") && !input.contains("à"))) {
             return input;

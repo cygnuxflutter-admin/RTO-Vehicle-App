@@ -2,6 +2,7 @@ package com.vehicle.information.trending.rtoexam.rto.Task_Activity;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
+import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.content.Intent;
@@ -11,13 +12,13 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+import android.view.animation.AccelerateDecelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.LinearInterpolator;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-
-import androidx.core.content.ContextCompat;
 
 import com.airbnb.lottie.LottieAnimationView;
 import com.vehicle.information.trending.rtoexam.rto.MyApplication;
@@ -33,6 +34,8 @@ public class Task_AnticipationActivity extends AllBaseActivity {
 
     public static final String EXTRA_REG_NO = "EXTRA_REG_NO";
 
+    private static final float SPEEDO_MAX_FRACTION = 0.66f;
+
     private String mode = MODE_STARTUP;
     private String regNo = "";
 
@@ -42,12 +45,20 @@ public class Task_AnticipationActivity extends AllBaseActivity {
     private TextView tvServerTitle;
     private TextView tvVehicleRegBadge;
 
-    // Animation & Progress
-    private LottieAnimationView lottieCrashTow;
+    // Cockpit Stage Views
+    private LottieAnimationView lottieSpeedometer;
+    private LottieAnimationView lottieStageCar;
+    private TextView tvSpeedReadout;
+    private View dotSigRed, dotSigAmber, dotSigGreen;
+    private View viewStageRadar;
+    private View viewLaserScanner;
+    private View viewSpeedTrail;
+    private View viewRoadDash1, viewRoadDash2;
+    private View rlAsphaltStrip;
+
+    // Progress & Milestones
     private TextView tvProgressPercent;
     private ProgressBar progressBarAnticipation;
-
-    // Status & Milestones
     private TextView tvSyncStatus, tvSyncSubstatus;
     private TextView pillStep0, pillStep50, pillStep100;
     private RelativeLayout nativeAdContainer;
@@ -55,9 +66,15 @@ public class Task_AnticipationActivity extends AllBaseActivity {
     // Animators
     private ValueAnimator progressAnimator;
     private ObjectAnimator onlineDotAnim;
+    private AnimatorSet radarPulseSet;
+    private ObjectAnimator laserScanAnim;
+    private ObjectAnimator trailPulseAnim;
+    private ValueAnimator roadScrollAnim;
 
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private boolean isNavigated = false;
     private int lastPhase = -1;
+    private int lastSignalState = -1;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -76,21 +93,23 @@ public class Task_AnticipationActivity extends AllBaseActivity {
         initViews();
         setupModeDetails();
         startOnlineDotAnimation();
+        startCockpitAnimations();
+        com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_FuelRateHelper.prefetchPinnedCities(this);
         loadNativeAd();
 
-        if (lottieCrashTow != null) {
-            if (lottieCrashTow.getComposition() != null) {
-                lottieCrashTow.setProgress(0f);
+        if (lottieSpeedometer != null) {
+            if (lottieSpeedometer.getComposition() != null) {
+                lottieSpeedometer.setProgress(0f);
                 startProgressTimerLoader();
             } else {
-                lottieCrashTow.addLottieOnCompositionLoadedListener(composition -> {
-                    lottieCrashTow.setProgress(0f);
+                lottieSpeedometer.addLottieOnCompositionLoadedListener(composition -> {
+                    lottieSpeedometer.setProgress(0f);
                     if (progressAnimator == null || !progressAnimator.isStarted()) {
                         startProgressTimerLoader();
                     }
                 });
                 // Fallback timer in case listener callback is delayed on slower devices
-                new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                mainHandler.postDelayed(() -> {
                     if (!isFinishing() && !isDestroyed() && (progressAnimator == null || !progressAnimator.isStarted())) {
                         startProgressTimerLoader();
                     }
@@ -107,7 +126,19 @@ public class Task_AnticipationActivity extends AllBaseActivity {
         tvServerTitle = findViewById(R.id.tv_server_title);
         tvVehicleRegBadge = findViewById(R.id.tv_vehicle_reg_badge);
 
-        lottieCrashTow = findViewById(R.id.lottie_crash_tow);
+        lottieSpeedometer = findViewById(R.id.lottie_speedometer);
+        lottieStageCar = findViewById(R.id.lottie_stage_car);
+        tvSpeedReadout = findViewById(R.id.tv_speed_readout);
+        dotSigRed = findViewById(R.id.dot_sig_red);
+        dotSigAmber = findViewById(R.id.dot_sig_amber);
+        dotSigGreen = findViewById(R.id.dot_sig_green);
+        viewStageRadar = findViewById(R.id.view_stage_radar);
+        viewLaserScanner = findViewById(R.id.view_laser_scanner);
+        viewSpeedTrail = findViewById(R.id.view_speed_trail);
+        viewRoadDash1 = findViewById(R.id.view_road_dash_1);
+        viewRoadDash2 = findViewById(R.id.view_road_dash_2);
+        rlAsphaltStrip = findViewById(R.id.rl_asphalt_strip);
+
         tvProgressPercent = findViewById(R.id.tv_progress_percent);
         progressBarAnticipation = findViewById(R.id.progress_bar_anticipation);
 
@@ -159,6 +190,60 @@ public class Task_AnticipationActivity extends AllBaseActivity {
         onlineDotAnim.start();
     }
 
+    private void startCockpitAnimations() {
+        if (viewStageRadar != null) {
+            ObjectAnimator sx = ObjectAnimator.ofFloat(viewStageRadar, "scaleX", 0.78f, 1.32f);
+            ObjectAnimator sy = ObjectAnimator.ofFloat(viewStageRadar, "scaleY", 0.78f, 1.32f);
+            ObjectAnimator alpha = ObjectAnimator.ofFloat(viewStageRadar, "alpha", 0.75f, 0.0f);
+            for (ObjectAnimator a : new ObjectAnimator[]{sx, sy, alpha}) {
+                a.setDuration(1500);
+                a.setRepeatCount(ValueAnimator.INFINITE);
+                a.setRepeatMode(ValueAnimator.RESTART);
+                a.setInterpolator(new DecelerateInterpolator());
+            }
+            radarPulseSet = new AnimatorSet();
+            radarPulseSet.playTogether(sx, sy, alpha);
+            radarPulseSet.start();
+        }
+
+        if (viewLaserScanner != null) {
+            laserScanAnim = ObjectAnimator.ofFloat(viewLaserScanner, "translationY", 0f, 54f, 0f);
+            laserScanAnim.setDuration(1350);
+            laserScanAnim.setRepeatCount(ValueAnimator.INFINITE);
+            laserScanAnim.setRepeatMode(ValueAnimator.RESTART);
+            laserScanAnim.setInterpolator(new AccelerateDecelerateInterpolator());
+            laserScanAnim.start();
+        }
+
+        if (viewSpeedTrail != null) {
+            trailPulseAnim = ObjectAnimator.ofFloat(viewSpeedTrail, "scaleX", 0.92f, 1.06f, 0.92f);
+            trailPulseAnim.setDuration(750);
+            trailPulseAnim.setRepeatCount(ValueAnimator.INFINITE);
+            trailPulseAnim.setRepeatMode(ValueAnimator.RESTART);
+            trailPulseAnim.start();
+        }
+
+        if (rlAsphaltStrip != null && viewRoadDash1 != null && viewRoadDash2 != null) {
+            rlAsphaltStrip.post(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                int width = rlAsphaltStrip.getWidth();
+                if (width <= 0) return;
+                viewRoadDash2.setTranslationX(width);
+                roadScrollAnim = ValueAnimator.ofFloat(0f, -width);
+                roadScrollAnim.setDuration(900);
+                roadScrollAnim.setRepeatCount(ValueAnimator.INFINITE);
+                roadScrollAnim.setRepeatMode(ValueAnimator.RESTART);
+                roadScrollAnim.setInterpolator(new LinearInterpolator());
+                roadScrollAnim.addUpdateListener(anim -> {
+                    float x = (float) anim.getAnimatedValue();
+                    viewRoadDash1.setTranslationX(x);
+                    viewRoadDash2.setTranslationX(x + width);
+                });
+                roadScrollAnim.start();
+            });
+        }
+    }
+
     private void loadNativeAd() {
         if (nativeAdContainer != null) {
             Task_PreferenceClass pref = new Task_PreferenceClass(this);
@@ -173,7 +258,7 @@ public class Task_AnticipationActivity extends AllBaseActivity {
     private void startProgressTimerLoader() {
         updateProgress(0, 0f);
 
-        // 5300ms smoothly drives the Lottie animation and progress bar from 0.0f to 1.0f in exact lockstep
+        // 5300ms smoothly drives the Speedometer Lottie and progress bar from 0% to 100%
         progressAnimator = ValueAnimator.ofFloat(0f, 1f);
         progressAnimator.setDuration(5300);
         progressAnimator.setInterpolator(new LinearInterpolator());
@@ -203,28 +288,53 @@ public class Task_AnticipationActivity extends AllBaseActivity {
         if (progressBarAnticipation != null) {
             progressBarAnticipation.setProgress(progress);
         }
-        if (lottieCrashTow != null) {
-            lottieCrashTow.setProgress(frac);
+        if (lottieSpeedometer != null) {
+            lottieSpeedometer.setProgress(Math.min(SPEEDO_MAX_FRACTION, frac * SPEEDO_MAX_FRACTION));
         }
+        if (lottieStageCar != null) {
+            lottieStageCar.setSpeed(1.1f + frac * 0.9f);
+        }
+        if (tvSpeedReadout != null) {
+            int speedKmh = Math.round(frac * 120f);
+            tvSpeedReadout.setText("⚡ " + speedKmh + " km/h");
+        }
+
+        updateTrafficSignal(progress);
 
         // Milestone Pills Updating
-        if (progress >= 50) {
-            if (pillStep50 != null) {
-                pillStep50.setBackgroundResource(R.drawable.bg_milestone_active);
-                pillStep50.setTextColor(Color.parseColor("#0284C7")); // Active Cyan/Blue
-                pillStep50.setText("● 50% Tow Van 🚜💨");
-            }
+        if (progress >= 50 && pillStep50 != null) {
+            pillStep50.setBackgroundResource(R.drawable.bg_milestone_active);
+            pillStep50.setTextColor(Color.parseColor("#0284C7"));
+            pillStep50.setText("● 50% Synced ⚡");
         }
 
-        if (progress >= 95) {
-            if (pillStep100 != null) {
-                pillStep100.setBackgroundResource(R.drawable.bg_milestone_active);
-                pillStep100.setTextColor(Color.parseColor("#16A34A")); // Vibrant Emerald Green
-                pillStep100.setText("● 100% Passed! 🎉");
-            }
+        if (progress >= 95 && pillStep100 != null) {
+            pillStep100.setBackgroundResource(R.drawable.bg_milestone_active);
+            pillStep100.setTextColor(Color.parseColor("#16A34A"));
+            pillStep100.setText("● 100% Ready! 🏁");
         }
 
         updateStatusByProgress(progress);
+    }
+
+    private void updateTrafficSignal(int progress) {
+        int state = progress < 40 ? 0 : (progress < 80 ? 1 : 2);
+        if (state == lastSignalState) return;
+        lastSignalState = state;
+
+        setSignalLight(dotSigRed, state == 0);
+        setSignalLight(dotSigAmber, state == 1);
+        setSignalLight(dotSigGreen, state == 2);
+    }
+
+    private void setSignalLight(View light, boolean active) {
+        if (light == null) return;
+        light.animate()
+                .alpha(active ? 1.0f : 0.25f)
+                .scaleX(active ? 1.25f : 0.95f)
+                .scaleY(active ? 1.25f : 0.95f)
+                .setDuration(200)
+                .start();
     }
 
     private void updateStatusByProgress(int progress) {
@@ -261,10 +371,10 @@ public class Task_AnticipationActivity extends AllBaseActivity {
                         headerBadge = "📋 FETCHING SPECIFICATIONS";
                         title = "Fetching Registration Details...";
                         subtitle = "Retrieving vehicle maker, model & fuel type...";
-                        dotColor = Color.parseColor("#EF4444");
+                        dotColor = Color.parseColor("#2563EB");
                         break;
                     case 2:
-                        headerBadge = "🚜 VERIFYING FITNESS & PUC";
+                        headerBadge = "🛡️ VERIFYING FITNESS & PUC";
                         title = "Verifying Insurance & PUC...";
                         subtitle = "Validating emission standards & road safety status...";
                         dotColor = Color.parseColor("#0EA5E9");
@@ -285,32 +395,32 @@ public class Task_AnticipationActivity extends AllBaseActivity {
             } else {
                 switch (currentPhase) {
                     case 0:
-                        headerBadge = "🚗 DRIVING TEST MANEUVER";
-                        title = "Examiner: 'Parallel park here!' 🚗👀";
-                        subtitle = "Candidate sweating... attempting reverse parking...";
+                        headerBadge = "🚗 INITIALIZING RTO ENGINE";
+                        title = "Warming Up RTO Dashboard...";
+                        subtitle = "Connecting to live fuel, road signs & exam modules...";
                         dotColor = Color.parseColor("#F59E0B");
                         break;
                     case 1:
-                        headerBadge = "💥 DRIVING TEST ACCIDENT";
-                        title = "Oops! Hit the barrier at 60 km/h! 💥😱";
-                        subtitle = "Bumper flying! Calling 24/7 RTO Towing Van... 🚨";
-                        dotColor = Color.parseColor("#EF4444");
+                        headerBadge = "📡 SCANNING RTO SYSTEM";
+                        title = "Scanning Vehicle & RTO Guides...";
+                        subtitle = "Preparing all-India RTO codes, rules & forms...";
+                        dotColor = Color.parseColor("#2563EB");
                         break;
                     case 2:
-                        headerBadge = "🚜 RTO TOW VAN TO THE RESCUE";
-                        title = "Tow Van Arrived! Hooking Up Car... 🚜💨";
-                        subtitle = "Lowering towing crane & fastening steel recovery cables...";
+                        headerBadge = "🚦 SYNCING ROAD SIGNS & RULES";
+                        title = "Cruising Through Traffic Signs...";
+                        subtitle = "Syncing 100+ road signs & safety guidelines...";
                         dotColor = Color.parseColor("#0EA5E9");
                         break;
                     case 3:
-                        headerBadge = "⚡ TOWED TO RTO SERVICE STATION";
-                        title = "Towed to Safety! Syncing Database... 📋✨";
-                        subtitle = "Examiner gave 2nd chance! Preloading 2026 RTO exam bank...";
+                        headerBadge = "⚡ LOADING 2026 EXAM BANK";
+                        title = "Calibrating Mock Exam Engine...";
+                        subtitle = "Loading timed practice questions & readiness meter...";
                         dotColor = Color.parseColor("#10B981");
                         break;
                     default:
-                        headerBadge = "🎉 TEST PASSED & READY";
-                        title = "Driving Test Cleared! Fasten Seatbelts! 🎉🚀";
+                        headerBadge = "🏁 GREEN SIGNAL • ALL READY!";
+                        title = "Green Light! Ready to Explore! 🎉";
                         subtitle = "Welcome to official RTO Vehicle & License Guide!";
                         dotColor = Color.parseColor("#10B981");
                         break;
@@ -347,11 +457,8 @@ public class Task_AnticipationActivity extends AllBaseActivity {
         if (isNavigated) return;
         isNavigated = true;
 
-        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+        mainHandler.postDelayed(() -> {
             if (isFinishing() || isDestroyed()) return;
-
-
-
             Intent intent = new Intent(Task_AnticipationActivity.this, Task_StartActivity.class);
             startActivity(intent);
             overridePendingTransition(R.anim.task_fade_in, R.anim.task_stay_still);
@@ -369,6 +476,7 @@ public class Task_AnticipationActivity extends AllBaseActivity {
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        mainHandler.removeCallbacksAndMessages(null);
         if (progressAnimator != null) {
             progressAnimator.cancel();
             progressAnimator.removeAllUpdateListeners();
@@ -376,8 +484,24 @@ public class Task_AnticipationActivity extends AllBaseActivity {
         if (onlineDotAnim != null) {
             onlineDotAnim.cancel();
         }
-        if (lottieCrashTow != null) {
-            lottieCrashTow.cancelAnimation();
+        if (radarPulseSet != null) {
+            radarPulseSet.cancel();
+        }
+        if (laserScanAnim != null) {
+            laserScanAnim.cancel();
+        }
+        if (trailPulseAnim != null) {
+            trailPulseAnim.cancel();
+        }
+        if (roadScrollAnim != null) {
+            roadScrollAnim.cancel();
+            roadScrollAnim.removeAllUpdateListeners();
+        }
+        if (lottieSpeedometer != null) {
+            lottieSpeedometer.cancelAnimation();
+        }
+        if (lottieStageCar != null) {
+            lottieStageCar.cancelAnimation();
         }
     }
 }

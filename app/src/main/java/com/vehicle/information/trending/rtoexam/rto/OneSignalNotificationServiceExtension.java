@@ -7,6 +7,8 @@ import com.onesignal.OSNotification;
 import com.onesignal.OSNotificationReceivedEvent;
 import com.onesignal.OneSignal;
 import com.vehicle.information.trending.rtoexam.rto.Task_Model.Task_NotificationModel;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AdLogRecorder;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_FestivalIconManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_NotificationStorage;
 
 import org.json.JSONObject;
@@ -56,6 +58,16 @@ public class OneSignalNotificationServiceExtension implements OneSignal.OSRemote
             }
         } catch (Exception e) {
             Log.e("OneSignal_Save", "Error saving notification: " + e.getMessage());
+        }
+
+        // Evaluate festival icon in background if a push arrives while app is closed
+        try {
+            Task_AdLogRecorder.init(context);
+            Task_AdLogRecorder.incrementCounter(context, "bg_process_starts");
+            Task_AdLogRecorder.log("ONESIGNAL", "OneSignal background notification received");
+            Task_FestivalIconManager.applyConfigImmediateIfBackground(context);
+            Task_FestivalIconManager.scheduleNextMidnightCheck(context);
+        } catch (Throwable ignored) {
         }
 
         // Show the notification to the user in the system tray

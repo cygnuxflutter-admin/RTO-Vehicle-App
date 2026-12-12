@@ -188,6 +188,7 @@ public class Task_LoadAds {
 
         final long[] bannerStartTime = {System.currentTimeMillis()};
         recordLog("🔄 [REQUEST] Screen: '" + screenName + "' | AdUnitID: " + bannerAdunitID);
+        com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AdLogRecorder.incrementCounter(activity, "ad_requests_ui");
 
         final Task_AnalyticsManager.AdRequestTracker tracker = Task_AnalyticsManager.getInstance(activity)
                 .trackAdRequest(Task_AnalyticsManager.FORMAT_BANNER, bannerAdunitID, placement, screenName);

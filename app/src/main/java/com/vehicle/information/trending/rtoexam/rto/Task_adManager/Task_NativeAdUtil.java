@@ -245,6 +245,7 @@ public class Task_NativeAdUtil {
             }
         });
 
+        Task_AdLogRecorder.incrementCounter(activity, "ad_requests_ui");
         builder.build().loadAd(new AdRequest.Builder().build());
     }
 
@@ -486,6 +487,7 @@ public class Task_NativeAdUtil {
             }
         });
 
+        Task_AdLogRecorder.incrementCounter(activity, "ad_requests_ui");
         builder.build().loadAd(new AdRequest.Builder().build());
     }
 

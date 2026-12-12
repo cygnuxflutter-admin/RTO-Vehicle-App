@@ -25,10 +25,13 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.vehicle.information.trending.rtoexam.rto.MyApplication;
 import com.vehicle.information.trending.rtoexam.rto.R;
 import com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_DBHandler;
+import com.vehicle.information.trending.rtoexam.rto.Task_DataBase.Task_HardQuestionsBank;
 import com.vehicle.information.trending.rtoexam.rto.Task_Extra.Task_MemsUtil;
 import com.vehicle.information.trending.rtoexam.rto.Task_Extra.Task_QueConstructor;
 import com.vehicle.information.trending.rtoexam.rto.Task_adManager.Task_RewardVideoManager;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AdaptiveDifficultyHelper;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnalyticsManager;
+import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_ExamHistoryManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_MistakesManager;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_AnimationHelper;
 import com.vehicle.information.trending.rtoexam.rto.Task_utils.Task_PreferenceClass;
@@ -149,9 +152,28 @@ public class Task_QuizActivity extends AllBaseActivity {
         }
 
         this.myAnsList = new ArrayList<>();
-        ArrayList<Task_QueConstructor> allQuestions2 = new Task_DBHandler(this).getAllQuestions2();
-        this.quesList = allQuestions2;
-        Collections.shuffle(allQuestions2);
+        Task_PreferenceClass quizPref = new Task_PreferenceClass(this);
+        int prevTests = quizPref.getInt("total_mock_tests_taken", 0);
+        int prevStarted = quizPref.getInt("mock_exam_attempts_started", 0);
+        int rawAttempts = Math.max(prevTests, prevStarted);
+        if (quizPref.getInt("mock_difficulty_epoch", 0) < 2) {
+            // Calibrate baseline once when upgrading to the 40-question v2 hard bank
+            // so existing users still experience Attempt #1 (15/15 traps) without resetting Home stats.
+            quizPref.setInt("mock_difficulty_baseline", rawAttempts);
+            quizPref.setInt("mock_difficulty_epoch", 2);
+        }
+        int baseline = quizPref.getInt("mock_difficulty_baseline", 0);
+        int attemptNumber = Math.max(1, rawAttempts - baseline + 1);
+        quizPref.setInt("mock_exam_attempts_started", rawAttempts + 1);
+
+        Task_ExamHistoryManager.startNewExamSession(this, this.str_language);
+        Task_DBHandler dbHandler = new Task_DBHandler(this);
+        Task_HardQuestionsBank.ensureHardQuestionsLoaded(dbHandler, this.str_language);
+        ArrayList<Task_QueConstructor> allQuestions2 = dbHandler.getAllQuestions2();
+        java.util.Set<Integer> seenIds = Task_ExamHistoryManager.getSeenQuestionIds(this, this.str_language);
+        java.util.Set<Integer> lastExamIds = Task_ExamHistoryManager.getLastExamQuestionIds(this, this.str_language);
+        this.quesList = Task_AdaptiveDifficultyHelper.buildAdaptiveExamQuestions(
+                allQuestions2, attemptNumber, seenIds, lastExamIds, new java.util.Random());
         this.currentquestion = this.quesList.get(this.questionId);
         setQuestionsView();
         curr();
@@ -179,7 +201,15 @@ public class Task_QuizActivity extends AllBaseActivity {
                     Task_QuizActivity.this.tvPositive.setText("" + Task_QuizActivity.this.positive);
                     Task_AnimationHelper.animatePop(Task_QuizActivity.this.tvPositive);
                 } else {
-                    Task_MistakesManager.recordMistake(Task_QuizActivity.this, Task_QuizActivity.this.str_language, Task_QuizActivity.this.currentquestion.getId());
+                    int selectedOpt = 0;
+                    if (selectedRb == Task_QuizActivity.this.radioButton) {
+                        selectedOpt = 1;
+                    } else if (selectedRb == Task_QuizActivity.this.radioButton2) {
+                        selectedOpt = 2;
+                    } else if (selectedRb == Task_QuizActivity.this.radioButton3) {
+                        selectedOpt = 3;
+                    }
+                    Task_MistakesManager.recordMistake(Task_QuizActivity.this, Task_QuizActivity.this.str_language, Task_QuizActivity.this.currentquestion.getId(), selectedOpt);
                     Task_QuizActivity.this.negative++;
                     Task_QuizActivity.this.tvNegative.setText("" + Task_QuizActivity.this.negative);
                     Task_AnimationHelper.animatePop(Task_QuizActivity.this.tvNegative);
@@ -218,12 +248,21 @@ public class Task_QuizActivity extends AllBaseActivity {
         });
     }
 
+    private boolean isProceedingToResult = false;
+
     private void finishQuiz() {
         this.timer.cancel();
-        proceedToResult();
+        proceedToResult(true);
     }
 
-    private void proceedToResult() {
+    private void finishQuizWithoutExtraAd() {
+        this.timer.cancel();
+        proceedToResult(false);
+    }
+
+    private void proceedToResult(boolean showEndInterstitial) {
+        if (isProceedingToResult || isFinishing() || isDestroyed()) return;
+        isProceedingToResult = true;
         double percentage = (this.Score / (double) TOTAL_EXAM_QUESTIONS) * 100.0;
         boolean isPassed = this.Score >= PASSING_SCORE;
         Task_AnalyticsManager.getInstance(this).trackQuizCompleted(this.Score, TOTAL_EXAM_QUESTIONS, percentage, isPassed);
@@ -254,8 +293,17 @@ public class Task_QuizActivity extends AllBaseActivity {
         bundle.putStringArrayList("photo", this.Photo);
         bundle.putString("language", this.str_language);
         intent.putExtras(bundle);
-        startActivity(intent);
-        finish();
+
+        Runnable openResult = () -> {
+            if (isFinishing() || isDestroyed()) return;
+            startActivity(intent);
+            finish();
+        };
+        if (showEndInterstitial) {
+            MyApplication.showInterstitialAd(Task_QuizActivity.this, openResult::run);
+        } else {
+            openResult.run();
+        }
     }
 
     public class CounterClass extends CountDownTimer {
@@ -546,6 +594,7 @@ public class Task_QuizActivity extends AllBaseActivity {
         this.Correctans.add("" + this.currentquestion.getAnswer());
         this.Photo.add("" + this.currentquestion.getPhoto());
         int id = this.currentquestion.getId();
+        Task_ExamHistoryManager.recordQuestionShown(this, this.str_language, id);
         this.curr1 = id;
         this.image.add(Integer.valueOf(id));
         this.numbers.add(Integer.valueOf(this.f16k));
@@ -761,14 +810,14 @@ public class Task_QuizActivity extends AllBaseActivity {
             Task_AnimationHelper.performClickPunch(v);
             dialog.dismiss();
             this.timer.cancel();
-            MyApplication.showInterstitialAd(Task_QuizActivity.this, this::finishQuiz);
+            MyApplication.showInterstitialAd(Task_QuizActivity.this, this::finishQuizWithoutExtraAd);
         });
 
         dialog.setOnKeyListener((dialogInterface, keyCode, event) -> {
             if (keyCode == KeyEvent.KEYCODE_BACK && event.getAction() == KeyEvent.ACTION_UP) {
                 dialog.dismiss();
                 this.timer.cancel();
-                MyApplication.showInterstitialAd(Task_QuizActivity.this, this::finishQuiz);
+                MyApplication.showInterstitialAd(Task_QuizActivity.this, this::finishQuizWithoutExtraAd);
                 return true;
             }
             return false;

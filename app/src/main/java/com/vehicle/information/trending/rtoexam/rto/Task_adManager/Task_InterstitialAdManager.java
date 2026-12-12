@@ -136,6 +136,15 @@ public class Task_InterstitialAdManager {
     }
 
     public void fetchAdMobAd(final String fromScreen) {
+        MyApplication app = MyApplication.getInstance();
+        if (app != null && !app.hasUiStarted()) {
+            Task_AdLogRecorder.incrementCounter(context, "ad_bg_blocked");
+            recordLog("🛡️ [" + getFormattedTime() + "] [BLOCKED] Aborting interstitial request in background process (no UI Activity started).");
+            return;
+        }
+        if (app != null) {
+            app.ensureAdsInitialized();
+        }
         String screen = (fromScreen != null && !fromScreen.trim().isEmpty()) ? fromScreen : "Background";
         if ("Background".equalsIgnoreCase(screen)) {
             Activity currentAct = MyApplication.getInstance().getCurrentActivity();
@@ -181,6 +190,7 @@ public class Task_InterstitialAdManager {
         }
 
         isLoading = true;
+        Task_AdLogRecorder.incrementCounter(context, "ad_requests_ui");
         final long requestStartTime = System.currentTimeMillis();
         recordLog("🔄 [" + getFormattedTime() + "] [AD_REQUEST] Starting load for Screen: '" + screen + "' | AdUnitID: " + adUnitId);
 
